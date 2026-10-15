@@ -497,10 +497,9 @@ export function initHunts(ctx) {
             zoom: 13,
             attributionControl: false,
           });
-          // Aceeași URL ca harta principală (cartocdn rastertiles voyager).
-          L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+          // Aceeași sursă ca harta principală (vezi core-map.js).
+          L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
-            subdomains: 'abcd',
             crossOrigin: true,
           }).addTo(verifyMap);
           verifyMap.on('click', (e) => {

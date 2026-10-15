@@ -174,7 +174,7 @@ test('CSP-ul din .htaccess nu blochează nimic din aplicație', async ({ page })
   await expect(page.locator('#detail')).toHaveAttribute('data-open', '1');
   await page.locator('#timeline-slider').fill('1900');
   await page.waitForTimeout(1200);
-  // Harta trebuie să aibă tile-uri: dacă img-src ar rata cartocdn, ar fi zero.
+  // Harta trebuie să aibă tile-uri: dacă img-src ar rata serverul de tile-uri, ar fi zero.
   await expect(page.locator('#map .leaflet-tile').first()).toBeVisible({ timeout: 15_000 });
   expect(incalcari, 'încălcări de CSP').toEqual([]);
 });

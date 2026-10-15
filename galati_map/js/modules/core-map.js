@@ -35,10 +35,12 @@ export function initCoreMap(ctx) {
     // lângă Piața Regală. Zoom 16 pentru ca punctul să fie clar vizibil.
     const map = L.map('map', { zoomControl: true, scrollWheelZoom: true })
       .setView([45.43614, 28.05456], 16);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    // Temporar pe tile-urile OpenStreetMap: din oct. 2026 CARTO cere cheie API
+    // (fără ea servește tile-uri cu „API KEY REQUIRED”). La revenirea pe CARTO:
+    // https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=…
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
-      subdomains: 'abcd',
-      attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
 
     // ───── Cartiere overlay (Voronoi polygons) ─────
