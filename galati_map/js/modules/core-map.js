@@ -38,8 +38,10 @@ export function initCoreMap(ctx) {
     // Temporar pe tile-urile OpenStreetMap: din oct. 2026 CARTO cere cheie API
     // (fără ea servește tile-uri cu „API KEY REQUIRED”). La revenirea pe CARTO:
     // https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=…
+    // `basemap-tiles` le estompează culorile spre paleta site-ului (base.css).
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
+      className: 'basemap-tiles',
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
 

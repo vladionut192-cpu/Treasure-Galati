@@ -500,6 +500,7 @@ export function initHunts(ctx) {
           // Aceeași sursă ca harta principală (vezi core-map.js).
           L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
+            className: 'basemap-tiles',
             crossOrigin: true,
           }).addTo(verifyMap);
           verifyMap.on('click', (e) => {
