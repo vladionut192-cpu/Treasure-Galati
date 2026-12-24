@@ -364,9 +364,14 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('sw.js').catch(() => {});
       });
+      // Doar la ACTUALIZARE: la prima vizită nu există controller, iar
+      // clients.claim() al primului SW declanșează tot `controllerchange`.
+      // Fără verificare, fiecare vizitator nou vedea pagina reîncărcându-se
+      // singură o dată după încărcare (și era numărat de două ori).
+      const hadController = !!navigator.serviceWorker.controller;
       let reloaded = false;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (reloaded) return;
+        if (!hadController || reloaded) return;
         reloaded = true;
         // Tiny delay so any in-flight requests can settle.
         setTimeout(() => window.location.reload(), 50);
