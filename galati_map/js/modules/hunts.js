@@ -320,11 +320,11 @@ export function initHunts(ctx) {
       // Verify-location button (visible doar dacă currentVerified=false)
       const verifyBtn = huntCheckpointEl.querySelector('#cp-verify-btn');
       if (verifyBtn) verifyBtn.addEventListener('click', () => openVerifyModal(cp));
-      // Dacă e verificat deja, returnăm — nu mai wire-uim ghicitoarea
+      // Dacă nu e verificat încă, returnăm fără a muta harta pe obiectiv (anti-spoiler)
       if (!isVerified) {
-        map.setView([cp.lat, cp.lon], Math.max(map.getZoom(), 15), { animate: true });
         return;
       }
+      map.setView([cp.lat, cp.lon], Math.max(map.getZoom(), 15), { animate: true });
       // Wire up option buttons
       const optionsContainer = huntCheckpointEl.querySelector(`#cp-options-${cp.id}`);
       const feedback = huntCheckpointEl.querySelector(`#cp-feedback-${cp.id}`);

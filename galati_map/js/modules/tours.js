@@ -188,21 +188,27 @@ export function initTours(ctx) {
       tourDescriptionEl.hidden = !descriptionStr;
       // Render stops list
       tourStopsEl.innerHTML = '';
-      const validStops = (tour.stops || []).filter(s => locsById[s.loc_id]);
+      const rawStops = tour.stops || [];
+      const validStops = rawStops
+        .map((s, origIdx) => ({ s, origIdx, loc: locsById[s.loc_id] }))
+        .filter(x => x.loc);
       const stopsLabel = validStops.length === 1 ? ui.stopOne : ui.stopMany;
       tourStopsCountEl.textContent = `${validStops.length} ${stopsLabel}`;
-      validStops.forEach((s, idx) => {
-        const loc = locsById[s.loc_id];
+      validStops.forEach(({ s, origIdx, loc }, idx) => {
         const li = document.createElement('li');
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'stop';
         btn.dataset.id = loc.id;
+        const locTitle = (tourLang !== 'ro' && loc[`title_${tourLang}`]) ? loc[`title_${tourLang}`] : loc.title;
+        const rawNote = txStop(tour, origIdx, 'note') || '';
+        const cleanNote = rawNote.replace(/^\d+\.\s*/, '');
+        const subLine = cleanNote || loc.location || (ctx.catLabel ? ctx.catLabel(loc.category) : loc.category) || '';
         btn.innerHTML = `
           <span class="num" style="background:${idx === 0 ? '#3a7a4f' : (idx === validStops.length - 1 ? '#b34128' : escapeHtml(tour.color || '#2c6157'))}">${idx + 1}</span>
           <span class="body">
-            <strong>${escapeHtml(loc.title)}</strong>
-            <span>${escapeHtml(loc.location || loc.category || '')}</span>
+            <strong>${escapeHtml(locTitle)}</strong>
+            <span>${escapeHtml(subLine)}</span>
           </span>
         `;
         btn.addEventListener('click', () => {

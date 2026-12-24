@@ -34,7 +34,6 @@ import { initTours } from './modules/tours.js';
 import { initHunts } from './modules/hunts.js';
 import { initChrome } from './modules/chrome.js';
 import { initEventsPage } from './modules/events-page.js';
-import { initAdminTools } from './modules/admin.js';
 
 (async () => {
   const fetchJson = (url) => fetch(url, { cache: 'default' }).then(r => {
@@ -133,7 +132,12 @@ import { initAdminTools } from './modules/admin.js';
 
   initChrome(ctx);
   initEventsPage(ctx);
-  initAdminTools(ctx);
+  if (document.documentElement.classList.contains('local-dev') ||
+      location.hostname === 'localhost' ||
+      location.hostname === '127.0.0.1' ||
+      location.search.includes('admin=1')) {
+    import('./modules/admin.js').then(m => m.initAdminTools(ctx)).catch(() => {});
+  }
 
   // După primul paint, aducem datele complete în fundal (idle), ca să fie gata
   // căutarea în descrieri + deschiderea instantă a detaliilor. Deschiderea unui

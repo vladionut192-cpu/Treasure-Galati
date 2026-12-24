@@ -264,6 +264,7 @@
     /* Mobile FAB-uri pentru straturi + tururi + aventuri — ascunse pe desktop.
        Plasate în bottom-left ca să nu conflict cu Leaflet zoom (top-left)
        sau year-overlay (top-right la timeline engaged). */
+    .locations-fab,
     .layers-fab,
     .tours-fab,
     .hunts-fab {
@@ -282,12 +283,15 @@
       transition: transform .12s ease, background .12s;
     }
     /* bottom margins account for Android safe-area (gesture nav bar). */
-    .layers-fab { bottom: max(16px, calc(env(safe-area-inset-bottom) + 8px)); }
-    .tours-fab  { bottom: max(72px, calc(env(safe-area-inset-bottom) + 64px)); }
-    .hunts-fab  { bottom: max(128px, calc(env(safe-area-inset-bottom) + 120px)); color: #8b1e22; }
+    .layers-fab    { bottom: max(16px, calc(env(safe-area-inset-bottom) + 8px)); }
+    .tours-fab     { bottom: max(72px, calc(env(safe-area-inset-bottom) + 64px)); }
+    .hunts-fab     { bottom: max(128px, calc(env(safe-area-inset-bottom) + 120px)); color: #8b1e22; }
+    .locations-fab { bottom: max(184px, calc(env(safe-area-inset-bottom) + 176px)); }
+    .locations-fab svg,
     .layers-fab svg,
     .tours-fab svg,
     .hunts-fab svg { width: 20px; height: 20px; }
+    .locations-fab[aria-expanded="true"],
     .layers-fab[aria-expanded="true"],
     .tours-fab[aria-expanded="true"] {
       background: var(--accent-deep);
@@ -355,14 +359,16 @@
     .layers-sheet-backdrop.open { opacity: 1; }
 
     @media (max-width: 720px) {
-      /* FAB-urile de straturi + tururi + aventuri vizibile pe mobil */
+      /* FAB-urile de locații + straturi + tururi + aventuri vizibile pe mobil */
+      .locations-fab,
       .layers-fab,
       .tours-fab,
       .hunts-fab { display: flex; }
       /* Toggle-urile mutate în sheet — păstrează pill-style, doar mai aerisit */
       .layers-sheet-body .toggle-overlay { padding: 12px 14px; }
-      /* Tours panel + Hunts panel portat în sheet — forțăm vizibilitatea
+      /* Locations + Tours + Hunts panel portat în sheet — forțăm vizibilitatea
          (indiferent de starea tab-urilor desktop care îi pun pe `hidden`). */
+      .layers-sheet-body #panel-locations,
       .layers-sheet-body #panel-tours,
       .layers-sheet-body #panel-hunts { display: block !important; }
       /* În sheet-ul mobil, tour-cards / hunt-cards merg pe coloană simplă. */

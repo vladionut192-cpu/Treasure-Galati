@@ -459,7 +459,7 @@ export function initEventsPage(ctx) {
         }
       }
       // Scroll page to top after content swap
-      const pg = document.getElementById('page-events');
+      const pg = document.getElementById('page-stories');
       if (pg) pg.scrollTop = 0;
     }
     function syncEventsRoute() {

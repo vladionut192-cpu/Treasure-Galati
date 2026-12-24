@@ -23,6 +23,7 @@ env/
 # .txt extractions sunt păstrate (~11MB) pentru grep facile
 Surse/*.pdf
 Surse/venv/
+Surse/primari-galati-portrete/
 
 # Pub Crawl - Traseu — folder sursă cu poze full-res (134MB)
 # Versiunea optimizată e în assets/images/pubcrawl/ (61MB)
@@ -30,6 +31,7 @@ Pub Crawl - Traseu/
 
 # scripts/ working files (cache + per-user decisions/artifacts)
 scripts/.commons_cache.json
+scripts/.tour_leg_cache.json
 scripts/image_decisions.json
 scripts/image_candidates.json
 scripts/image_review.html

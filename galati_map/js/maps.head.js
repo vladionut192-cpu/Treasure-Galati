@@ -71,6 +71,7 @@
             closeMenu();
             // Re-randează galeria ca să comute legendele RO ↔ EN.
             if (typeof window.__renderMapsGallery === 'function') window.__renderMapsGallery();
+            if (typeof window.__render3DPageI18n === 'function') window.__render3DPageI18n();
           });
         });
       }

@@ -19,6 +19,7 @@ const PRECACHE_URLS = [
   'index.html',
   'lists.html',
   'maps.html',
+  'cladiri-disparute-3d.html',
   'batalia-galati-1918.html',
   'piata-regala-ar.html',
   'piata_regala_buildings.geojson',
@@ -38,10 +39,17 @@ const PRECACHE_URLS = [
   'styles/maps.css',
   'js/maps.head.js',
   'js/maps.js',
+  // CSS + JS specifice paginii cladiri-disparute-3d.html
+  'styles/cladiri-3d.css',
+  'js/cladiri-3d.js',
+  'js/models3d/casa-helder.js',
+  'js/inline-shims.js',
   'js/boot.js',
   'js/main.js',
   'js/i18n.js',
   'js/analytics.js',
+  'js/piata-regala-ar.js',
+  'batalia-galati-1918.js',
   // Modulele ES importate de main.js (refactor 2026-06) — fără ele offline
   // pagina ar rămâne fără hartă (import-urile ar eșua).
   'js/modules/a11y.js',
@@ -55,7 +63,6 @@ const PRECACHE_URLS = [
   'js/modules/hunts.js',
   'js/modules/chrome.js',
   'js/modules/events-page.js',
-  'js/modules/admin.js',
   'timeline_events.json',
   // Indexul ușor de locații — calea critică pentru primul paint al hărții.
   // locations.json (complet) se cache-uiește la cerere prin handler-ul fetch.

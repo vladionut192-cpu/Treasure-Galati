@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clădiri Dispărute 3D · Heritage Galați</title>
+  <meta name="description" content="Reconstrucții 3D interactive ale clădirilor istorice dispărute din Galați — modelate pe baza fotografiilor de epocă și a descrierilor din arhive.">
+  <link rel="canonical" href="https://ionpeblog.ro/galati_map/cladiri-disparute-3d.html">
+  <link rel="alternate" hreflang="ro" href="https://ionpeblog.ro/galati_map/cladiri-disparute-3d.html">
+  <link rel="alternate" hreflang="en" href="https://ionpeblog.ro/galati_map/cladiri-disparute-3d.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://ionpeblog.ro/galati_map/cladiri-disparute-3d.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo-sigiliu.svg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#F9EFD8">
+  <!-- Fonturi self-hosted (vendor/fonts/) -->
+  <link rel="preload" href="vendor/fonts/dm-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="vendor/fonts/dm-sans-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Clădiri Dispărute 3D · Heritage Galați">
+  <meta property="og:description" content="Explorează 360° clădirile istorice dispărute ale Galațiului, reconstruite tridimensional din fotografii și documente de epocă.">
+  <meta property="og:url" content="https://ionpeblog.ro/galati_map/cladiri-disparute-3d.html">
+  <meta property="og:image" content="https://ionpeblog.ro/assets/images/local/casa-bijuteria-helder-turnul-cu-ceasul-vienez-ca8d2e79.jpg">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="Heritage Galați">
+  <link rel="stylesheet" href="styles/cladiri-3d.css">
+  <script src="js/i18n.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="./index.html#map" aria-label="Heritage Galați — pagina principală">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">Heritage Galați</span>
+    </a>
+    <button class="topbar-burger" id="topbar-burger" type="button" data-i18n-aria-label="nav.menu" aria-label="Meniu" aria-expanded="false" aria-controls="topbar-nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+    <nav id="topbar-nav">
+      <a href="./index.html#map" data-i18n="nav.map">Hartă</a>
+      <a href="./index.html#stories" data-i18n="nav.stories">Povești</a>
+      <a href="./lists.html" data-i18n="nav.lists">Liste</a>
+      <a href="./maps.html" data-i18n="nav.maps">Hărți</a>
+      <a href="./cladiri-disparute-3d.html" class="active" data-i18n="nav.models3d">Clădiri 3D</a>
+      <a href="./index.html#about" data-i18n="nav.about">Despre</a>
+      <a href="./index.html#contribute" data-i18n="nav.contribute">Contribuie</a>
+      <div class="lang-picker" id="lang-picker">
+        <button type="button" class="lang-current" id="lang-current-btn" aria-haspopup="listbox" aria-expanded="false" data-i18n-aria-label="lang.switch" aria-label="Schimbă limba">
+          <span class="flag" aria-hidden="true" id="lang-current-flag">
+            <svg viewBox="0 0 30 20" width="22" height="14"><rect width="10" height="20" fill="#002b7f"/><rect x="10" width="10" height="20" fill="#fcd116"/><rect x="20" width="10" height="20" fill="#ce1126"/></svg>
+          </span>
+          <span class="lang-code" id="lang-current-code">RO</span>
+          <svg class="lang-chevron" viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="lang-menu" id="lang-menu" role="listbox" hidden>
+          <button type="button" class="lang-option" data-lang-btn="ro" role="option" aria-selected="true">
+            <span class="flag" aria-hidden="true">
+              <svg viewBox="0 0 30 20" width="22" height="14"><rect width="10" height="20" fill="#002b7f"/><rect x="10" width="10" height="20" fill="#fcd116"/><rect x="20" width="10" height="20" fill="#ce1126"/></svg>
+            </span>
+            <span class="lang-name" data-i18n="lang.romanian">Română</span>
+          </button>
+          <button type="button" class="lang-option" data-lang-btn="en" role="option" aria-selected="false">
+            <span class="flag" aria-hidden="true">
+              <svg viewBox="0 0 30 20" width="22" height="14">
+                <rect width="30" height="20" fill="#012169"/>
+                <path d="M0,0 L30,20 M30,0 L0,20" stroke="#fff" stroke-width="3"/>
+                <path d="M0,0 L30,20 M30,0 L0,20" stroke="#c8102e" stroke-width="2"/>
+                <path d="M15,0 V20 M0,10 H30" stroke="#fff" stroke-width="5"/>
+                <path d="M15,0 V20 M0,10 H30" stroke="#c8102e" stroke-width="3"/>
+              </svg>
+            </span>
+            <span class="lang-name" data-i18n="lang.english">Engleză</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Selector clădiri dispărute (pe rând în atelierul 3D) -->
+  <section class="catalog-strip" aria-label="Catalog clădiri dispărute 3D">
+    <div class="catalog-label">
+      <span>🏛️</span>
+      <span data-i18n="m3d.catalog_label">Atelier 3D · Pe rând:</span>
+    </div>
+    <div class="catalog-pills" id="catalog-pills"></div>
+  </section>
+
+  <!-- Workspace 3D + Dosar -->
+  <main class="workspace-3d">
+    <!-- Scena Three.js -->
+    <div class="viewport-stage" id="viewport-stage">
+      <div id="canvas3d-wrap" role="region" aria-label="Model 3D interactiv"></div>
+      <div class="hotspots-layer" id="hotspots-layer"></div>
+
+      <!-- Titlu clădire peste scenă -->
+      <div class="stage-header-overlay">
+        <p class="stage-eyebrow" id="stage-eyebrow">Reconstrucție 3D · Dispărută în 1944</p>
+        <h1 class="stage-title" id="stage-title">Casa &amp; Bijuteria „Helder”</h1>
+        <p class="stage-subtitle" id="stage-subtitle">Str. Domnească nr. 14 · Turnul cu ceasul vienez</p>
+      </div>
+
+      <!-- Unelte de inspecție 3D -->
+      <div class="stage-toolbar" role="toolbar" aria-label="Comenzi scenă 3D">
+        <button type="button" class="tool-btn" id="btn-toggle-night" aria-pressed="false">
+          <span>🌙</span>
+          <span data-i18n="m3d.btn_night">Iluminat de seară</span>
+        </button>
+        <button type="button" class="tool-btn" id="btn-toggle-wireframe" aria-pressed="false">
+          <span>📐</span>
+          <span data-i18n="m3d.btn_wireframe">Schiță arhitecturală</span>
+        </button>
+        <button type="button" class="tool-btn" id="btn-toggle-pins" aria-pressed="true">
+          <span>📍</span>
+          <span data-i18n="m3d.btn_pins">Pini detalii (1–6)</span>
+        </button>
+        <button type="button" class="tool-btn" id="btn-toggle-rotate" aria-pressed="false">
+          <span>🔄</span>
+          <span data-i18n="m3d.btn_rotate">Rotație 360°</span>
+        </button>
+        <button type="button" class="tool-btn" id="btn-chime">
+          <span>🔔</span>
+          <span data-i18n="m3d.btn_chime">Bate ceasul Helder</span>
+        </button>
+      </div>
+
+      <!-- Presete unghiuri cameră -->
+      <div class="stage-footer-bar">
+        <div class="camera-presets" id="camera-presets" role="group" aria-label="Unghiuri cameră"></div>
+        <div class="stage-hint" data-i18n="m3d.stage_hint">🖱️ Trage pentru rotire 360° · Scroll pentru zoom · Click dreapta pentru pan</div>
+      </div>
+    </div>
+
+    <!-- Dosar de reconstrucție și comparație cu fotografiile de epocă -->
+    <aside class="dossier-panel" aria-label="Dosar arhitectural și fotografii de referință">
+      <!-- Card Pin Arhitectural Activ -->
+      <div class="dossier-card highlight-pin">
+        <h2 class="dossier-section-title">
+          <span data-i18n="m3d.pin_section">Detaliu arhitectural selectat</span>
+          <span style="font-size:10px; opacity:.75" data-i18n="m3d.pin_click_hint">Click pe pinii 1–6</span>
+        </h2>
+        <div class="active-pin-header">
+          <span class="active-pin-badge" id="active-pin-badge">1</span>
+          <h3 class="active-pin-title" id="active-pin-title">Turnul cu ceasul vienez</h3>
+        </div>
+        <p class="active-pin-body" id="active-pin-body"></p>
+        <div class="pin-mini-nav" id="pin-mini-nav"></div>
+      </div>
+
+      <!-- Card Fotografii de Epocă + Aliniere unghi 3D -->
+      <div class="dossier-card">
+        <h2 class="dossier-section-title">
+          <span data-i18n="m3d.photos_section">Fotografii de epocă (Surse 3D)</span>
+        </h2>
+        <div class="ref-photos-list" id="ref-photos-list"></div>
+      </div>
+
+      <!-- Card Fișă Tehnică a Reconstrucției -->
+      <div class="dossier-card">
+        <h2 class="dossier-section-title" data-i18n="m3d.specs_section">Fișa tehnică a clădirii</h2>
+        <div class="specs-grid" id="specs-grid"></div>
+      </div>
+
+      <!-- Card Istoric și Mărturii -->
+      <div class="dossier-card">
+        <h2 class="dossier-section-title" data-i18n="m3d.story_section">Povestea clădirii</h2>
+        <p id="dossier-summary" style="font-size:13px; margin:0 0 12px; color:var(--ink-soft);"></p>
+        <blockquote class="epoch-quote" id="dossier-quote"></blockquote>
+      </div>
+
+      <!-- Linkuri rapide către hartă și AR -->
+      <div class="dossier-actions">
+        <a href="./index.html#loc-229" class="dossier-link-btn" id="dossier-map-link">
+          <span>🗺️</span>
+          <span data-i18n="m3d.view_on_map">Vezi locul pe hartă</span>
+        </a>
+        <a href="./piata-regala-ar.html" class="dossier-link-btn secondary">
+          <span>🥽</span>
+          <span data-i18n="m3d.view_in_ar">Piața Regală în AR</span>
+        </a>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Lightbox pentru mărirea fotografiilor istorice -->
+  <div class="photo-lightbox" id="photo-lightbox" role="dialog" aria-modal="true" aria-label="Fotografie istorică mărită" hidden>
+    <button type="button" class="photo-lightbox-close" id="photo-lightbox-close" aria-label="Închide">×</button>
+    <img id="photo-lightbox-img" src="" alt="">
+    <div class="photo-lightbox-caption" id="photo-lightbox-caption"></div>
+  </div>
+
+  <!-- Modal pentru clădirile aflate în coada de reconstrucție („pe rând”) -->
+  <div class="queue-modal" id="queue-modal" role="dialog" aria-modal="true" aria-labelledby="qm-title" hidden>
+    <div class="queue-modal-card">
+      <img id="qm-img" src="" alt="">
+      <div class="queue-modal-body">
+        <span class="queue-modal-badge" id="qm-badge">În atelierul 3D</span>
+        <h3 id="qm-title"></h3>
+        <p id="qm-desc"></p>
+        <div class="dossier-actions">
+          <a href="./index.html" class="dossier-link-btn" id="qm-map-link">🗺️ Vezi fișa completă pe hartă</a>
+          <button type="button" class="dossier-link-btn secondary" id="qm-close">Închide</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/maps.head.js" defer></script>
+  <script type="module" src="js/cladiri-3d.js"></script>
+</body>
+</html>

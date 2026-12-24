@@ -259,11 +259,14 @@
         stepEl.textContent = tt('tour.step', { i: current + 1, n: steps.length });
       }
 
+      const tipsRoot = document.getElementById('tour-tips');
+
       function startTour() {
         if (isMobileViewport()) { openMobileHelpSheet(); return; }
         ensureChrome();
         steps = tipList();
         if (!steps.length) return;
+        if (tipsRoot) tipsRoot.setAttribute('aria-hidden', 'false');
         overlayEl.hidden = false;
         spotlightEl.hidden = false;
         current = -1;
@@ -272,6 +275,7 @@
 
       function endTour(seen) {
         steps.forEach(t => { t.hidden = true; });
+        if (tipsRoot) tipsRoot.setAttribute('aria-hidden', 'true');
         if (overlayEl) overlayEl.hidden = true;
         if (spotlightEl) spotlightEl.hidden = true;
         current = -1;

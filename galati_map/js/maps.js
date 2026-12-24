@@ -32,6 +32,20 @@ function caption(photo) {
   return en ? photo.caption_en : (photo.caption_ro || photo.caption_en || '');
 }
 
+function thumbUrl(src) {
+  if (!src || typeof src !== 'string') return src;
+  if (!src.includes('/assets/images/')) return src;
+  return src.replace('/assets/images/', '/assets/thumbs/') + '.webp';
+}
+
+document.addEventListener('error', (e) => {
+  const img = e.target;
+  if (img && img.tagName === 'IMG' && img.dataset.full && img.src !== img.dataset.full && !img.dataset.err) {
+    img.dataset.err = '1';
+    img.src = img.dataset.full;
+  }
+}, true);
+
 // ─── Randare galerie ───────────────────────────────────────────────────────
 function renderGallery() {
   const gallery = document.getElementById('maps-gallery');
@@ -51,7 +65,7 @@ function renderGallery() {
       <figure class="map-card" data-index="${i}">
         <button class="map-card-btn" type="button" aria-label="${escapeHtml(cap || yr)}">
           <span class="map-card-thumb">
-            <img src="${escapeHtml(p.src)}" alt="${escapeHtml(cap)}" loading="lazy" decoding="async">
+            <img src="${escapeHtml(thumbUrl(p.src))}" data-full="${escapeHtml(p.src)}" alt="${escapeHtml(cap)}" loading="lazy" decoding="async">
           </span>
           <span class="map-card-year">${escapeHtml(String(yr))}</span>
         </button>

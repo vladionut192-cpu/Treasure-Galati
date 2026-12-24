@@ -44,29 +44,19 @@
     a { color: #2c6157; text-decoration: none; font-weight: 600; }
     a:hover { text-decoration: underline; }
     .loader { margin-top: 30px; padding-top: 18px; border-top: 1px solid #d8d6cf; font-size: 14px; }
+    .cta-btn {
+      display: inline-block; padding: 10px 18px; background: #2c6157; color: #fff;
+      border-radius: 6px; font-weight: 600; text-decoration: none;
+    }
+    .cta-btn:hover { background: #224c44; text-decoration: none; }
   </style>
-
-  <!-- Redirect to SPA after a moment (JS-side; preserves the deep-link context). -->
-  <script>
-    (function () {
-      // Don't redirect bots/crawlers — let them see the static page with OG tags.
-      var ua = navigator.userAgent || "";
-      var isBot = /bot|crawler|spider|facebookexternalhit|twitterbot|whatsapp|telegram|linkedin|slack/i.test(ua);
-      if (!isBot) {
-        var target = "https://ionpeblog.ro/galati_map/?triv=triv-5";
-        // Quick redirect (50ms) — short enough to feel instant, long enough for
-        // crawlers that DO render JS to capture OG.
-        setTimeout(function () { window.location.replace(target); }, 50);
-      }
-    })();
-  </script>
 </head>
 <body>
-  <p class="logo">Heritage Galați</p>
+  <p class="logo"><a href="https://ionpeblog.ro/galati_map/?triv=triv-5">Heritage Galați</a></p>
   <h1>Mai mulți ambasadori per locuitor decât Bruxelles-ul de azi</h1>
   
   <img class="hero" src="https://ionpeblog.ro/assets/images/local/mai-multi-ambasadori-per-locuitor-decat-bruxelles-ul-de-azi-86c14692.jpg" alt="Mai mulți ambasadori per locuitor decât Bruxelles-ul de azi" loading="lazy">
   <p>La vârf, Galațiul a avut 21 de consulate și vice-consulate; înainte de Primul Război Mondial erau active 16. Pentru un oraș de 100.000 de locuitori, e o densitate diplomatică extraordinară. Astăzi…</p>
-  <p class="loader"><a href="https://ionpeblog.ro/galati_map/?triv=triv-5">Deschide pe hartă</a></p>
+  <p class="loader"><a class="cta-btn" href="https://ionpeblog.ro/galati_map/?triv=triv-5">Deschide pe hartă →</a></p>
 </body>
 </html>

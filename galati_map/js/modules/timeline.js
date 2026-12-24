@@ -119,15 +119,22 @@ export function initTimeline(ctx) {
         label: (lang === 'en' && e.label_en) ? e.label_en : chronologyLabel(e.text),
       }));
     }
-    fetch('./cronologie.json')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (!data || !Array.isArray(data.entries)) return;
-        chronologyRaw = data.entries;
-        _rebuildChronologyLabels();
-        if (ctx.timelineYear !== null) updateTimelineDisplay();
-      })
-      .catch(() => {});
+    let chronologyPromise = null;
+    function ensureChronology() {
+      if (chronologyPromise) return chronologyPromise;
+      chronologyPromise = fetch('./cronologie.json')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (!data || !Array.isArray(data.entries)) return;
+          chronologyRaw = data.entries;
+          _rebuildChronologyLabels();
+          if (ctx.timelineYear !== null) updateTimelineDisplay();
+        })
+        .catch(() => {});
+      return chronologyPromise;
+    }
+    const _idleChron = window.requestIdleCallback || ((fn) => setTimeout(fn, 2500));
+    _idleChron(() => ensureChronology(), { timeout: 5000 });
     // Re-build labels (chosen language) on langchange
     window.addEventListener('langchange', () => {
       try { _rebuildChronologyLabels(); } catch (e) {}
@@ -255,6 +262,7 @@ export function initTimeline(ctx) {
         timelineCurrentEvent.hidden = true;
         timelineEventEls.forEach(el => el.classList.remove('near'));
       } else {
+        ensureChronology();
         timelineEl.classList.add('engaged');
         yearOverlay.hidden = false;
         yearNumOut.textContent = ctx.timelineYear;

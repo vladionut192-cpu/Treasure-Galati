@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LOC_JSON = ROOT / "galati_map" / "locations.json"
 TOURS_JSON = ROOT / "galati_map" / "tours.json"
 ROUTES_JSON = ROOT / "galati_map" / "tours_routes.json"
+LEG_CACHE_JSON = ROOT / "scripts" / ".tour_leg_cache.json"
 
 # OSRM public demo — endpoint mers pe jos
 OSRM_URL = "https://router.project-osrm.org/route/v1/foot/{lon1},{lat1};{lon2},{lat2}?geometries=geojson&overview=full"
@@ -57,7 +58,7 @@ def fetch_route(lat1, lon1, lat2, lon2, timeout=10):
         print(f"  ⚠️  OSRM no route ({data.get('code')}); folosesc linie dreaptă")
         return None
     coords = data["routes"][0]["geometry"]["coordinates"]  # GeoJSON: [lon, lat]
-    return [[lat, lon] for lon, lat in coords]
+    return [[round(lat, 5), round(lon, 5)] for lon, lat in coords]
 
 
 def leg_key(lat1, lon1, lat2, lon2):
@@ -80,15 +81,15 @@ def main():
     # `article`, o cale de fișier care rupea tăcut opriri de tur).
     locs_by_id = {l["id"]: l for l in locs if l.get("id")}
 
-    cache = {}
     leg_cache = {}  # cache leg-by-leg ca să reluăm dacă scriptul a fost întrerupt
-    if ROUTES_JSON.exists() and not args.force:
-        try:
-            existing = json.loads(ROUTES_JSON.read_text(encoding="utf-8"))
-            cache = existing.get("tours", {}) or {}
-            leg_cache = existing.get("_leg_cache", {}) or {}
-        except (json.JSONDecodeError, OSError):
-            pass
+    if not args.force:
+        for cache_path in (LEG_CACHE_JSON, ROUTES_JSON):
+            if cache_path.exists():
+                try:
+                    existing = json.loads(cache_path.read_text(encoding="utf-8"))
+                    leg_cache.update(existing.get("_leg_cache", {}) or {})
+                except (json.JSONDecodeError, OSError):
+                    pass
 
     new_cache = {}
     total_legs = 0
@@ -116,7 +117,7 @@ def main():
             print(f"  → {tid} leg {i+1}/{len(stops)-1}: {lat1:.4f},{lon1:.4f} → {lat2:.4f},{lon2:.4f}")
             route = fetch_route(lat1, lon1, lat2, lon2)
             if route is None:
-                route = [[lat1, lon1], [lat2, lon2]]  # fallback line
+                route = [[round(lat1, 5), round(lon1, 5)], [round(lat2, 5), round(lon2, 5)]]  # fallback line
             legs.append(route)
             leg_cache[key] = route
             fetched_legs += 1
@@ -125,12 +126,12 @@ def main():
         new_cache[tid] = legs
         print(f"✅ {tid}: {len(legs)} leg-uri")
 
+    LEG_CACHE_JSON.write_text(json.dumps({"_leg_cache": leg_cache}, ensure_ascii=False), encoding="utf-8")
     output = {
         "_generator": "scripts/build_tour_routes.py (OSRM foot)",
-        "_leg_cache": leg_cache,
         "tours": new_cache,
     }
-    ROUTES_JSON.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
+    ROUTES_JSON.write_text(json.dumps(output, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"\n💾 Salvat în {ROUTES_JSON.relative_to(ROOT)}")
     print(f"   {total_legs} leg-uri totale, {fetched_legs} fetched (rest din cache).")
 

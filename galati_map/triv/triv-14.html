@@ -44,29 +44,19 @@
     a { color: #2c6157; text-decoration: none; font-weight: 600; }
     a:hover { text-decoration: underline; }
     .loader { margin-top: 30px; padding-top: 18px; border-top: 1px solid #d8d6cf; font-size: 14px; }
+    .cta-btn {
+      display: inline-block; padding: 10px 18px; background: #2c6157; color: #fff;
+      border-radius: 6px; font-weight: 600; text-decoration: none;
+    }
+    .cta-btn:hover { background: #224c44; text-decoration: none; }
   </style>
-
-  <!-- Redirect to SPA after a moment (JS-side; preserves the deep-link context). -->
-  <script>
-    (function () {
-      // Don't redirect bots/crawlers — let them see the static page with OG tags.
-      var ua = navigator.userAgent || "";
-      var isBot = /bot|crawler|spider|facebookexternalhit|twitterbot|whatsapp|telegram|linkedin|slack/i.test(ua);
-      if (!isBot) {
-        var target = "https://ionpeblog.ro/galati_map/?triv=triv-14";
-        // Quick redirect (50ms) — short enough to feel instant, long enough for
-        // crawlers that DO render JS to capture OG.
-        setTimeout(function () { window.location.replace(target); }, 50);
-      }
-    })();
-  </script>
 </head>
 <body>
-  <p class="logo">Heritage Galați</p>
+  <p class="logo"><a href="https://ionpeblog.ro/galati_map/?triv=triv-14">Heritage Galați</a></p>
   <h1>Galați-Ispahan, 3 mașini, 16 cai-putere fiecare</h1>
   
   <img class="hero" src="https://ionpeblog.ro/assets/images/local/galati-ispahan-3-masini-16-cai-putere-fiecare-f76d5275.jpg" alt="Galați-Ispahan, 3 mașini, 16 cai-putere fiecare" loading="lazy">
   <p>În aprilie 1905, trei automobiliști români (George Valentin Bibescu, L. Leonida, M. Ferekide) însoțiți de scriitorul francez Claude Anet și două femei au plecat cu trei decapotabile din Galați spre…</p>
-  <p class="loader"><a href="https://ionpeblog.ro/galati_map/?triv=triv-14">Deschide pe hartă</a></p>
+  <p class="loader"><a class="cta-btn" href="https://ionpeblog.ro/galati_map/?triv=triv-14">Deschide pe hartă →</a></p>
 </body>
 </html>

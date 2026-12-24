@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 STYLES = ROOT / "galati_map" / "styles"
 
 # Fișierele linkuite direct de pagini (fiecare devine un bundle de sine stătător).
-ENTRYPOINTS = ["main.css", "lists.css", "maps.css"]
+ENTRYPOINTS = ["main.css", "lists.css", "maps.css", "cladiri-3d.css"]
 
 IMPORT_RE = re.compile(r"""@import\s+url\(\s*["']?([^"')]+)["']?\s*\)\s*;""")
 

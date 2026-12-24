@@ -1,42 +1,51 @@
-# Treasure Galați
+# Heritage Galați (Treasure Galați)
 
-Hartă interactivă cu obiective de patrimoniu, clădiri istorice și locuri din municipiul Galați. Aplicație 100% statică (HTML + JSON + Leaflet) — fără backend, fără bază de date.
+Hartă interactivă cu obiective de patrimoniu, clădiri istorice, fotografii de arhivă, tururi ghidate și treasure hunts din municipiul Galați. Aplicație 100% statică (HTML + ES Modules + JSON + Leaflet) — fără backend, fără bază de date.
 
-**139 locații** documentate pe hartă · pin-uri pe categorii (Case istorice, Palate, Lăcașuri de cult, Monumente, Industrie, Comerț istoric, Educație, Spații verzi, Consulate, Alte locuri) · 1 tur tematic (Pub Crawl Cultural, 26 opriri) · timeline 1500–2026 cu populația interpolată · overlay-uri istorice (Plan Director Tragere 1916, hărți austriece 1900, sovietice 1950, Charta telegrafo-poștală 1865) · poligon Valul lui Traian (22,4 km) și Cetatea Dinogeția.
+**291 locații** documentate pe hartă · **14 categorii** (Case istorice, Palate & instituții, Lăcașuri de cult, Monumente & statui, Industrie & port, Comerț & hanuri, Educație & cultură, Spații verzi, Consulate, Comunități etnice, Cartiere & mahalale, Evenimente & bătălii, Personalități, Alte locuri) · **198 fotografii de arhivă** georeferențiate („Galațiul de altădată”) · **12 tururi tematice ghidate** · **4 trasee Treasure Hunt GPS** · **19 colecții tematice** (`lists.html`) · **34 hărți istorice și planuri** (`maps.html`) · **Reconstituire 3D/AR Piața Regală** (`piata-regala-ar.html`) · **Comic interactiv Bătălia de la Galați 1918** (`batalia-galati-1918.html`) · **timeline 1445–2026** cu populația interpolată și context istoric pe an (`cronologie.json`) · suport bilingv **RO / EN**.
 
 ## Structura proiectului
 
 ```
 .
-├── galati_map/                  # aplicația web statică
-│   ├── index.html               # SPA cu 4 pagini (Hartă, Despre, Știați că?, Contribuie)
-│   ├── add_location.html        # admin: adaugă locație nouă (export JSON)
-│   ├── editor.html              # admin: editează locațiile existente
-│   ├── digitizer.html           # admin: redesenează poligoanele de cartiere
-│   ├── tours_editor.html        # admin: construiește tururi tematice
-│   ├── locations.json           # SURSĂ DE ADEVĂR — 139 locații cu metadate
-│   ├── manual_overrides.json    # patch-uri peste locații (descrieri/coords corectate)
-│   ├── unplaced_locations.json  # 27 entități fără pin geografic, clasificate (place/person/family/topic/event/photo)
-│   ├── cartiere.geojson         # 38 poligoane cartiere (Voronoi peste centroide)
-│   ├── valuri.geojson           # Valul lui Traian (LineString) + Dinogeția (Polygon)
-│   ├── geocode_cache.json       # cache Nominatim
-│   └── tours.json               # tururi tematice (Pub Crawl Cultural)
-├── scripts/                     # unelte de mentenanță
-│   ├── build.py                 # validează + sincronizează locations.json → index.html
-│   ├── enrich_metadata.py       # extrage year_built/period/status din descrieri
-│   ├── clean_unplaced.py        # elimină duplicate; clasifică pe `kind`
-│   ├── build_tours.py           # regenerează tours.json din Surse/cheatsheet.txt
-│   ├── add_photo.py             # CLI pentru adăugare poze locale
-│   ├── find_images.py           # caută candidate pe Wikimedia Commons
-│   ├── review_images.py         # generează HTML pentru review vizual
-│   └── apply_images.py          # descarcă selecțiile + sync locations.json
-├── assets/images/               # ~250 imagini locale (~70 MB)
-│   ├── commons/                 # poze din Wikimedia (cu commons_credit per pin)
-│   └── local/                   # poze proprii adăugate via add_photo.py
-└── Surse/                       # cercetare (PDF-uri ignorate de git, .txt extras)
-    ├── *.txt                    # OCR extras din PDF-uri (folosit pentru grep)
-    ├── cheatsheet.txt           # ghid pub-crawl cultural compilat manual
-    └── extract_pdfs.py          # script extragere OCR (pypdf)
+├── galati_map/                  # aplicația web statică (document root în producție)
+│   ├── index.html               # SPA principală (Hartă, Povești, Despre, Contribuie)
+│   ├── lists.html               # 19 colecții tematice și trasee curatoriate
+│   ├── maps.html                # galerie cu 34 hărți istorice (6 cu overlay pe hartă)
+│   ├── batalia-galati-1918.html # articol + bandă desenată interactivă (Bătălia din 1918)
+│   ├── piata-regala-ar.html     # reconstituire 3D / AR (Three.js) pentru Piața Regală
+│   ├── loc/                     # 624 pagini statice SEO pre-randate (RO + EN) per locație
+│   ├── js/                      # arhitectură ES Modules (fără bundler)
+│   │   ├── boot.js              # onboarding, quick-start modal, ghid interactiv
+│   │   ├── main.js              # orchestrator și încărcare paralelă date
+│   │   ├── i18n.js              # sistem bilingv RO/EN + dicționar UI
+│   │   └── modules/             # core-map, timeline, layers, tours, hunts, altadata,
+│   │                            # stories, events-page, mayor-panel, audio, chrome, admin
+│   ├── styles/                  # CSS modular (tokens, base, layout, sidebar, map, detail, etc.)
+│   ├── locations.json           # SURSĂ DE ADEVĂR — 291 locații cu metadate complete RO/EN
+│   ├── locations-index.json     # index ușor (~300 KB) pentru încărcarea rapidă a pinurilor
+│   ├── altadata.json            # 198 fotografii istorice cu coordonate și comparație Then & Now
+│   ├── tours.json               # 12 tururi pietonale ghidate (RO/EN)
+│   ├── tours_routes.json        # geometrii pietonale OSRM pre-calculate pentru tururi
+│   ├── treasure_hunts.json      # 4 trasee Treasure Hunt cu verificare GPS și ghicitori
+│   ├── stories.json             # povești și articole tematice
+│   ├── events.json              # repere și evenimente istorice
+│   ├── cronologie.json          # cronologie detaliată (1445–2026) + primari ai Galațiului
+│   ├── cartiere.geojson         # 38 poligoane cartiere
+│   └── valuri.geojson           # Valul lui Traian (LineString) + Dinogeția (Polygon)
+├── scripts/                     # unelte de validare, indexare și mentenanță
+│   ├── validate_data.py         # suite de validare JSON, referințe încrucișate, coordonate și imagini
+│   ├── build_data_index.py      # generează locations-index.json din locations.json
+│   ├── generate_static_pages.py # generează paginile SEO din galati_map/loc/ și sitemap.xml
+│   ├── build_thumbnails.py      # generează miniaturi WebP (480px) în assets/thumbs/
+│   ├── build_tour_routes.py     # calculează traseele pietonale în tours_routes.json
+│   ├── build_css.py             # aplatizează @import-urile din styles/main.css pentru CI/deploy
+│   ├── lint_content.py          # verifică respectarea formulei editoriale din CONTENT-STYLE.md
+│   └── fix_years.py             # corecții deterministe de ani, status și categorii din REPERE
+├── assets/
+│   ├── images/                  # fotografii la rezoluție completă (commons, local, pubcrawl, etc.)
+│   └── thumbs/                  # miniaturi WebP 480px generate automat
+└── Surse/                       # cercetare documentară (extrase OCR .txt păstrate pentru grep)
 ```
 
 ### Foldere de lucru / sursă (netracked, nedeploiate)
@@ -56,7 +65,7 @@ Pe disc mai există câteva foldere cu **materiale brute** folosite la curatarea
 
 ## Cum rulez harta local
 
-Aplicație 100% statică, dar `fetch()` cere un server HTTP. Din rădăcina proiectului:
+Aplicație 100% statică, dar `fetch()` și ES Modules cer un server HTTP. Din rădăcina proiectului:
 
 ```bash
 python3 -m http.server 8000
@@ -64,24 +73,23 @@ python3 -m http.server 8000
 
 Apoi:
 
-- **harta** — http://localhost:8000/galati_map/index.html
-- **#about** — Despre proiect
-- **#trivia** — Știați că? (18 carduri de curiozități)
-- **#contribute** — cum poți contribui
-- adaugă locație — http://localhost:8000/galati_map/add_location.html
-- editor locații — http://localhost:8000/galati_map/editor.html
-- digitizer cartiere — http://localhost:8000/galati_map/digitizer.html
-- editor tururi — http://localhost:8000/galati_map/tours_editor.html
-- **editor poziții fototecă** — http://localhost:8000/galati_map/pubcrawl_editor.html (drag-and-drop pentru cele 299 buline portocalii)
+- **Harta principală** — http://localhost:8000/galati_map/index.html
+- **Povești & Evenimente** — http://localhost:8000/galati_map/index.html#stories
+- **Despre proiect** — http://localhost:8000/galati_map/index.html#about
+- **Contribuie** — http://localhost:8000/galati_map/index.html#contribute
+- **Colecții tematice (19 liste)** — http://localhost:8000/galati_map/lists.html
+- **Galerie hărți istorice (34 hărți)** — http://localhost:8000/galati_map/maps.html
+- **Reconstituire 3D / AR Piața Regală** — http://localhost:8000/galati_map/piata-regala-ar.html
+- **Bătălia de la Galați (1918)** — http://localhost:8000/galati_map/batalia-galati-1918.html
 
 ## Feature-uri pe hartă
 
-- **Filtre rapide (chips):** Toate / Active / Dispărute / Port liber / Belle Époque / Interbelic / Comunist
-- **Timeline 1500–2026:** trage de slider, pinurile apar/dispar conform `year_built`/`year_demolished`. Lângă an apare și **populația interpolată** (19 puncte de referință: catagrafii 1683–1899, recensăminte 1948–2021).
-- **Overlay-uri istorice:** 6 hărți georeferențiate de la [eHarta · geo-spatial.org](https://geo-spatial.org) — Plan Director Tragere 1:20k (1916–1959), hărți austriece 1:200k (~1900), Charta telegrafo-poștală 1865, hărți sovietice 1:100k și 1:200k (~1950).
-- **Polilină Valul lui Traian + poligon Dinogeția:** toggle în sidebar afișează 22,4 km de val antic + incinta cetății Dinogeția (62 puncte din OpenStreetMap).
-- **Cartiere:** toggle pentru 38 poligoane Voronoi cu denumirile cartierelor.
-- **Tururi tematice:** Pub Crawl Cultural cu 26 opriri pe 5 etape (Țiglina → Faleză → Piața Regală → comunități etnice → Bătălia 1918).
+- **Căutare fuzzy & filtre (RO/EN):** căutare instantanee cu Fuse.js (inclusiv fără diacritice și în limba engleză), filtre pe stare (Toate / În picioare / Demolate) și 14 categorii.
+- **Timeline 1445–2026:** riglă istorică interactivă unde pinurile apar/dispar conform `year_built`/`year_demolished`, însoțite de **populația interpolată**, **primarul în funcție** și **evenimentele anului** (`cronologie.json`).
+- **Galațiul de altădată (198 puncte foto):** strat cu fotografii de epocă și slider interactiv „Atunci / Acum” în fereastra de detaliu.
+- **Overlay-uri istorice:** 6 hărți georeferențiate (Plan Director de Tragere 1916–1959, hărți austriece ~1900, Charta telegrafo-poștală 1865, hărți sovietice ~1950, harta Sfântul Gheorghe 1856) + galerie completă cu 34 de hărți în `maps.html`.
+- **12 Tururi tematice & 4 Treasure Hunts:** trasee pietonale ghidate cu geometrii pe străzi și jocuri de orientare cu verificare prin GPS.
+- **Valul lui Traian + Dinogeția + Cartiere:** straturi GeoJSON comutabile pentru fortificațiile antice și cele 38 de cartiere ale orașului.
 
 ## Date — schemă locație
 
@@ -89,54 +97,35 @@ Apoi:
 {
   "id": "loc-99",
   "title": "Casa Cuza Vodă (Muzeul Casa Cuza)",
+  "title_en": "Cuza Vodă House (Cuza Museum)",
   "location": "str. Alexandru Ioan Cuza nr. 80",
+  "location_en": "80 Alexandru Ioan Cuza St.",
   "lat": 45.4412876, "lon": 28.0577872,
   "category": "Case istorice",
   "excerpt": "Scurt rezumat …",
-  "description": "Text complet …",
+  "excerpt_en": "Short summary …",
+  "description": "Text complet structurat cu REPERE și SURSE …",
+  "description_en": "Full structured text in English …",
   "image": "../assets/images/commons/commons_loc-99_….jpg",
   "gallery": [],
-  "article": "../assets/articles/casa-cuza-strada-al-i-cuza-nr-80/index.html",
   "year_built": 1862,
   "year_demolished": null,
-  "status": "active",       // active | demolished | ruin | altered | lost
+  "status": "active",       // active | demolished | ruin | altered | lost | unknown
   "period": "port-liber",   // ancient | medieval | early-modern | port-liber | belle-epoque | interbelic | communist | modern
-  "architect": null,
-  "owner": null,
-  "style": null,
   "commons_credit": { "license": "CC BY-SA 3.0 ro", "uploader": "The1", "source_url": "..." }
 }
 ```
 
-`unplaced_locations.json` are aceeași structură + un câmp `kind: "place" | "person" | "family" | "topic" | "event" | "photo"` pentru clasificarea entităților fără coordonate.
+## Workflow de editare și validare
 
-## Workflow de editare
+`galati_map/locations.json` este sursa de adevăr. La încărcarea inițială, aplicația folosește indexul ușor `galati_map/locations-index.json` și încarcă `locations.json` la cerere.
 
-`locations.json` este sursa de adevăr; array-ul inline din `index.html` este artefact generat. **Nu edita manual array-ul** — modificările se pierd la următorul build.
-
-```bash
-# editează locations.json (manual sau via galati_map/editor.html → exportă)
-# apoi:
-python3 scripts/build.py            # validează + sincronizează index.html
-python3 scripts/build.py --check    # doar validează (potrivit pentru pre-commit)
-```
-
-`build.py` verifică:
-- ID-uri unice și formatul `loc-N`
-- Câmpurile obligatorii (`id`, `title`, `lat`, `lon`, `category`)
-- Categoria în lista permisă (10 categorii)
-- `status` în {active, demolished, ruin, altered, lost, unknown}
-- `period` în {ancient, medieval, early-modern, port-liber, belle-epoque, interbelic, communist, modern}
-- Coordonatele în județul Galați (45.30-45.65 lat, 27.80-28.20 lon)
-- Coerență `year_built` ≤ `year_demolished` (warning)
-- Duplicate de titlu sau slug articol (warning)
-
-Pentru auto-extragere metadate, tururi și curățare unplaced:
+După orice modificare în `locations.json`, regenerează indexul, paginile statice SEO și rulează validarea:
 
 ```bash
-python3 scripts/enrich_metadata.py  # auto-detect year_built/period din descrieri
-python3 scripts/build_tours.py      # regenerează tours.json din cheatsheet
-python3 scripts/clean_unplaced.py   # curăță unplaced_locations.json
+python3 scripts/build_data_index.py       # sincronizează locations-index.json
+python3 scripts/generate_static_pages.py  # regenerează galati_map/loc/** și sitemap.xml
+python3 scripts/validate_data.py          # validează toate fișierele JSON, coordonatele și imaginile
 ```
 
 ## Adăugare imagini locale (foto proprii)

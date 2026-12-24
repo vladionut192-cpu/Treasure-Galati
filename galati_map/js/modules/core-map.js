@@ -280,7 +280,14 @@ export function initCoreMap(ctx) {
         return ctx.timelineYear >= 1990;
       }
       if (built > ctx.timelineYear) return false;
-      if (demolished !== null && demolished !== undefined && demolished < ctx.timelineYear) return false;
+      if (demolished !== null && demolished !== undefined) {
+        if (demolished < ctx.timelineYear) return false;
+      } else if (item.status === 'demolished' || item.status === 'lost') {
+        // Demolată/dispărută, dar fără an exact de demolare în surse: nu o
+        // afișăm în epoca contemporană (după sistematizările anilor 1970).
+        const fallbackEnd = Math.max(built + 45, 1975);
+        if (ctx.timelineYear > fallbackEnd) return false;
+      }
       return true;
     }
 
@@ -296,9 +303,13 @@ export function initCoreMap(ctx) {
       fuseIndex = new Fuse(locations, {
         keys: [
           { name: 'title', weight: 3 },
+          { name: 'title_en', weight: 3 },
           { name: 'location', weight: 2 },
+          { name: 'location_en', weight: 2 },
           { name: 'excerpt', weight: 1 },
+          { name: 'excerpt_en', weight: 1 },
           { name: 'description', weight: 0.5 },
+          { name: 'description_en', weight: 0.5 },
         ],
         threshold: 0.32,
         ignoreLocation: true,
@@ -327,7 +338,7 @@ export function initCoreMap(ctx) {
         applyFuseQuery(q);
         if (fuseHitIds && !fuseHitIds.has(item.id)) return false;
       } else if (q) {
-        const haystack = `${item.title} ${item.location} ${item.excerpt || ''} ${item.description || ''}`.toLowerCase();
+        const haystack = `${item.title} ${item.title_en || ''} ${item.location} ${item.location_en || ''} ${item.excerpt || ''} ${item.excerpt_en || ''} ${item.description || ''} ${item.description_en || ''}`.toLowerCase();
         if (!haystack.includes(q)) return false;
       }
       return (!cat || item.category === cat)
@@ -358,7 +369,7 @@ export function initCoreMap(ctx) {
       }
 
       // Single-leg mode: detail open + active stop is in tour + has a "next" stop
-      if (activeStopIdx >= 0 && activeStopIdx < stopArticles.length - 1) {
+      if (activeStopIdx >= 0 && activeStopIdx < stopIds.length - 1) {
         tourRouteLayer = L.layerGroup().addTo(map);
         const legCoords = (precomputed && precomputed[activeStopIdx])
           ? precomputed[activeStopIdx]
@@ -377,7 +388,7 @@ export function initCoreMap(ctx) {
         return;
       }
       // Last stop selected (no next): hide route entirely
-      if (activeStopIdx === stopArticles.length - 1) return;
+      if (activeStopIdx === stopIds.length - 1) return;
 
       // Default: full route — dashed throughout
       tourRouteLayer = L.layerGroup().addTo(map);
@@ -437,7 +448,7 @@ export function initCoreMap(ctx) {
         if (item.image) {
           const previewHtml =
             `<div class="marker-preview">
-               <img src="${escapeHtml(item.image)}" alt="" loading="lazy" decoding="async">
+               <img src="${escapeHtml(thumbUrl(item.image))}" data-full="${escapeHtml(item.image)}" alt="" loading="lazy" decoding="async">
                <div class="cap">${escapeHtml(_locField(item, 'title'))}</div>
              </div>`;
           marker.bindTooltip(previewHtml, {
@@ -600,9 +611,9 @@ export function initCoreMap(ctx) {
         ? `<div class="hero-compare" data-compare="1" role="group" aria-label="Comparație înainte–acum">
              <img class="hero-compare-now" src="${escapeHtml(item.image_now)}" alt="${escapeHtml(titleTxt)} — ${escapeHtml(nowLabel)}" decoding="async">
              <img class="hero-compare-then" src="${escapeHtml(item.image_then)}" alt="${escapeHtml(titleTxt)} — ${escapeHtml(thenLabel)}" fetchpriority="high" decoding="async">
-             <div class="hero-compare-handle" aria-hidden="true">
-               <span class="hc-arrow hc-left">‹</span>
-               <span class="hc-arrow hc-right">›</span>
+             <div class="hero-compare-handle" role="slider" aria-label="Cursor comparație înainte–acum" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+               <span class="hc-arrow hc-left" aria-hidden="true">‹</span>
+               <span class="hc-arrow hc-right" aria-hidden="true">›</span>
              </div>
              <span class="hero-compare-label hc-label-then">${escapeHtml(thenLabel)}</span>
              <span class="hero-compare-label hc-label-now">${escapeHtml(nowLabel)}</span>
@@ -698,8 +709,18 @@ export function initCoreMap(ctx) {
            </div>`
         : '';
       const sourceHtml = '';
+      // Reconstrucții 3D interactive (cladiri-disparute-3d.html)
+      const MODELS_3D_LOC_IDS = ['loc-229'];
+      const model3dHtml = MODELS_3D_LOC_IDS.includes(item.id)
+        ? `<div class="ar-pilot-card" style="margin-top:14px;margin-bottom:14px;">
+             <div class="ar-pilot-badge">🏛️ RECONSTRUCȚIE 3D · 360°</div>
+             <h4>${langEn ? 'Explore the 3D architectural model' : 'Explorează clădirea reconstruită 3D'}</h4>
+             <p>${langEn ? 'Rotate 360°, inspect the Viennese clock tower, switch between day and evening lighting, and compare directly with the 1900 archival photographs.' : 'Rotește 360° modelul tridimensional al Casei Helder, inspectează turnul cu ceasul vienez, comută între zi și seară și compară direct cu fotografiile din 1900.'}</p>
+             <a href="cladiri-disparute-3d.html#${escapeHtml(item.id)}" class="ar-pilot-btn">${langEn ? 'Open 3D Inspector →' : 'Deschide reconstrucția 3D →'}</a>
+           </div>`
+        : '';
       // Pilot AR — atașat la punctele care fac parte din experiența Piața Regală
-      const AR_PILOT_LOC_IDS = ['loc-84', 'loc-127', 'loc-135', 'loc-255'];  // Statuia Negri, Bodega Suré, Cinema Louvru, Piața Regală
+      const AR_PILOT_LOC_IDS = ['loc-84', 'loc-127', 'loc-135', 'loc-229', 'loc-255'];  // Statuia Negri, Bodega Suré, Cinema Louvru, Casa Helder, Piața Regală
       const arPilotHtml = AR_PILOT_LOC_IDS.includes(item.id)
         ? `<div class="ar-pilot-card">
              <div class="ar-pilot-badge">🥽 PILOT AR</div>
@@ -713,6 +734,7 @@ export function initCoreMap(ctx) {
         <h2>${escapeHtml(titleTxt)}</h2>
         ${locationTxt && locationTxt !== titleTxt ? `<p class="addr">${escapeHtml(locationTxt)}</p>` : ''}
         ${heroImg}
+        ${model3dHtml}
         ${enNoticeHtml}
         ${galleryHtml}
         <div class="prose">${proseHtml}</div>
@@ -721,6 +743,7 @@ export function initCoreMap(ctx) {
       `;
       detail.dataset.open = '1';
       detail.setAttribute('aria-hidden', 'false');
+      detail.inert = false;
       detailScroll.scrollTop = 0;
       // If the rendered hero is a before/after comparison, wire up the slider.
       const compareEl = detailScroll.querySelector('.hero-compare[data-compare="1"]');
@@ -853,6 +876,7 @@ export function initCoreMap(ctx) {
         pct = Math.max(0, Math.min(100, pct));
         thenImg.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
         handle.style.left = pct + '%';
+        handle.setAttribute('aria-valuenow', String(Math.round(pct)));
         root.dataset.pct = String(pct);
       };
       const setFromClientX = (clientX) => {
@@ -927,6 +951,7 @@ export function initCoreMap(ctx) {
     function closeDetail() {
       delete detail.dataset.open;
       detail.setAttribute('aria-hidden', 'true');
+      detail.inert = true;
       if (ctx.activeTour) drawTourRoute();
       // Reset deep link (păstrăm doar tour/hunt activ, dacă există)
       // Dacă intrarea curentă din istoric e una împinsă de noi la deschidere,
@@ -1012,7 +1037,12 @@ export function initCoreMap(ctx) {
     ctx.openDetail = openDetail;
     // Expus pentru main.js: după ce datele complete se îmbină în ctx.locations,
     // reconstruim indexul Fuse ca să caute și în descrieri.
-    ctx.rebuildFuseIndex = () => { fuseIndex = null; rebuildFuseIndex(); };
+    ctx.rebuildFuseIndex = () => {
+      fuseIndex = null;
+      fuseQuery = '';
+      rebuildFuseIndex();
+      if (search.value.trim()) render();
+    };
     ctx.closeDetail = closeDetail;
     ctx.closeLightbox = closeLightbox;
     ctx.openImageInLightbox = openImageInLightbox;

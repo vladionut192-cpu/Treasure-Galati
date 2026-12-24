@@ -44,29 +44,19 @@
     a { color: #2c6157; text-decoration: none; font-weight: 600; }
     a:hover { text-decoration: underline; }
     .loader { margin-top: 30px; padding-top: 18px; border-top: 1px solid #d8d6cf; font-size: 14px; }
+    .cta-btn {
+      display: inline-block; padding: 10px 18px; background: #2c6157; color: #fff;
+      border-radius: 6px; font-weight: 600; text-decoration: none;
+    }
+    .cta-btn:hover { background: #224c44; text-decoration: none; }
   </style>
-
-  <!-- Redirect to SPA after a moment (JS-side; preserves the deep-link context). -->
-  <script>
-    (function () {
-      // Don't redirect bots/crawlers — let them see the static page with OG tags.
-      var ua = navigator.userAgent || "";
-      var isBot = /bot|crawler|spider|facebookexternalhit|twitterbot|whatsapp|telegram|linkedin|slack/i.test(ua);
-      if (!isBot) {
-        var target = "https://ionpeblog.ro/galati_map/?triv=triv-4";
-        // Quick redirect (50ms) — short enough to feel instant, long enough for
-        // crawlers that DO render JS to capture OG.
-        setTimeout(function () { window.location.replace(target); }, 50);
-      }
-    })();
-  </script>
 </head>
 <body>
-  <p class="logo">Heritage Galați</p>
+  <p class="logo"><a href="https://ionpeblog.ro/galati_map/?triv=triv-4">Heritage Galați</a></p>
   <h1>Duty-free la scară de oraș, 45 de ani</h1>
   
   <img class="hero" src="https://ionpeblog.ro/assets/images/local/duty-free-la-scara-de-oras-45-de-ani-41951ed2.jpg" alt="Duty-free la scară de oraș, 45 de ani" loading="lazy">
   <p>Între 1837 și 1882, Galațiul a fost port liber, orice vapor din lume putea acosta fără taxe. Plecau curse directe spre Marsilia, Genova, Napoli, Malta, Istanbul, Salonic, Izmir, Alexandria, Pireu, și…</p>
-  <p class="loader"><a href="https://ionpeblog.ro/galati_map/?triv=triv-4">Deschide pe hartă</a></p>
+  <p class="loader"><a class="cta-btn" href="https://ionpeblog.ro/galati_map/?triv=triv-4">Deschide pe hartă →</a></p>
 </body>
 </html>

@@ -3,32 +3,11 @@
 // sheets, pin-link-urile din articole și guard-ul de overflow.
 export function initChrome(ctx) {
   const { map, locations, openDetail, highlight } = ctx;
-    // ─── Runtime overflow guard ──────────────────────────────────
-    // Detect if anything ever causes horizontal scroll on the document
-    // and log the offenders to console (open DevTools to see).
-    function checkOverflow() {
-      const sw = document.documentElement.scrollWidth;
-      const cw = document.documentElement.clientWidth;
-      if (sw <= cw) return;
-      console.warn(`[overflow guard] body extinde ${sw}px peste ${cw}px viewport — căutare elemente vinovate:`);
-      const ww = window.innerWidth;
-      let count = 0;
-      document.querySelectorAll('*').forEach(el => {
-        if (count >= 8) return;
-        const r = el.getBoundingClientRect();
-        if (r.right > ww + 1 && r.width > 0 && r.height > 0) {
-          console.warn('  →', el.tagName, el.className, `w=${Math.round(r.width)} x=${Math.round(r.left)}–${Math.round(r.right)}`, el);
-          count++;
-        }
-      });
-    }
-    window.addEventListener('load', () => setTimeout(checkOverflow, 1500));
-    window.addEventListener('resize', () => setTimeout(checkOverflow, 200));
-
     // ─── Top nav: page switching ─────────────────────────────────
     // ATENȚIE: filtrăm pe `[data-page]` ca să excludem butoanele din lang-picker
     // (sunt în același <nav> și le-am prinde fără data-page → activatePage(undefined)
     // ar șterge clasa `map-mode` de pe body și harta ar dispărea la switch RO/EN).
+    const VALID_PAGES = ['map', 'stories', 'battle', 'about', 'trivia', 'contribute'];
     const navBtns = document.querySelectorAll('.topbar nav button[data-page]');
     const pages = document.querySelectorAll('.page');
     function refreshMapLayout() {
@@ -47,7 +26,8 @@ export function initChrome(ctx) {
       document.body.scrollLeft = 0;
       refreshMapLayout();
     }
-    function activatePage(pageId) {
+    function activatePage(pageId, keepSubHash) {
+      if (!VALID_PAGES.includes(pageId)) return;
       document.documentElement.classList.toggle('map-mode', pageId === 'map');
       document.body.classList.toggle('map-mode', pageId === 'map');
       navBtns.forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
@@ -56,12 +36,39 @@ export function initChrome(ctx) {
       if (pageId === 'map' && map) {
         refreshMapLayout();
       }
-      // Update hash (no scroll)
-      if (history.replaceState) history.replaceState(null, '', '#' + pageId);
+      // Update hash (no scroll) unless preserving a sub-route like #stories/slug
+      const curHash = (location.hash || '').replace('#', '');
+      const hasSubRoute = keepSubHash && curHash.startsWith(pageId + '/');
+      if (!hasSubRoute && history.replaceState) {
+        history.replaceState(null, '', '#' + pageId);
+      }
       resetDocumentScroll();
     }
 
     navBtns.forEach(btn => btn.addEventListener('click', () => activatePage(btn.dataset.page)));
+
+    // Internal links pointing to #map, #about, #contribute, #stories
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || a.classList.contains('skip-link')) return;
+      const raw = (a.getAttribute('href') || '').slice(1);
+      const base = raw.split('/')[0];
+      if (VALID_PAGES.includes(base)) {
+        e.preventDefault();
+        if (raw.includes('/')) {
+          location.hash = '#' + raw;
+        }
+        activatePage(base, raw.includes('/'));
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      const h = (location.hash || '#map').replace('#', '');
+      const base = h.split('/')[0];
+      if (VALID_PAGES.includes(base)) {
+        activatePage(base, true);
+      }
+    });
 
     // ─── Skip link ────────────────────────────────────────────────────────
     // Mută focusul în lista de locații, nu în hartă: containerul Leaflet e
@@ -144,21 +151,27 @@ export function initChrome(ctx) {
     const layersBackdrop = document.getElementById('layers-sheet-backdrop');
 
     // Configurarea portal-urilor: nod sursă, slot mobil, ancoră de re-inserare
+    const footerNote = document.querySelector('aside.sidebar .footer-note');
     const portals = [
       {
         node:    document.getElementById('layer-controls'),
         slot:    document.getElementById('mobile-layers-slot'),
-        anchor:  document.getElementById('count'),
+        anchor:  document.getElementById('list'),
+      },
+      {
+        node:    document.getElementById('panel-locations'),
+        slot:    document.getElementById('mobile-locations-slot'),
+        anchor:  footerNote,
       },
       {
         node:    document.getElementById('panel-tours'),
         slot:    document.getElementById('mobile-tours-slot'),
-        anchor:  null, // appendChild la sidebarParent
+        anchor:  footerNote,
       },
       {
         node:    document.getElementById('panel-hunts'),
         slot:    document.getElementById('mobile-hunts-slot'),
-        anchor:  null,
+        anchor:  footerNote,
       },
     ].map(p => ({ ...p, sidebarParent: p.node?.parentElement }));
 
@@ -184,6 +197,10 @@ export function initChrome(ctx) {
     // Doar un sheet poate fi deschis simultan. `onOpen` e o lazy hook care
     // re-randă conținutul (ex: tour cards) la deschidere.
     const sheets = [
+      { sheet: document.getElementById('mobile-locations-panel'),
+        fab:   document.getElementById('locations-fab'),
+        close: document.getElementById('locations-sheet-close'),
+        onOpen: null },
       { sheet: document.getElementById('mobile-layers-panel'),
         fab:   document.getElementById('layers-fab'),
         close: document.getElementById('layers-sheet-close'),
@@ -233,6 +250,10 @@ export function initChrome(ctx) {
       });
       s.close?.addEventListener('click', () => closeSheet(s));
     });
+    // Pe mobil, click pe un obiectiv din listă sau dintr-un tur închide sheet-ul
+    document.getElementById('list')?.addEventListener('click', (e) => {
+      if (mqMobile.matches && e.target.closest('.item')) closeAllSheets();
+    });
     layersBackdrop?.addEventListener('click', closeAllSheets);
     // Esc închide orice sheet deschis (paritate cu meniul hamburger)
     document.addEventListener('keydown', (e) => {
@@ -266,8 +287,8 @@ export function initChrome(ctx) {
     // (apelat la finalul blocului events ca să evite temporal-dead-zone).
     const initialHash = (location.hash || '#map').replace('#', '');
     const initialBase = initialHash.split('/')[0];
-    if (['map','stories','battle','about','trivia','contribute'].includes(initialBase)) {
-      activatePage(initialBase);
+    if (VALID_PAGES.includes(initialBase)) {
+      activatePage(initialBase, true);
     }
     window.addEventListener('load', resetDocumentScroll);
     window.addEventListener('resize', () => {

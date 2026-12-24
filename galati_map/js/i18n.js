@@ -256,6 +256,21 @@
       'ar.error_msg': 'Ceva nu a mers bine.',
       'ar.retry': 'Reîncearcă',
       'ar.back': '← Înapoi',
+      'nav.models3d': 'Clădiri 3D',
+      'm3d.catalog_label': 'Atelier 3D · Pe rând:',
+      'm3d.btn_night': 'Iluminat de seară',
+      'm3d.btn_wireframe': 'Schiță arhitecturală',
+      'm3d.btn_pins': 'Pini detalii (1–6)',
+      'm3d.btn_rotate': 'Rotație 360°',
+      'm3d.btn_chime': 'Bate ceasul Helder',
+      'm3d.stage_hint': '🖱️ Trage pentru rotire 360° · Scroll pentru zoom · Click dreapta pentru pan',
+      'm3d.pin_section': 'Detaliu arhitectural selectat',
+      'm3d.pin_click_hint': 'Click pe pinii 1–6',
+      'm3d.photos_section': 'Fotografii de epocă (Surse 3D)',
+      'm3d.specs_section': 'Fișa tehnică a clădirii',
+      'm3d.story_section': 'Povestea clădirii',
+      'm3d.view_on_map': 'Vezi locul pe hartă',
+      'm3d.view_in_ar': 'Piața Regală în AR',
     },
     en: {
       // ──────── NAV / TOPBAR ────────
@@ -264,6 +279,7 @@
       'nav.stories': 'Stories',
       'nav.lists': 'Lists',
       'nav.maps': 'Maps',
+      'nav.models3d': '3D Buildings',
       'nav.about': 'About',
       'nav.contribute': 'Contribute',
       'nav.menu': 'Menu',
@@ -507,6 +523,20 @@
       'ar.error_msg': 'Something went wrong.',
       'ar.retry': 'Try again',
       'ar.back': '← Back',
+      'm3d.catalog_label': '3D Studio · Step by step:',
+      'm3d.btn_night': 'Evening lighting',
+      'm3d.btn_wireframe': 'Architectural blueprint',
+      'm3d.btn_pins': 'Detail pins (1–6)',
+      'm3d.btn_rotate': '360° Rotate',
+      'm3d.btn_chime': 'Strike Helder Clock',
+      'm3d.stage_hint': '🖱️ Drag to rotate 360° · Scroll to zoom · Right-click to pan',
+      'm3d.pin_section': 'Selected architectural detail',
+      'm3d.pin_click_hint': 'Click pins 1–6',
+      'm3d.photos_section': 'Archival Photographs (3D Sources)',
+      'm3d.specs_section': 'Technical Specifications',
+      'm3d.story_section': 'Story of the Building',
+      'm3d.view_on_map': 'View site on map',
+      'm3d.view_in_ar': 'Royal Square in AR',
     },
   };
 
@@ -592,9 +622,14 @@
     // 4. Notă pentru utilizatori EN despre descrierile încă în română
     const noteEl = document.getElementById('detail-ro-notice');
     if (noteEl) {
-      const lang = getLang();
       noteEl.hidden = (lang !== 'en');
       noteEl.textContent = t('detail.no_translation');
+    }
+    // 5. Sincronizează <link rel="canonical"> cu hreflang activ când URL-ul are ?lang=en
+    const canonEl = document.querySelector('link[rel="canonical"]');
+    const altEl = document.querySelector(`link[rel="alternate"][hreflang="${lang}"]`);
+    if (canonEl && altEl && altEl.href) {
+      canonEl.href = altEl.href;
     }
   }
 
@@ -605,6 +640,11 @@
   window.setLang = setLang;
   window.applyTranslations = applyTranslations;
 
-  // Set lang attribute la HTML la load
+  // Set lang attribute la HTML la load + aplică traducerile când DOM-ul e gata
   document.documentElement.setAttribute('lang', getLang());
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyTranslations, { once: true });
+  } else {
+    applyTranslations();
+  }
 })();

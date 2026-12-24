@@ -155,7 +155,8 @@ def validate_cross_references(valid: dict) -> None:
                          f"(rămășiță din vechea legătură; se poate șterge)")
 
     # treasure_hunts.json — `loc_id` e opțional (checkpoint-urile au lat/lon
-    # proprii), dar dacă există trebuie să rezolve.
+    # proprii), dar dacă există trebuie să rezolve și să aibă coordonate aliniate.
+    locs_by_id = {L.get("id"): L for L in locs_list if L.get("id")}
     hp = "galati_map/treasure_hunts.json"
     if hp in valid:
         for h in valid[hp].get("hunts", []):
@@ -164,6 +165,13 @@ def validate_cross_references(valid: dict) -> None:
                 if lid and lid not in id_set:
                     err(f"treasure_hunts.json {h['id']}.{cp.get('id')}: "
                         f"loc_id {lid} nu există")
+                elif lid and lid in locs_by_id:
+                    loc = locs_by_id[lid]
+                    dlat = abs((cp.get("lat") or 0) - (loc.get("lat") or 0))
+                    dlon = abs((cp.get("lon") or 0) - (loc.get("lon") or 0))
+                    if dlat > 0.0005 or dlon > 0.0005:
+                        err(f"treasure_hunts.json {h['id']}.{cp.get('id')}: "
+                            f"coordonate decalate față de {lid} (Δlat={dlat:.4f}, Δlon={dlon:.4f})")
 
 
 def validate_timeline_events(valid: dict) -> None:

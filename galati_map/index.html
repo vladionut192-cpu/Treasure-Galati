@@ -84,6 +84,7 @@
       <button data-page="stories" type="button" data-i18n="nav.stories">Povești</button>
       <a href="./lists.html" class="nav-link" type="button" data-i18n="nav.lists">Liste</a>
       <a href="./maps.html" class="nav-link" type="button" data-i18n="nav.maps">Hărți</a>
+      <a href="./cladiri-disparute-3d.html" class="nav-link" type="button" data-i18n="nav.models3d">Clădiri 3D</a>
       <button data-page="about" type="button" data-i18n="nav.about">Despre</button>
       <button data-page="contribute" type="button" data-i18n="nav.contribute">Contribuie</button>
       <div class="lang-picker" id="lang-picker">
@@ -323,7 +324,10 @@
         </button>
       </div>
 
-      <!-- Mobile-only: FAB-uri + bottom-sheet pentru straturi, tururi și aventuri -->
+      <!-- Mobile-only: FAB-uri + bottom-sheet pentru locații, straturi, tururi și aventuri -->
+      <button class="locations-fab" id="locations-fab" type="button" data-i18n-aria-label="tab.locations.title" aria-label="Caută și filtrează locații" aria-expanded="false" aria-controls="mobile-locations-panel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
       <button class="hunts-fab" id="hunts-fab" type="button" aria-label="Treasure Hunts" aria-expanded="false" aria-controls="mobile-hunts-panel">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l3-4h12l3 4-9 14L3 7z"/><path d="M3 7h18"/><path d="M9 7l3-4 3 4"/></svg>
       </button>
@@ -333,6 +337,13 @@
       <button class="layers-fab" id="layers-fab" type="button" aria-label="Straturi hartă" aria-expanded="false" aria-controls="mobile-layers-panel">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8 12 14 2 8 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
       </button>
+      <div class="layers-sheet" id="mobile-locations-panel" hidden>
+        <div class="layers-sheet-header">
+          <h3 data-i18n="tab.locations">Locații</h3>
+          <button class="layers-sheet-close" id="locations-sheet-close" type="button" aria-label="Închide">×</button>
+        </div>
+        <div class="layers-sheet-body" id="mobile-locations-slot"><!-- #panel-locations is moved here on mobile --></div>
+      </div>
       <div class="layers-sheet" id="mobile-layers-panel" hidden>
         <div class="layers-sheet-header">
           <h3>Straturi hartă</h3>
@@ -532,7 +543,7 @@
           </form>
         </div>
       </div>
-      <article class="detail" id="detail" aria-hidden="true">
+      <article class="detail" id="detail" aria-hidden="true" inert>
         <div class="topbar">
           <span class="crumbs" id="crumbs">Obiectiv</span>
           <button class="close" id="close-detail" aria-label="Închide">×</button>
@@ -672,7 +683,7 @@
           </div>
           <div class="comic-stage">
             <button class="comic-nav prev" id="comic-prev" type="button" aria-label="Pagina anterioară">‹</button>
-            <img id="comic-page" src="../assets/images/comic-1918/01.jpg" alt="Bătălia de la Galați — coperta" loading="eager" decoding="async">
+            <img id="comic-page" src="../assets/images/comic-1918/01.jpg" alt="Bătălia de la Galați — coperta" loading="lazy" decoding="async">
             <button class="comic-nav next" id="comic-next" type="button" aria-label="Pagina următoare">›</button>
           </div>
           <div class="comic-counter" id="comic-counter">Pagina 1 / 18</div>

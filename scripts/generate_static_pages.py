@@ -205,30 +205,20 @@ PAGE_TEMPLATE = """<!doctype html>
     a {{ color: #2c6157; text-decoration: none; font-weight: 600; }}
     a:hover {{ text-decoration: underline; }}
     .loader {{ margin-top: 30px; padding-top: 18px; border-top: 1px solid #d8d6cf; font-size: 14px; }}
+    .cta-btn {{
+      display: inline-block; padding: 10px 18px; background: #2c6157; color: #fff;
+      border-radius: 6px; font-weight: 600; text-decoration: none;
+    }}
+    .cta-btn:hover {{ background: #224c44; text-decoration: none; }}
   </style>
-
-  <!-- Redirect to SPA after a moment (JS-side; preserves the deep-link context). -->
-  <script>
-    (function () {{
-      // Don't redirect bots/crawlers — let them see the static page with OG tags.
-      var ua = navigator.userAgent || "";
-      var isBot = /bot|crawler|spider|facebookexternalhit|twitterbot|whatsapp|telegram|linkedin|slack/i.test(ua);
-      if (!isBot) {{
-        var target = "{spa_url}";
-        // Quick redirect (50ms) — short enough to feel instant, long enough for
-        // crawlers that DO render JS to capture OG.
-        setTimeout(function () {{ window.location.replace(target); }}, 50);
-      }}
-    }})();
-  </script>
 </head>
 <body>
-  <p class="logo">Heritage Galați</p>
+  <p class="logo"><a href="{spa_url}">Heritage Galați</a></p>
   <h1>{title}</h1>
   {where}
   {hero_img}
   {prose}
-  <p class="loader"><a href="{spa_url}">{cta}</a></p>
+  <p class="loader"><a class="cta-btn" href="{spa_url}">{cta} →</a></p>
 </body>
 </html>
 """
@@ -625,6 +615,8 @@ def generate_sitemap(urls: list[str]) -> None:
     for root in [
         f"{BASE_URL}/galati_map/index.html",
         f"{BASE_URL}/galati_map/lists.html",
+        f"{BASE_URL}/galati_map/maps.html",
+        f"{BASE_URL}/galati_map/cladiri-disparute-3d.html",
         f"{BASE_URL}/galati_map/batalia-galati-1918.html",
         f"{BASE_URL}/galati_map/piata-regala-ar.html",
     ]:
@@ -650,7 +642,7 @@ def main() -> int:
     nlg = generate_legende(urls)
     print(f"  ✓ {nlg} legendă pages  → galati_map/leg/")
     generate_sitemap(urls)
-    print(f"  ✓ sitemap.xml ({len(urls) + 4} URLs)")
+    print(f"  ✓ sitemap.xml ({len(urls) + 6} URLs)")
     print(f"\nTotal: {nl + nt + nh + ntr + nlg} static pages + 1 sitemap.")
     return 0
 

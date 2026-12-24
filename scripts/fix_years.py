@@ -88,12 +88,19 @@ STATUS = [
     ("loc-110", "lost", "Stare: dispărută, clădirile au primit alte funcțiuni "
                         "(fabrica nu mai există, dar clădirile stau în picioare)"),
     ("loc-150", "ruin", "Stare: închisă și abandonată după anii 1990 (nu „active”)"),
+    ("loc-262", "active", "Stare: activ (sediu FEAA, Universitatea Dunărea de Jos) — clădirea stă în picioare"),
 ]
 
-# `category` clar greșită. Taxonomia are o problemă mai mare, notată separat:
-# nu există categorie de sănătate, iar spitalele stau în cinci categorii diferite.
+# `year_demolished` atestat explicit în REPERE / descriere.
+YEAR_DEMOLISHED = [
+    ("loc-127", 1944, "Dispariție: distrusă la bombardamentele și minarea Străzii Mari în august 1944"),
+    ("loc-134", 1908, "Dispariție: demolat ca insalubru și nesigur în martie 1908"),
+    ("loc-269", 1975, "Stare: demolată integral în jurul anului 1975"),
+]
+
+# `category` clar greșită.
 CATEGORY = [
-    ("loc-98",  "Alte locuri", "spital, nu unitate de învățământ"),
+    ("loc-98",  "Sănătate", "spital (categoria Sănătate), nu unitate de învățământ"),
     ("loc-106", "Alte locuri", "azil de bătrâni, nu unitate de învățământ"),
 ]
 
@@ -149,6 +156,16 @@ def main() -> int:
             l["status"] = st
         n += 1
 
+    print("\nyear_demolished")
+    for lid, year, why in YEAR_DEMOLISHED:
+        l = by.get(lid)
+        if l is None or l.get("year_demolished") == year:
+            continue
+        print(f"  {lid:<9} {str(l.get('year_demolished')):>6} → {year:<6} {why[:56]}")
+        if not args.dry_run:
+            l["year_demolished"] = year
+        n += 1
+
     print("\ncategory")
     for lid, cat, why in CATEGORY:
         l = by.get(lid)
@@ -162,7 +179,7 @@ def main() -> int:
     # Câte fișe rămân invizibile pe rigla dinainte de 1990.
     blind = [l["id"] for l in locs if l.get("year_built") is None]
     print(f"\n{n} modificări; {len(blind)} fișe rămân fără year_built "
-          f"(vizibile doar de la 1990, core-map.js:261)")
+          f"(vizibile doar de la 1990, core-map.js:281)")
 
     if args.dry_run:
         print("\n(dry-run, nimic scris)")

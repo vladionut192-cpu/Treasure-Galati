@@ -96,6 +96,7 @@ Options -Indexes
   # trei butoane cu `onclick` folosesc acum `data-act`, deci nici aici nu e
   # nevoie de `unsafe-inline`.
   <Files "piata-regala-ar.html">
+    Header set Permissions-Policy "geolocation=(self), camera=(self), microphone=()"
     Header set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; script-src 'self' 'unsafe-eval' https://aframe.io https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://aframe.io https://cdn.jsdelivr.net; media-src 'self' blob: mediastream:; worker-src 'self' blob:"
   </Files>
 </IfModule>
