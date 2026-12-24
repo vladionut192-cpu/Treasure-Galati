@@ -22,8 +22,8 @@ const BUILDINGS_CATALOG = [
     name_en: '“St. George” Fortified Church',
     years: '1664–1962',
     image: '../assets/images/local/biserica-fortificata-sf-gheorghe-disparuta-in-1962-9d8b32ee.jpg',
-    blurb: 'Ctitorie din 1664 a negustorului Hagi Mihalache, unde au fost îngropați hatmanul Mazepa (1709) și caimacamul Vogoride. Demolată în 1962 pentru sistematizarea Falezei.',
-    blurb_en: 'Founded in 1664 on the Danube bank, burial site of Hetman Ivan Mazepa (1709). Demolished by the communist regime in 1962.'
+    blurb: 'Biserică refăcută în 1664 de negustorul Hagi Mihalache, unde a fost îngropat hatmanul Mazepa (1709). Demolată în 1962.',
+    blurb_en: 'Rebuilt in 1664 by the merchant Hagi Mihalache; burial place of Hetman Ivan Mazepa (1709). Demolished in 1962.'
   },
   {
     id: 'loc-114',
@@ -42,7 +42,7 @@ const BUILDINGS_CATALOG = [
     order: 4,
     name: 'Palatul Bursei (Bursa de Mărfuri)',
     name_en: 'Commodity Exchange Palace',
-    years: '1845–1944',
+    years: '1845–1910',
     image: '../assets/images/local/bursa-de-marfuri-galati-palatul-bursei-0ab4a153.jpg',
     blurb: 'Inima financiară și comercială a portului liber Galați, unde se stabileau cotațiile cerealelor la Dunăre.',
     blurb_en: 'The financial and grain-trading heart of the Free Port of Galați.'
@@ -66,8 +66,8 @@ const BUILDINGS_CATALOG = [
     name_en: '“St. Sophia” Church',
     years: '1872–1963',
     image: '../assets/images/local/biserica-sfanta-sofia-demolata-in-1963-df017e0f.jpg',
-    blurb: 'Monumentală biserică cu două turle, demolată în anul 1963 în timpul regimului comunist.',
-    blurb_en: 'Monumental twin-towered church, demolished in 1963 during the communist systematisation.'
+    blurb: 'Biserică monumentală, demolată în 1963 în timpul regimului comunist.',
+    blurb_en: 'Monumental church, demolished in 1963 under the communist regime.'
   },
   {
     id: 'loc-134',
@@ -75,10 +75,10 @@ const BUILDINGS_CATALOG = [
     order: 7,
     name: 'Teatrul Papadopol / Passalacqua',
     name_en: 'Papadopol / Passalacqua Theatre',
-    years: '1898–1908',
+    years: '1898–?',
     image: '../assets/images/local/teatrul-papadopol-passalacqua-1898-distrus-de-incendiu-249f86ff.jpg',
-    blurb: 'Sala mare de spectacole a Galațiului de la 1900, avariată de incendiu și demolată în martie 1908.',
-    blurb_en: 'Galați’s grand turn-of-the-century theatre hall, demolished in March 1908.'
+    blurb: 'Prima sală din Galați construită anume pentru spectacole, inaugurată la 28 decembrie 1898 și distrusă ulterior de un incendiu.',
+    blurb_en: 'The first hall in Galați built for performances, opened on 28 December 1898 and later destroyed by fire.'
   }
 ];
 

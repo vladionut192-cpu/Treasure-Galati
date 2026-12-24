@@ -29,9 +29,11 @@ Tot ce nu servește direct unul din cele patru puncte vine după lansare.
 - [ ] **Vlad**: decizia pentru cele 257 de fotografii recente din grupuri Facebook (cer voie / înlocuiesc / scot)
 - [ ] **Vlad**: confirmarea anului pentru cele 389 de imagini nedatate (198 alb-negru, 191 color)
 - [ ] Autorul și licența afișate sub fiecare imagine
-- [ ] Lista faptelor cu risc mare (~10), cu ce spune fiecare sursă — **Vlad** verifică în cărțile tipărite ce nu se lămurește digital
+- [x] Faptele cu risc mare verificate în surse (21): 13 corectate pe site, inclusiv trei ani de demolare fără sursă puși chiar în decembrie
+- [ ] **Vlad**: cele 12 rămase, în `Surse/de-verificat-tiparit.md` (prima: placa Monumentului „13 Iunie 1916”)
+- [x] Lista de fotografiat pentru imaginile recente: `Surse/de-fotografiat.md` (123 de obiective, pe cartiere)
 - [ ] Sursele afișate în fișa locației (slotul există în `core-map.js`, e gol)
-- [ ] Catalogul 3D pus de acord cu datele din fișe (ani, stare)
+- [x] Catalogul 3D pus de acord cu datele din fișe (rămân Gara CFR și Hotel Bristol, în lista de verificat)
 
 ## Faza 3 — Completare
 

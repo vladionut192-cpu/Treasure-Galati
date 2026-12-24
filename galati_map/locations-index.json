@@ -2197,7 +2197,7 @@
     "article": "../assets/articles/biserica-fortificata-sf-gheorghe-disparuta/index.html",
     "source": "",
     "number": 96,
-    "year_built": 1600,
+    "year_built": 1664,
     "status": "demolished",
     "year_demolished": 1962,
     "period": null,
@@ -2392,7 +2392,7 @@
     "lon": 28.048984510936553,
     "geocoded_as": "Coordonate verificate manual de utilizator",
     "category": "Monumente",
-    "excerpt": "Monumentul „13 Iunie 1916” de pe strada Portului marchează Bătălia de la Galați, una dintre puținele victorii românești asupra trupelor bolșevice ruse aflate în retragere haotică la finalul Primului Război Mondial. Confruntarea s-a petrecut în ianuarie 1918, după calendarul iulian, dată care apare în alte reprezentări drept 13 iunie.",
+    "excerpt": "Monumentul „13 Iunie 1916” de pe strada Portului marchează Bătălia de la Galați, una dintre puținele victorii românești asupra trupelor bolșevice ruse aflate în retragere haotică la finalul Primului Război Mondial. Data de pe monument nu se potrivește cu bătălia din ianuarie 1918, iar ce comemorează exact e în curs de verificare.",
     "image": "../assets/images/local/monumentul-13-iunie-1916-61af10a4.jpg",
     "article": "../assets/articles/monument-13-iunie-1916-str-portului-cc-str-george-enescu/index.html",
     "source": "",
@@ -2406,7 +2406,7 @@
     "style": null,
     "title_en": "Monument “June 13, 1916”",
     "location_en": "Portului St., corner with George Enescu St.",
-    "excerpt_en": "The monument “June 13, 1916” on Portului St. marks the Battle of Galați, one of the few Romanian victories over the Russian Bolshevik troops retreating in disorder at the end of the First World War. The clash took place in January 1918 by the Julian calendar, a date that appears in other accounts as June 13."
+    "excerpt_en": "The monument “June 13, 1916” on Portului St. marks the Battle of Galați, one of the few Romanian victories over the Russian Bolshevik troops retreating in disorder at the end of the First World War. The date on the monument does not match the battle of January 1918, and what exactly it commemorates is being verified."
   },
   {
     "id": "loc-105",
@@ -2961,7 +2961,7 @@
     "number": 127,
     "year_built": 1931,
     "status": "demolished",
-    "year_demolished": 1944,
+    "year_demolished": null,
     "period": "interbelic",
     "architect": null,
     "owner": null,
@@ -3129,7 +3129,7 @@
     "number": 134,
     "year_built": 1898,
     "status": "demolished",
-    "year_demolished": 1908,
+    "year_demolished": null,
     "period": "belle-epoque",
     "architect": null,
     "owner": null,
@@ -4048,14 +4048,14 @@
     "lon": 27.7319,
     "geocoded_as": "Adăugat din script (research județ Galați 2026-05-10)",
     "category": "Lăcașuri de cult",
-    "excerpt": "Mănăstirea Adam este una dintre cele mai vechi vetre monastice din sudul Moldovei, ridicată pe Dealul Apărătura, cea mai înaltă cotă din pădurile satului Adam, comuna Drăgușeni. A fost ctitorită la 14 octombrie 1652 de căpitanul Adam, intrat mai târziu în călugărie sub numele Varvara, împreună cu frații săi Costi, Movilă și Dabija. Satul a păstrat numele ctitorului.",
+    "excerpt": "Mănăstirea Adam este una dintre cele mai vechi vetre monastice din sudul Moldovei, ridicată pe Dealul Apărătura, cea mai înaltă cotă din pădurile satului Adam, comuna Drăgușeni. A fost ctitorită la 14 octombrie 1652 de căpitanul Adam, intrat mai târziu în călugărie sub numele Varnava (sau Varlaam), împreună cu frații săi Costi, Movilă și Dabija. Satul a păstrat numele ctitorului.",
     "status": "active",
     "year_built": 1813,
     "year_demolished": null,
     "article": "../assets/articles/manastirea-adam/index.html",
     "title_en": "“Dormition of the Mother of God” Monastery - Adam",
     "location_en": "Adam village, Drăgușeni commune",
-    "excerpt_en": "Adam Monastery is one of the oldest monastic sites in southern Moldavia, raised on Dealul Apărătura, the highest point in the woods of Adam village, Drăgușeni commune. It was founded on 14 October 1652 by captain Adam, who later entered monastic life under the name Varvara, together with his brothers Costi, Movilă and Dabija. The village kept the name of the founder."
+    "excerpt_en": "Adam Monastery is one of the oldest monastic sites in southern Moldavia, raised on Dealul Apărătura, the highest point in the woods of Adam village, Drăgușeni commune. It was founded on 14 October 1652 by captain Adam, who later entered monastic life under the name Varnava (or Varlaam), together with his brothers Costi, Movilă and Dabija. The village kept the name of the founder."
   },
   {
     "id": "loc-193",
@@ -5254,7 +5254,7 @@
     "category": "Industrie",
     "status": "demolished",
     "year_built": 1907,
-    "year_demolished": 1975,
+    "year_demolished": null,
     "excerpt": "Moara „Steaua” a fost una dintre cele mai mari mori cu aburi din România de dinaintea Primului Război Mondial. Societatea pe acțiuni s-a înființat în 1907, iar moara a intrat în funcțiune în 1909, în zona portuară veche, lângă docuri. Măcina circa 30 de vagoane de cereale în 24 de ore. A dispărut în sistematizarea portului din anii 1960-1980.",
     "excerpt_en": "The “Steaua” Mill was one of the largest steam mills in Romania before the First World War. The joint-stock company was set up in 1907, and the mill started work in 1909, in the old port area, next to the docks. It ground about 30 wagons of grain in 24 hours. It disappeared in the systematisation of the port between 1960 and 1980.",
     "image": "../assets/images/local/moara-steaua-fotografie-din-anii-20-fe8dcddf.jpg"

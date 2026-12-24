@@ -49,7 +49,7 @@ YEAR_BUILT = [
     ("loc-59",  1894, "fabrica inaugurată în ianuarie 1894 (1866 era nașterea fondatorului)"),
     ("loc-90",  1898, "Clădirea actuală: 1898-1902, firma Bertolero & Moreschi"),
     ("loc-95",  1817, "Ridicată: 1817-1828"),
-    ("loc-96",  1600, "Ridicată: secolul XVII (secolul reprezentat prin anul de început)"),
+    ("loc-96",  1664, "Refăcută în 1664 de hagi Mihalache (Sandel Dumitru, vol. X)"),
     ("loc-102", 1972, "Amplasată: din 1972, statuia actuală"),
     ("loc-103", 1956, "Dezvelit: 1956, la 50 de ani de la greva portuară din 1906"),
     ("loc-106", 1905, "Arhitect: proiect din 1 septembrie 1905; Terminat: 10 iulie 1908"),
@@ -91,12 +91,12 @@ STATUS = [
     ("loc-262", "active", "Stare: activ (sediu FEAA, Universitatea Dunărea de Jos) — clădirea stă în picioare"),
 ]
 
-# `year_demolished` atestat explicit în REPERE / descriere.
-YEAR_DEMOLISHED = [
-    ("loc-127", 1944, "Dispariție: distrusă la bombardamentele și minarea Străzii Mari în august 1944"),
-    ("loc-134", 1908, "Dispariție: demolat ca insalubru și nesigur în martie 1908"),
-    ("loc-269", 1975, "Stare: demolată integral în jurul anului 1975"),
-]
+# `year_demolished` atestat explicit în REPERE / descriere. Lista e goală:
+# cele trei intrări de aici (loc-127 1944, loc-134 1908, loc-269 1975) au fost
+# scoase la verificarea din 24 decembrie 2026, pentru că anul nu apărea în
+# fișă, iar la loc-134 Sandel Dumitru (vol. VII) arată teatrul folosit încă în
+# 1911. Fără an, regula din core-map.js le ascunde după anii '70.
+YEAR_DEMOLISHED = []
 
 # `category` clar greșită.
 CATEGORY = [
