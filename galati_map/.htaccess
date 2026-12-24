@@ -56,6 +56,17 @@
 # oferă gratis harta structurii pentru cine caută ce să sondeze.
 Options -Indexes
 
+# Fișierele care încep cu punct nu se servesc prin web. Cel vizat e
+# `.ftp-deploy-sync-state.json`, scris de acțiunea de deploy: listează fiecare
+# fișier urcat cu hash-ul lui și răspundea public cu 200. Deploy-ul îl citește
+# prin FTP, nu prin HTTP, deci blocarea nu-l afectează. `.htaccess` e oricum
+# protejat de Apache; regula acoperă și orice alt fișier ascuns ajuns pe server.
+<FilesMatch "^\.">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>
+
 # ─── Content-Security-Policy ────────────────────────────────────────────────
 # Ce apără: dacă vreodată ajunge conținut străin în pagină (o descriere cu HTML,
 # o legendă de imagine, un parametru de URL reflectat), politica îl împiedică să
