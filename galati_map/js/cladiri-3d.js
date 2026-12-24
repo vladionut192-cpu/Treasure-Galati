@@ -21,7 +21,7 @@ const BUILDINGS_CATALOG = [
     name: 'Biserica fortificată „Sf. Gheorghe”',
     name_en: '“St. George” Fortified Church',
     years: '1664–1962',
-    image: '../assets/images/local/biserica-fortificata-sf-gheorghe-disparuta-in-1962-56bc8645.jpg',
+    image: '../assets/images/local/biserica-fortificata-sf-gheorghe-disparuta-in-1962-9d8b32ee.jpg',
     blurb: 'Ctitorie din 1664 a negustorului Hagi Mihalache, unde au fost îngropați hatmanul Mazepa (1709) și caimacamul Vogoride. Demolată în 1962 pentru sistematizarea Falezei.',
     blurb_en: 'Founded in 1664 on the Danube bank, burial site of Hetman Ivan Mazepa (1709). Demolished by the communist regime in 1962.'
   },
@@ -32,7 +32,7 @@ const BUILDINGS_CATALOG = [
     name: 'Vechea Gară CFR Galați',
     name_en: 'Old Galați Railway Station',
     years: '1872–1944',
-    image: '../assets/images/local/gara-cfr-galati-16578eb8.jpg',
+    image: '../assets/images/local/gara-cfr-galati-f32d48dc.jpg',
     blurb: 'Inaugurată la 13 septembrie 1872 odată cu linia ferată Roman–Galați–București. Distrusă în bombardamentele și minările din august 1944.',
     blurb_en: 'Inaugurated on 13 September 1872 with the Roman–Galați–Bucharest railway line. Destroyed in August 1944.'
   },
@@ -43,7 +43,7 @@ const BUILDINGS_CATALOG = [
     name: 'Palatul Bursei (Bursa de Mărfuri)',
     name_en: 'Commodity Exchange Palace',
     years: '1845–1944',
-    image: '../assets/images/local/bursa-de-marfuri-galati-palatul-bursei-f6171732.jpg',
+    image: '../assets/images/local/bursa-de-marfuri-galati-palatul-bursei-0ab4a153.jpg',
     blurb: 'Inima financiară și comercială a portului liber Galați, unde se stabileau cotațiile cerealelor la Dunăre.',
     blurb_en: 'The financial and grain-trading heart of the Free Port of Galați.'
   },
@@ -54,7 +54,7 @@ const BUILDINGS_CATALOG = [
     name: 'Hotel Bristol',
     name_en: 'Hotel Bristol',
     years: '1880–1944',
-    image: '../assets/images/local/hotel-bristol-4d191e91.jpg',
+    image: '../assets/images/local/hotel-bristol-6c7edd3a.jpg',
     blurb: 'Unul dintre marile hoteluri de lux de pe Strada Domnească și Piața Regală, dispărut în incendiul din august 1944.',
     blurb_en: 'One of the grand luxury hotels of Domnească Street and Royal Square, lost in August 1944.'
   },
@@ -65,7 +65,7 @@ const BUILDINGS_CATALOG = [
     name: 'Biserica „Sfânta Sofia”',
     name_en: '“St. Sophia” Church',
     years: '1872–1963',
-    image: '../assets/images/local/biserica-sfanta-sofia-demolata-in-1963-d9d7e0ae.jpg',
+    image: '../assets/images/local/biserica-sfanta-sofia-demolata-in-1963-df017e0f.jpg',
     blurb: 'Monumentală biserică cu două turle, demolată în anul 1963 în timpul regimului comunist.',
     blurb_en: 'Monumental twin-towered church, demolished in 1963 during the communist systematisation.'
   },
@@ -76,7 +76,7 @@ const BUILDINGS_CATALOG = [
     name: 'Teatrul Papadopol / Passalacqua',
     name_en: 'Papadopol / Passalacqua Theatre',
     years: '1898–1908',
-    image: '../assets/images/local/teatrul-papadopol-passalacqua-1898-distrus-de-incendiu-21f432b3.jpg',
+    image: '../assets/images/local/teatrul-papadopol-passalacqua-1898-distrus-de-incendiu-249f86ff.jpg',
     blurb: 'Sala mare de spectacole a Galațiului de la 1900, avariată de incendiu și demolată în martie 1908.',
     blurb_en: 'Galați’s grand turn-of-the-century theatre hall, demolished in March 1908.'
   }

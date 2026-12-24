@@ -1,0 +1,50 @@
+# Plan până la v1.0
+
+Început pe 24 decembrie 2026. Se bifează pe măsură ce se face.
+
+## Ce înseamnă „gata” (v1.0)
+
+1. **Corect**: niciun fapt publicat nu se contrazice; fiecare fișă își arată sursele.
+2. **Legal**: fiecare imagine are autor și licență, sau e scoasă.
+3. **Merge bine pe telefon, pe stradă**: publicul e vizitatorul, localnicul la plimbare, clasa de elevi.
+4. **E găsit pe Google și știm câți îl folosesc.**
+
+Tot ce nu servește direct unul din cele patru puncte vine după lansare.
+
+## Faza 1 — Curățenie tehnică
+
+- [ ] Harta CARTO originală înapoi — **Vlad**: cheie gratuită de la carto.com/basemaps/apikey
+- [x] Fișierul de stare al deploy-ului (`.ftp-deploy-sync-state.json`) nu mai e public
+- [x] AR.js fixat pe versiune cu SRI (era deja făcut; auditul era în urmă)
+- [x] Pagina 3D pe telefon: butoanele nu mai acoperă modelul
+- [x] Imaginile din catalogul 3D trimiteau la fișiere inexistente
+- [ ] Statistici GoatCounter — **Vlad**: cont gratuit pe goatcounter.com, apoi codul în `js/analytics.js`
+- [ ] Documentația adusă la zi (AUDIT-2026-08.md listează ca deschise lucruri rezolvate)
+
+## Faza 2 — Încredere
+
+- [x] Inventarul imaginilor: `Surse/audit-imagini.xlsx` (generat de `scripts/audit_images.py`)
+- [ ] **Vlad**: de unde vine fiecare grup de imagini (foaia „Rezumat”), apoi decizie per imagine
+- [ ] Autorul și licența afișate sub fiecare imagine
+- [ ] Lista faptelor cu risc mare (~10), cu ce spune fiecare sursă — **Vlad** verifică în cărțile tipărite ce nu se lămurește digital
+- [ ] Sursele afișate în fișa locației (slotul există în `core-map.js`, e gol)
+- [ ] Catalogul 3D pus de acord cu datele din fișe (ani, stare)
+
+## Faza 3 — Completare
+
+- [ ] Poze cu licență clară pentru 86 de locații fără imagine
+- [ ] Ani pentru 38 de locații fără `year_built`
+- [ ] Fișele prea scurte: loc-171, loc-157, loc-22, loc-27
+- [ ] Sinagogile (22 în oraș, 2 pe hartă)
+- [ ] Engleză pentru `legende.json` și `treasure_hunts.json`
+- [ ] Articole de eveniment: CED 1856, portul franc 1837, sfârșitul Pieței Regale 1944, 1989, Smaranda Brăescu
+
+## Faza 4 — Lansare
+
+- [ ] **Vlad**: sitemap-ul trimis în Google Search Console și adăugat în robots.txt-ul WordPress
+- [ ] **Vlad**: decizia pe domeniu (heritage-galati.ro sau rămâne ionpeblog.ro/galati_map)
+- [ ] Promovare: școli, presa locală, coduri QR la clădiri, articol pe blog
+
+## După lansare
+
+Câte un model 3D pe rând (Sf. Gheorghe, Gara CFR, Bursa, Bristol, Sf. Sofia, Teatrul Papadopol), pagina Pieței Regale, optimizări de viteză.
