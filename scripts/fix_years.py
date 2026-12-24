@@ -34,7 +34,7 @@ LOCATIONS = ROOT / "galati_map" / "locations.json"
 
 # (id, an nou, dovada din REPERE-ul fișei)
 YEAR_BUILT = [
-    ("loc-6",   1801, "Construită: 1801-1805 (1853 era școala de alături)"),
+    ("loc-6",   1802, "Construită: 1802-1805, după Sandel VII și Cronologie (1853 era școala de alături)"),
     ("loc-10",  1840, "Zidărie încheiată: 1840; sfințire: 1845"),
     ("loc-24",  1880, "Ridicată: datare oficială în jurul lui 1880"),
     ("loc-32",  1922, "Ridicată: 1922, ca locuință și atelier fotografic"),

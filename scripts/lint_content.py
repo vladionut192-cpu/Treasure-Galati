@@ -171,7 +171,9 @@ def check(loc: dict, field: str, lang: str) -> list[str]:
             problems.append(f"subtitlu prea lung ({len(n)}): {n[:45]}")
 
     # ── lungimi ──
-    total = len(text)
+    # Blocul de surse nu intră în lungime: plafonul măsoară lizibilitatea
+    # prozei, iar o citare în plus nu trebuie să forțeze tăierea unui fapt.
+    total = len(re.split(rf"\n\s*{SOURCES}:\s*\n", text, maxsplit=1)[0])
     if total < 1200:
         # NU e defect de redactare. O sursă de 900 de caractere nu poate produce
         # 1.200 fără să inventeze, iar regula anti-umplutură interzice exact asta.

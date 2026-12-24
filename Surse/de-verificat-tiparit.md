@@ -14,3 +14,19 @@ Ce n-a putut fi lămurit din textele din `Surse/` la verificarea din 24 decembri
 - [ ] **loc-291 Universitatea „Danubius”: conducerea actuală.** Mențiunea despre rector a fost scoasă (fără sursă, probabil depășită); verifică pe univ-danubius.ro și președintele.
 - [ ] **loc-118 Palatul Simion Gheorghiu**, 1921-1923 sau 1923-1925: Sandel dă ambele intervale. Risc mic.
 - [ ] **loc-261**: datele (avariat 1977, demolat la sfârșitul anilor '70) sunt plauzibile, dar fără sursă. Risc mic.
+
+## Din căutarea de surse pentru fișele fără SURSE (24 decembrie 2026)
+
+Cazuri în care fișa sau sursele din `Surse/` nu se potrivesc între ele. Unde sursa era clară și fișa n-avea alt sprijin, fișa a fost deja corectată (Metoc 1802, Casa Balș nr. 67, Ploll 1870, Josiek nr. 129, Smârdan 1893-1895, Școala Germană 1858, Consulatul Grec 1850, Giurgiulești 3 septembrie 2014, Suceveni 3800-3600 î.Hr., Turnul TV „construcție începută 1968”, Școala catolică degradată, plus câmpul year_built la Palatul Episcopal, Pescării, Poștă, Greierul; scoasă moșia lui Cuza de la Barboși, care era alt Bărboși, din Fălciu; scoase numele vechi de la Movileni, care sunt ale Corodului). Rămân:
+
+- [ ] **loc-218 Stadionul Dunărea.** Fișa: inaugurat în jurul lui 1920. Revista „Dunărea de Jos” nr. 214: construit de primarul Ioan Caranghel în o lună și jumătate pentru meciul Oțelul-Juventus din 1988. Poate fi un stadion mai vechi refăcut în 1988. Fișa a rămas fără surse până se lămurește.
+- [ ] **loc-52 Consulatul Norvegiei și Suediei.** Fișa: viceconsulat înainte de 1850, consulat din 1856, sediu interbelic Domnească nr. 90 bis. Sandel VII: viceconsulat suedez 1851, consulat din 1893. Sandel IX: consulatul norvegian interbelic la Domnească nr. 62. Fără surse până se lămurește.
+- [ ] **loc-83 Fleming Oil / Prutul.** Fișa: agenție deschisă în 1884, producție din 1893. Sandel IX și Cronologia dau înființarea în 1893; nicio sursă nu pomenește agenția din 1884.
+- [ ] **loc-65 Grand Hotel.** Fișa: 1910-1911 (cererile lui Climis, confirmate). Sandel VII: construcție începută la 3/16 iulie 1917, terminată în 1927, dar pasajul pomenește Domnească nr. 55, poate alt lot.
+- [ ] **loc-57 Consulatul Spaniei.** Fișa: sediul din anii 1930. Sandel VI: „Monumentul datează din 1920.”
+- [ ] **loc-37 Casa Plesnilă.** Fișa: sfârșitul sec. XIX. „Dunărea de Jos” (după LMI 2010): începutul sec. XX.
+- [ ] **loc-25 Casa Guiller.** Sandel VII: 1899 (ca fișa). „Dunărea de Jos” (după LMI 2010): 1890.
+- [ ] **loc-29 Casa Steuerman.** Sandel IX: teren cumpărat în 1923, casa ridicată patru ani mai târziu (ca fișa). Sandel VII: aceeași clădire „construită la finalul anilor 1800”, a avocatului Ștefan H. Ștefan.
+- [ ] **loc-152 Prima Școală Publică.** Deschiderea: 8 noiembrie 1832 (Sandel IX, ca fișa) sau 5 septembrie 1832 (Cronologia). Primul local: terminat în 1852 (Sandel IX), fișa spune inaugurat la 16 aprilie 1853.
+- [ ] **loc-77 Pescăriile Statului: proiectantul.** Fișa: inginerul Ion Vidrașcu. Sandel VI: „G. Vidrașcu”.
+- [ ] **Diferențe mici, risc mic:** loc-5 sfințirea (17 sept. sau 6 aug. 1872); loc-74 1923 sau 1925-1927; loc-64 farmacia fondată 1850 sau 1835; loc-221 turnul de apă 1894 sau 1895 și strada; loc-134 „Passalacqua” era la Brăila după Sandel VII; loc-10 catedrală deja în 1825 după Cilinca; loc-32 atelierul Maksay în jur de 1885 (Cilinca) sau 1894-95; loc-146 satul „Cătușa”, nu „Cătușeni”; loc-11 Tăutu nr. 18 sau 24; loc-24 Centrul Cultural din 1999 sau 2002; loc-4 ctitorii „fiii lui Coman” (Cronologia) sau „fiii negustorului Teodor”; loc-6 terenul cumpărat de Șișman (Sandel VII) sau de frații Chirică (Cronologia); loc-110 Ploll „ceh” sau „neamț din Boemia”.

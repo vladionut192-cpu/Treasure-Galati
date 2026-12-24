@@ -32,7 +32,9 @@ Tot ce nu servește direct unul din cele patru puncte vine după lansare.
 - [x] Faptele cu risc mare verificate în surse (21): 13 corectate pe site, inclusiv trei ani de demolare fără sursă puși chiar în decembrie
 - [ ] **Vlad**: cele 12 rămase, în `Surse/de-verificat-tiparit.md` (prima: placa Monumentului „13 Iunie 1916”)
 - [x] Lista de fotografiat pentru imaginile recente: `Surse/de-fotografiat.md` (123 de obiective, pe cartiere)
-- [ ] Sursele afișate în fișa locației (slotul există în `core-map.js`, e gol)
+- [x] Surse în fișe: 107 fișe noi au primit SURSE/SOURCES din corpusul `Surse/` (fiecare citat verificat automat în text); 17 fișe corectate unde sursa contrazicea textul. Acum 258 din 291 au surse
+- [ ] 33 de fișe fără nicio sursă în corpus (loc-1, 15, 19, 21, 22, 26, 27, 39, 44, 45, 49, 52, 61, 69, 70, 85, 87, 101, 148, 174, 185, 191, 196, 201, 205, 209, 211, 212, 213, 216, 217, 218, 219): de căutat în Păltănea, presă, LMI
+- [ ] **Vlad**: contradicțiile dintre surse, adăugate în `Surse/de-verificat-tiparit.md`
 - [x] Catalogul 3D pus de acord cu datele din fișe (rămân Gara CFR și Hotel Bristol, în lista de verificat)
 
 ## Faza 3 — Completare
