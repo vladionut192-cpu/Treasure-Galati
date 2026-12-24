@@ -13,7 +13,7 @@ Tot ce nu servește direct unul din cele patru puncte vine după lansare.
 
 ## Faza 1 — Curățenie tehnică
 
-- [ ] Harta CARTO originală înapoi — **Vlad**: cheie gratuită de la carto.com/basemaps/apikey
+- [x] Harta CARTO originală înapoi (cheie în `js/modules/basemap.js`) — **Vlad**: restricția de domeniu ionpeblog.ro în panoul CARTO
 - [x] Fișierul de stare al deploy-ului (`.ftp-deploy-sync-state.json`) nu mai e public
 - [x] AR.js fixat pe versiune cu SRI (era deja făcut; auditul era în urmă)
 - [x] Pagina 3D pe telefon: butoanele nu mai acoperă modelul

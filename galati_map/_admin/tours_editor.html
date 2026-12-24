@@ -412,7 +412,7 @@
   // ─────────────────────────────────────────────────────────────────────
   function setupMap() {
     mapInstance = L.map('map', { zoomControl: true }).setView([45.4350, 28.0480], 14);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=cb1_5v1g_1_26252ad602a1958982e20eb5', {
       maxZoom: 19, subdomains: 'abcd',
       attribution: '© OpenStreetMap contributors, © CARTO',
     }).addTo(mapInstance);

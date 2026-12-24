@@ -53,6 +53,7 @@ const PRECACHE_URLS = [
   // Modulele ES importate de main.js (refactor 2026-06) — fără ele offline
   // pagina ar rămâne fără hartă (import-urile ar eșua).
   'js/modules/a11y.js',
+  'js/modules/basemap.js',
   'js/modules/core-map.js',
   'js/modules/timeline.js',
   'js/modules/overlays.js',

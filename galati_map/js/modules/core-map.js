@@ -2,6 +2,8 @@
 // + lightbox-galerie + before/after + filtre + căutare Fuse.js.
 // Extras din main.js la refactorul în module ES (2026-06-10). Publică pe ctx
 // serviciile partajate (render, openDetail, highlight, escapeHtml, ...).
+import { BASEMAP_URL, BASEMAP_OPTIONS } from './basemap.js';
+
 export function initCoreMap(ctx) {
   const { locations, cartiere, toursData, toursRoutes } = ctx;
     const ICON_PATHS = {
@@ -35,15 +37,7 @@ export function initCoreMap(ctx) {
     // lângă Piața Regală. Zoom 16 pentru ca punctul să fie clar vizibil.
     const map = L.map('map', { zoomControl: true, scrollWheelZoom: true })
       .setView([45.43614, 28.05456], 16);
-    // Temporar pe tile-urile OpenStreetMap: din oct. 2026 CARTO cere cheie API
-    // (fără ea servește tile-uri cu „API KEY REQUIRED”). La revenirea pe CARTO:
-    // https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=…
-    // `basemap-tiles` le estompează culorile spre paleta site-ului (base.css).
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      className: 'basemap-tiles',
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    }).addTo(map);
+    L.tileLayer(BASEMAP_URL, BASEMAP_OPTIONS).addTo(map);
 
     // ───── Cartiere overlay (Voronoi polygons) ─────
     function colorForCartier(name) {

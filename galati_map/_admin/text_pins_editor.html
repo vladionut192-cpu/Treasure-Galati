@@ -309,7 +309,7 @@ document.documentElement.style.setProperty('--accent-deep', isTrivia ? '#5b21b6'
 
 // Map
 const map = L.map('map', { zoomControl: true }).setView([45.4353, 28.0556], 14);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=cb1_5v1g_1_26252ad602a1958982e20eb5', {
   maxZoom: 19, attribution: '© OpenStreetMap, © CARTO',
 }).addTo(map);
 

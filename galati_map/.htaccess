@@ -86,15 +86,14 @@ Options -Indexes
 # rescrierea randării.
 #
 # Origini externe, toate verificate în browser înainte de a fi permise:
-#   tile.openstreetmap.org    tile-urile hărții de bază (temporar, cât CARTO e fără cheie)
-#   *.basemaps.cartocdn.com   tile-urile CARTO (admin; harta publică revine pe ele cu cheie)
+#   *.basemaps.cartocdn.com   tile-urile hărții de bază (CARTO Voyager, cu cheie: js/modules/basemap.js)
 #   services.geo-spatial.org  stratul WMS de hărți istorice (eHarta)
 #
 #   vladionut.goatcounter.com numărătoarea de vizite (js/analytics.js); scriptul
 #                             GoatCounter e servit local, deci nu apare în script-src
 <IfModule mod_headers.c>
   <FilesMatch "\.html$">
-    Header set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.basemaps.cartocdn.com https://services.geo-spatial.org https://vladionut.goatcounter.com; font-src 'self'; connect-src 'self' https://services.geo-spatial.org https://vladionut.goatcounter.com; worker-src 'self'; manifest-src 'self'; media-src 'self'"
+    Header set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.basemaps.cartocdn.com https://services.geo-spatial.org https://vladionut.goatcounter.com; font-src 'self'; connect-src 'self' https://services.geo-spatial.org https://vladionut.goatcounter.com; worker-src 'self'; manifest-src 'self'; media-src 'self'"
   </FilesMatch>
 
   # Pagina AR are nevoie de mai mult: A-Frame și AR.js vin de pe CDN-uri fixate

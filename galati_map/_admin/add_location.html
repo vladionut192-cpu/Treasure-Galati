@@ -597,7 +597,7 @@
     if (!mapInstance) {
       mapInstance = L.map('ed-map', { zoomControl: true });
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Esri' }).addTo(mapInstance);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png', { maxZoom: 19, opacity: 0.9, subdomains: 'abcd' }).addTo(mapInstance);
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png?key=cb1_5v1g_1_26252ad602a1958982e20eb5', { maxZoom: 19, opacity: 0.9, subdomains: 'abcd' }).addTo(mapInstance);
       mapInstance.on('click', (e) => {
         if (!activeLocation()) return;
         $('f-lat').value = e.latlng.lat.toFixed(7);

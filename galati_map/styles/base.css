@@ -123,11 +123,6 @@
     }
     .leaflet-popup-close-button:hover { color: var(--ink) !important; }
     .leaflet-container { background: var(--paper-deep); font-family: inherit; }
-    /* Tile-urile OpenStreetMap sunt mult mai colorate decât CARTO Voyager, pe
-       care e gândit designul. Filtrul le aduce spre aceeași hartă crem, cu
-       culori stinse, ca pinurile să rămână elementul care iese în față. Se
-       aplică doar stratului de bază, nu și hărților istorice (eHarta). */
-    .basemap-tiles { filter: var(--basemap-filter, grayscale(.6) sepia(.18) brightness(1.06) contrast(.88)); }
 
 
 /* Skip link — primul element din ordinea de tabulare. Ascuns vizual până

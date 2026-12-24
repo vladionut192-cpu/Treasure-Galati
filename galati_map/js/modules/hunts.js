@@ -1,4 +1,5 @@
 import { trapModalFocus } from './a11y.js';
+import { BASEMAP_URL, BASEMAP_OPTIONS } from './basemap.js';
 
 // Heritage Galați — modul: treasure hunts — progres în localStorage, ghicitori
 // cu anti-spoiler, verificare locație pe mini-hartă (Leaflet secundar).
@@ -497,12 +498,8 @@ export function initHunts(ctx) {
             zoom: 13,
             attributionControl: false,
           });
-          // Aceeași sursă ca harta principală (vezi core-map.js).
-          L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 19,
-            className: 'basemap-tiles',
-            crossOrigin: true,
-          }).addTo(verifyMap);
+          // Aceeași hartă de bază ca harta principală (basemap.js).
+          L.tileLayer(BASEMAP_URL, { ...BASEMAP_OPTIONS, crossOrigin: true }).addTo(verifyMap);
           verifyMap.on('click', (e) => {
             if (verifyMarker) verifyMap.removeLayer(verifyMarker);
             verifyMarker = L.marker(e.latlng, {
