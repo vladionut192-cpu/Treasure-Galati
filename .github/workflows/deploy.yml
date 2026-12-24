@@ -22,7 +22,10 @@ jobs:
   # Dacă harta nu se încarcă / timeline-ul nu filtrează / detaliul nu se
   # deschide, nu livrăm nimic. Testele: tests/smoke.spec.js.
   smoke:
-    runs-on: ubuntu-latest
+    # Fixat pe 24.04: din dec. 2026 `ubuntu-latest` e 26.04, pe care Playwright
+    # 1.60 nu are Chromium (`playwright install --with-deps` eșuează). Se poate
+    # reveni la `ubuntu-latest` după un upgrade de Playwright care îl suportă.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Checkout
