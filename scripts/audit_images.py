@@ -34,21 +34,93 @@ SKIP_DIRS = {"_admin", "loc", "tour", "hunt", "leg", "triv", "vendor"}
 MANUAL_COLS = ["Autor", "Licență", "Sursă (URL)", "Decizie", "Note"]
 DECISIONS = ["păstrez (am drept)", "domeniu public", "cer voie", "înlocuiesc", "scot"]
 
+# Proveniența grupurilor e cea confirmată de Vlad pe 24 decembrie 2026.
 GROUPS = {
     "commons": ("Wikimedia Commons",
                 "Licență liberă cunoscută; trebuie doar afișat autorul și licența."),
-    "pubcrawl": ("Fototeca Pub Crawl (adăugată 4 mai 2026)",
-                 "Fotografii istorice. De unde au venit? Colecție proprie, arhivă, grup online?"),
-    "wordpress": ("Descărcate de pe un site WordPress",
-                  "Numele au sufixe de redimensionare WordPress (ex. -1024x683). De pe ce site?"),
-    "local": ("Imagini locale (adăugate prin admin)",
-              "Nume generate din titlu + cod. Proveniența nu e notată nicăieri."),
-    "comic": ("Bandă desenată Bătălia 1918",
-              "Cine a desenat-o și cu ce drepturi se folosește?"),
-    "covers": ("Coperți de evenimente, tururi, vânători",
-               "Create pentru proiect (ilustrații / AI) sau preluate?"),
+    "pubcrawl": ("Grupuri Facebook: fototeca Pub Crawl",
+                 "Preluate din grupuri Facebook. Dreptul e al fotografului, nu al celui care a postat."),
+    "wordpress": ("Grupuri Facebook: nume de tip WordPress",
+                  "Preluate din grupuri Facebook. Dreptul e al fotografului, nu al celui care a postat."),
+    "local": ("Grupuri Facebook: imagini locale",
+              "Preluate din grupuri Facebook. Dreptul e al fotografului, nu al celui care a postat."),
+    "comic": ("Bandă desenată 1918 (Gemini)",
+              "Generată cu Gemini. Se poate folosi; se menționează că e generată cu AI."),
+    "covers": ("Coperți create de Vlad",
+               "Create de Vlad, fără AI. Drept propriu."),
     "root": ("Alte imagini din rădăcină",
-             "Nume fără tipar clar. Origine necunoscută."),
+             "Origine necunoscută: de identificat sursa fiecăreia."),
+}
+FACEBOOK = {"pubcrawl", "wordpress", "local"}
+# Opera anonimă e protejată 70 de ani de la publicare (Legea 8/1996), deci o
+# fotografie de autor necunoscut publicată până în 1955 a ieșit din protecție
+# la 1 ianuarie 2026. Dacă autorul e cunoscut, contează anul morții lui.
+PD_LAST_YEAR = 1955
+MODERN_RE = re.compile(r"\b(astazi|astăzi|azi|prezent|actual|actuala|today|now)\b", re.I)
+YEAR_RE = re.compile(r"(?<!\d)(1[89]\d\d|20[0-2]\d)(?!\d)")
+
+
+def year_of(path: str, years: set, text: str):
+    """Cel mai vechi an găsit în date, legendă sau numele fișierului; `None`
+    dacă nu se poate estima. Întoarce și dacă imaginea pare actuală."""
+    name = path.rsplit("/", 1)[-1].lower()
+    name = re.sub(r"(-\d{2,4}x\d{2,4})?(-[0-9a-f]{8,12})?\.(jpe?g|png|webp|gif)$", "", name)
+    name = re.sub(r"img_\d+|dsc_?\d+|\d{8}_\d{6}", "", name)
+    found = {y for y in years if isinstance(y, int)}
+    for src in (name, text):
+        found |= {int(m) for m in YEAR_RE.findall(src or "")}
+    modern = bool(MODERN_RE.search(name.replace("-", " ") + " " + (text or "")))
+    return (min(found) if found else None), modern
+
+
+def is_monochrome(path: Path):
+    """Alb-negru sau sepia: saturația medie mică sau o singură nuanță. E un
+    indiciu de fotografie veche, nu o dovadă (o fotografie nouă poate fi alb-negru)."""
+    try:
+        from PIL import Image
+        im = Image.open(path).convert("RGB")
+        im.thumbnail((96, 96))
+        hsv = im.convert("HSV")
+        px = list(hsv.get_flattened_data()) if hasattr(hsv, "get_flattened_data") else list(hsv.getdata())
+    except Exception:
+        return None
+    sat = [p[1] for p in px]
+    mean_s = sum(sat) / len(sat)
+    if mean_s < 28:  # din 255: practic gri
+        return True
+    hues = [p[0] for p in px if p[1] > 40]
+    if len(hues) > len(px) * 0.5:
+        hs = sorted(hues)
+        spread = hs[int(len(hs) * 0.9)] - hs[int(len(hs) * 0.1)]
+        if spread < 14:  # o singură nuanță (sepia, virat)
+            return True
+    return False
+
+
+def recommend(group: str, year, modern: bool, mono=None) -> str:
+    if group == "commons":
+        return "licență liberă: afișez autorul și licența"
+    if group == "covers":
+        return "drept propriu: păstrez"
+    if group == "comic":
+        return "generată cu AI: păstrez, cu mențiunea „generat cu Gemini”"
+    if group == "root":
+        return "origine necunoscută: identifică sursa"
+    if modern or (year and year > PD_LAST_YEAR):
+        return "fotografie recentă, protejată: cer voie autorului sau înlocuiesc"
+    if year:
+        return f"probabil domeniu public (publicată înainte de {PD_LAST_YEAR + 1}, autor necunoscut)"
+    if mono:
+        return "anul necunoscut, dar alb-negru/sepia: probabil veche, de confirmat anul"
+    if mono is False:
+        return "anul necunoscut, color: probabil recentă, de confirmat"
+    return "anul necunoscut: de stabilit dacă e veche sau recentă"
+
+
+PREFILL = {
+    "commons": {"Decizie": "păstrez (am drept)"},
+    "covers": {"Autor": "Vlad Ionuț", "Decizie": "păstrez (am drept)"},
+    "comic": {"Autor": "generat cu Gemini (AI)", "Decizie": "păstrez (am drept)"},
 }
 
 
@@ -90,7 +162,7 @@ def hints(path: str, years: set) -> str:
 
 def collect():
     """{cale: {"uses": set(str), "years": set, "credit": str}}"""
-    imgs = defaultdict(lambda: {"uses": set(), "years": set(), "credit": ""})
+    imgs = defaultdict(lambda: {"uses": set(), "years": set(), "credit": "", "text": ""})
 
     def norm(p):
         return "assets/images/" + p.split("assets/images/", 1)[1]
@@ -115,8 +187,10 @@ def collect():
             if src and "assets/images/" in src:
                 e = imgs[norm(src)]
                 e["uses"].add(f"{tag} (galerie)")
-                if isinstance(g, dict) and g.get("year"):
-                    e["years"].add(g["year"])
+                if isinstance(g, dict):
+                    if g.get("year"):
+                        e["years"].add(g["year"])
+                    e["text"] += " " + (g.get("caption") or g.get("alt") or "")
 
     # galati-altadata.json: fotografiile vechi georeferențiate.
     alt = json.loads((SITE / "galati-altadata.json").read_text(encoding="utf-8"))
@@ -125,6 +199,7 @@ def collect():
         if "assets/images/" in x.get("src", ""):
             e = imgs[norm(x["src"])]
             e["uses"].add(f"Galațiul de altădată: {x.get('caption_ro', '')[:60]}")
+            e["text"] += " " + (x.get("caption_ro") or "")
             if x.get("year"):
                 e["years"].add(x["year"])
 
@@ -165,14 +240,20 @@ def main():
     for path, v in imgs.items():
         g = group_of(path, bool(v["credit"]))
         exists = (ROOT / path).exists()
+        year, modern = year_of(path, v["years"], v["text"])
+        mono = is_monochrome(ROOT / path) if (g in FACEBOOK and not year and not modern and exists) else None
+        prev = previous.get(path, {})
+        manual = {k: (prev.get(k) or PREFILL.get(g, {}).get(k, "")) for k in MANUAL_COLS}
         rows.append({
             "Imagine": path,
             "Grup": GROUPS[g][0],
             "Folosită în": " | ".join(sorted(v["uses"])),
             "Nr. folosiri": len(v["uses"]),
             "Credit existent": v["credit"],
+            "An estimat": year or ("recentă" if modern else ""),
+            "Recomandare": recommend(g, year, modern, mono),
             "Indicii": hints(path, v["years"]) + ("" if exists else "; FIȘIER LIPSĂ pe disc"),
-            **{k: (previous.get(path, {}).get(k) or "") for k in MANUAL_COLS},
+            **manual,
         })
     order = list(GROUPS)
     key = {GROUPS[k][0]: i for i, k in enumerate(order)}
@@ -197,6 +278,15 @@ def main():
     for c in rez[1]:
         c.font, c.fill = head_font, head_fill
     rez[rez.max_row][0].font = Font(bold=True)
+    rez.append([])
+    rez.append(["Recomandare", "Imagini"])
+    for c in rez[rez.max_row]:
+        c.font, c.fill = head_font, head_fill
+    counts = defaultdict(int)
+    for r in rows:
+        counts[r["Recomandare"]] += 1
+    for rec, n in sorted(counts.items(), key=lambda kv: -kv[1]):
+        rez.append([rec, n])
     for col, w in zip("ABCDE", (42, 10, 11, 9, 90)):
         rez.column_dimensions[col].width = w
 
@@ -208,13 +298,13 @@ def main():
     for c in ws[1]:
         c.font, c.fill = head_font, head_fill
     widths = {"Imagine": 60, "Grup": 30, "Folosită în": 70, "Nr. folosiri": 8,
-              "Credit existent": 24, "Indicii": 45, "Autor": 20, "Licență": 16,
+              "Credit existent": 24, "An estimat": 10, "Recomandare": 42, "Indicii": 45, "Autor": 20, "Licență": 16,
               "Sursă (URL)": 30, "Decizie": 20, "Note": 30}
     for i, c in enumerate(cols, 1):
         ws.column_dimensions[ws.cell(1, i).column_letter].width = widths.get(c, 15)
     for row in ws.iter_rows(min_row=2):
         for cell in row:
-            cell.alignment = Alignment(vertical="top", wrap_text=cell.column_letter in ("C", "F"))
+            cell.alignment = Alignment(vertical="top", wrap_text=cell.column_letter in ("C", "G", "H"))
     ws.freeze_panes = "B2"
     ws.auto_filter.ref = ws.dimensions
     dcol = ws.cell(1, cols.index("Decizie") + 1).column_letter
@@ -226,7 +316,8 @@ def main():
     wb.save(OUT)
     print(f"{len(rows)} imagini → {OUT.relative_to(ROOT)}")
     for row in rez.iter_rows(min_row=2, values_only=True):
-        print(f"  {row[0]:<44} {row[1]:>4}  cu credit: {row[2]}")
+        if row and row[0]:
+            print(f"  {str(row[0]):<72} {row[1]}")
 
 
 if __name__ == "__main__":

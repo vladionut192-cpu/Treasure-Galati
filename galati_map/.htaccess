@@ -90,12 +90,11 @@ Options -Indexes
 #   *.basemaps.cartocdn.com   tile-urile CARTO (admin; harta publică revine pe ele cu cheie)
 #   services.geo-spatial.org  stratul WMS de hărți istorice (eHarta)
 #
-# ATENȚIE la analytics: `js/analytics.js` e dezactivat (`GC_CODE = ''`). Când îl
-# activezi, GoatCounter încarcă `gc.zgo.at` și trimite către `*.goatcounter.com`,
-# deci trebuie adăugate aici, altfel nu numără nimic și pare că nu merge.
+#   vladionut.goatcounter.com numărătoarea de vizite (js/analytics.js); scriptul
+#                             GoatCounter e servit local, deci nu apare în script-src
 <IfModule mod_headers.c>
   <FilesMatch "\.html$">
-    Header set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.basemaps.cartocdn.com https://services.geo-spatial.org; font-src 'self'; connect-src 'self' https://services.geo-spatial.org; worker-src 'self'; manifest-src 'self'; media-src 'self'"
+    Header set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.basemaps.cartocdn.com https://services.geo-spatial.org https://vladionut.goatcounter.com; font-src 'self'; connect-src 'self' https://services.geo-spatial.org https://vladionut.goatcounter.com; worker-src 'self'; manifest-src 'self'; media-src 'self'"
   </FilesMatch>
 
   # Pagina AR are nevoie de mai mult: A-Frame și AR.js vin de pe CDN-uri fixate
@@ -108,6 +107,6 @@ Options -Indexes
   # nevoie de `unsafe-inline`.
   <Files "piata-regala-ar.html">
     Header set Permissions-Policy "geolocation=(self), camera=(self), microphone=()"
-    Header set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; script-src 'self' 'unsafe-eval' https://aframe.io https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://aframe.io https://cdn.jsdelivr.net; media-src 'self' blob: mediastream:; worker-src 'self' blob:"
+    Header set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; script-src 'self' 'unsafe-eval' https://aframe.io https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://vladionut.goatcounter.com; font-src 'self'; connect-src 'self' https://aframe.io https://cdn.jsdelivr.net https://vladionut.goatcounter.com; media-src 'self' blob: mediastream:; worker-src 'self' blob:"
   </Files>
 </IfModule>

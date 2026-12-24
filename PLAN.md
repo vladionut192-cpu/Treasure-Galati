@@ -18,13 +18,16 @@ Tot ce nu servește direct unul din cele patru puncte vine după lansare.
 - [x] AR.js fixat pe versiune cu SRI (era deja făcut; auditul era în urmă)
 - [x] Pagina 3D pe telefon: butoanele nu mai acoperă modelul
 - [x] Imaginile din catalogul 3D trimiteau la fișiere inexistente
-- [ ] Statistici GoatCounter — **Vlad**: cont gratuit pe goatcounter.com, apoi codul în `js/analytics.js`
+- [x] Statistici GoatCounter: contul `vladionut`, scriptul servit local, rezultatele pe vladionut.goatcounter.com
 - [ ] Documentația adusă la zi (AUDIT-2026-08.md listează ca deschise lucruri rezolvate)
 
 ## Faza 2 — Încredere
 
 - [x] Inventarul imaginilor: `Surse/audit-imagini.xlsx` (generat de `scripts/audit_images.py`)
-- [ ] **Vlad**: de unde vine fiecare grup de imagini (foaia „Rezumat”), apoi decizie per imagine
+- [x] Proveniența grupurilor: grupuri Facebook (895), coperți proprii (48), bandă desenată Gemini (37), Commons (8), necunoscute (48)
+- [x] Recomandare automată per imagine, după vechime (opera anonimă: 70 de ani de la publicare)
+- [ ] **Vlad**: decizia pentru cele 257 de fotografii recente din grupuri Facebook (cer voie / înlocuiesc / scot)
+- [ ] **Vlad**: confirmarea anului pentru cele 389 de imagini nedatate (198 alb-negru, 191 color)
 - [ ] Autorul și licența afișate sub fiecare imagine
 - [ ] Lista faptelor cu risc mare (~10), cu ce spune fiecare sursă — **Vlad** verifică în cărțile tipărite ce nu se lămurește digital
 - [ ] Sursele afișate în fișa locației (slotul există în `core-map.js`, e gol)
