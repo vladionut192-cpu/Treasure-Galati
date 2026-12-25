@@ -8,10 +8,12 @@ export function initAltadata(ctx) {
     // colecție generală de imagini ale orașului.
     function pubcrawlIcon() {
       return L.divIcon({
-        className: 'custom-marker',
+        // Bulina rămâne mică vizual, dar zona de atingere are 28px: la 11px
+        // era aproape imposibil de nimerit cu degetul pe telefon.
+        className: 'custom-marker pubcrawl-hit',
         html: `<div class="pubcrawl-dot"></div>`,
-        iconSize: [11, 11],
-        iconAnchor: [5.5, 5.5],
+        iconSize: [28, 28],
+        iconAnchor: [14, 14],
       });
     }
     function passesPubcrawlTimeline(photo) {

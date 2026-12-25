@@ -201,6 +201,20 @@
         height: calc(100vh - var(--topbar-h));
         height: calc(100dvh - var(--topbar-h));
       }
+      /* Fișa deschisă ia tot ecranul de sub antet. Înainte rămânea închisă în
+         zona hărții, iar cronologia (~90px) îi mânca partea de jos. */
+      body.map-mode .detail {
+        position: fixed;
+        top: var(--topbar-h);
+        bottom: 0;
+        width: 100vw;
+        border-left: 0;
+        z-index: 1200;
+      }
+      body.map-mode .detail .scroll {
+        padding: 22px 20px max(40px, env(safe-area-inset-bottom));
+      }
+      body.map-mode .detail .close { width: 44px; height: 44px; }
       body.map-mode #page-map > .timeline {
         order: 2;
         flex: 0 0 auto;
@@ -238,6 +252,10 @@
          Anii majori își iau înălțimea din polish.css (selector pe data-year). */
       .timeline-events .event { width: 1.5px; height: 12px; }
       .timeline-eras { top: 21px; }
+      /* Anii stau sub gradații: gradațiile majore coboară până la 32px, iar
+         etichetele erau la 24px, tăiate de linii („1538", „1918", „2026"). */
+      .timeline-meta { top: 34px; }
+      .timeline-track { height: 48px; }
       .timeline input[type=range] { height: 44px; }
       .timeline input[type=range]::-webkit-slider-runnable-track { height: 44px; }
       .timeline input[type=range]::-moz-range-track { height: 44px; }

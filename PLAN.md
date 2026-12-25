@@ -19,7 +19,8 @@ Tot ce nu servește direct unul din cele patru puncte vine după lansare.
 - [x] Pagina 3D pe telefon: butoanele nu mai acoperă modelul
 - [x] Imaginile din catalogul 3D trimiteau la fișiere inexistente
 - [x] Statistici GoatCounter: contul `vladionut`, scriptul servit local, rezultatele pe vladionut.goatcounter.com
-- [ ] Documentația adusă la zi (AUDIT-2026-08.md listează ca deschise lucruri rezolvate)
+- [x] Documentația adusă la zi (AUDIT-2026-08.md are starea din decembrie în capul fișierului)
+- [x] Test pe telefon (iPhone 13, toate paginile): fără erori și fără depășiri pe lățime. Reparat: căutarea ordonată după relevanță, fișa pe tot ecranul (cronologia îi acoperea partea de jos), anii de pe cronologie tăiați de gradații, bulinele foto cu zonă de atingere de 28px
 
 ## Faza 2 — Încredere
 

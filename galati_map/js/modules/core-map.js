@@ -292,6 +292,10 @@ export function initCoreMap(ctx) {
     let fuseIndex = null;
     let fuseQuery = '';
     let fuseHitIds = null;
+    // Poziția fiecărui rezultat în clasamentul Fuse: lista se afișează în
+    // ordinea relevanței, nu alfabetic (altfel „teatru" scotea întâi o biserică
+    // care pomenea un teatru în descriere).
+    let fuseRank = null;
     function rebuildFuseIndex() {
       if (typeof Fuse === 'undefined') return;
       fuseIndex = new Fuse(locations, {
@@ -311,12 +315,13 @@ export function initCoreMap(ctx) {
       });
     }
     function applyFuseQuery(q) {
-      if (!q || q.length < 2) { fuseHitIds = null; fuseQuery = ''; return; }
+      if (!q || q.length < 2) { fuseHitIds = null; fuseRank = null; fuseQuery = ''; return; }
       if (q === fuseQuery && fuseHitIds) return;
       if (!fuseIndex) rebuildFuseIndex();
       if (!fuseIndex) { fuseHitIds = null; return; }
       const hits = fuseIndex.search(q);
       fuseHitIds = new Set(hits.map(h => h.item.id));
+      fuseRank = new Map(hits.map((h, i) => [h.item.id, i]));
       fuseQuery = q;
     }
 
@@ -414,6 +419,9 @@ export function initCoreMap(ctx) {
         filtered = filtered.slice().sort((a, b) => (order.get(a.id) ?? 999) - (order.get(b.id) ?? 999));
         count.textContent = _tt('results.count.tour', {n: filtered.length});
       } else {
+        if (fuseRank && search.value.trim().length >= 2) {
+          filtered = filtered.slice().sort((a, b) => (fuseRank.get(a.id) ?? 1e6) - (fuseRank.get(b.id) ?? 1e6));
+        }
         count.textContent = `${filtered.length} ${_tt('results.count', {total: locations.length})}`;
       }
 
