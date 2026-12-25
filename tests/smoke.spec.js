@@ -87,7 +87,9 @@ test('rigla nu arată clădiri dispărute fără an de construcție', async ({ p
   // construcție în surse, deci nu pot fi plasate în timp; ce se știe e că nu
   // mai există.
   const slider = page.locator('#timeline-slider');
-  const disparute = ['Canellos', 'Trocadero', 'Cofetăria Centrală', 'Manzavinatos'];
+  // „Cofetăria Manzavinatos”, nu doar „Manzavinatos”: Casa Manzavinatos de pe
+  // Logofăt Tăutu 4 (loc-340) stă în picioare și apare corect la 1995-2010.
+  const disparute = ['Canellos', 'Trocadero', 'Cofetăria Centrală', 'Cofetăria Manzavinatos'];
   for (const an of ['1995', '2010']) {
     await slider.fill(an);
     await page.waitForTimeout(400);

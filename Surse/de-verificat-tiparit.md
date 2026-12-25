@@ -48,3 +48,13 @@ Corectate deja pe site: Statuia Brătianu (anul 1926, nu 1903), Monumentul 1907 
 - [ ] **loc-101 Casa Roșie.** Confirmat doar numele și distrugerea; data de 1 mai 1986, adresa și arhitectul Emil Barbu Popescu n-au sursă.
 - [ ] **loc-15 Casa amiralului Eustațiu Sebastian.** Cariera e confirmată (Wikipedia, după Moșneagu 2017), dar nicio sursă nu leagă amiralul de o casă din Galați. Fără surse.
 - [ ] **Fără nicio sursă găsită nici pe web:** loc-22 Casa Dr. Dumitru Lazăr, loc-26 Casa Hartley, loc-39 Casa Theologovitch, loc-61 Hanul La Nicola, loc-87 Vila Mon Caprice. Textele par preluate din galati.wiki, care citează cărți neaccesibile online (Tudose Tatu și Adrian Pohrib, 2013; Petre Otu). De căutat cărțile la Biblioteca V.A. Urechia.
+
+## Din postările lui Ion Casu (25 decembrie 2026)
+
+Corectate deja în fișe, cu citare: loc-65 (Grand Hotel, Primăria plecată în 2017), loc-36 (istoria casei după 1866), loc-54 (versiunea „Casa Alexandru Cernat”), loc-16 (șantierul din 1880, terminată în 1919), loc-175 (adresa Domnească 62). Rămân de verificat:
+
+- [ ] **loc-36 Casa Negroponte.** Casu scrie în decembrie 2026 că din casă „nu a mai rămas nici o cărămidă”. De confirmat pe teren dacă e demolată; dacă da, `status`, `year_demolished` și REPERE.
+- [ ] **loc-247 Casa cu margarete.** Fișa (și Adevărul) dau Bălcescu nr. 17, Ana Corvissianu. Casu numește „Casa cu margarete” clădirea de la Bălcescu nr. 7 (fost 47), a familiei Drimar, cu pălăria lui Benjamin Marcus. Pot fi două case diferite. De văzut pe teren care are margaretele.
+- [ ] **loc-175 Casele Drăgănescu.** Casu: Domnească nr. 62 (vechi 92) și nr. 122 (vechi 150), planuri de Constantin Iotzu. Lista Monumentelor: nr. 60 (Casa Damian Drăgănescu) și nr. 118. Probabil aceleași clădiri, numerotate diferit. Dacă da, loc-175 se suprapune cu monumentul de la nr. 60.
+- [ ] **loc-16 Casa Balș.** Sandel Dumitru: teren cumpărat în 1913, casa ridicată 1913-1915. Casu, din actele Tribunalului Covurlui: Balș a cumpărat la 11 mai 1912, terminată în 1919. Fișa urmează acum actele citate de Casu.
+- [ ] **Restul conflictelor și pinilor din postările lui Casu** sunt în [casu-de-verificat.md](casu-de-verificat.md). Pinii rămași aproximativi: loc-312 Hotel Royal, loc-360 Monumentul Apărătorilor 1918, loc-372 Casa Sarafi, loc-379 Casa Stoienescu, loc-382 Sinagoga Oiel, loc-393 Cooperativa „Covurlui”.
