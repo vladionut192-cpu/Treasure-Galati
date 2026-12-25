@@ -1,0 +1,86 @@
+/* Galați 1930 în 3D: completează cladiri-3d.css (topbar, workspace, dosar). */
+
+.g1930-banner {
+  display: flex; align-items: center; gap: 10px;
+  min-height: 44px;
+  padding: 8px 24px;
+  background: #f4e7c8;
+  border-bottom: 1px solid rgba(130, 91, 40, .26);
+  font-size: 13px; line-height: 1.4;
+  color: var(--ink);
+}
+.g1930-banner-tag {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #6e4c1b; color: #f9efd8;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+}
+
+.g1930-workspace {
+  height: calc(100vh - var(--topbar-h) - 44px);
+  height: calc(100dvh - var(--topbar-h) - 44px);
+}
+
+.g1930-stage {
+  background: linear-gradient(180deg, #efe5cf 0%, #e6d9bd 100%);
+}
+#g1930-canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  touch-action: none;
+}
+#g1930-canvas canvas { display: block; width: 100% !important; height: 100% !important; outline: none; }
+#g1930-canvas.is-hover canvas { cursor: pointer; }
+
+.g1930-status {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 25;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: rgba(252, 246, 233, .94);
+  border: 1px solid rgba(130, 91, 40, .28);
+  font-size: 13px;
+  box-shadow: 0 8px 24px rgba(35, 24, 12, .12);
+}
+.g1930-status[hidden] { display: none; }
+.g1930-status.is-error { color: #8a1f1f; }
+
+/* Panou detalii */
+.g1930-empty { margin: 0; font-size: 13px; color: var(--ink-soft); }
+.g1930-name { margin: 0 0 4px; font-family: var(--font-headline); font-size: 20px; line-height: 1.2; }
+.g1930-years { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+.g1930-source { margin: 8px 0 12px; font-size: 13px; color: var(--ink-soft); }
+.g1930-badge {
+  display: inline-block;
+  padding: 2px 9px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+}
+.g1930-badge.documented { background: rgba(62, 122, 113, .16); color: #2a5b54; }
+.g1930-badge.estimated { background: rgba(201, 149, 43, .2); color: #6e4c1b; }
+.g1930-badge.filler { background: rgba(43, 31, 18, .1); color: var(--muted); }
+
+/* Legendă */
+.g1930-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 13px; }
+.g1930-legend li { display: flex; gap: 10px; align-items: flex-start; }
+.g1930-swatch {
+  flex: 0 0 auto; width: 26px; height: 26px; margin-top: 2px;
+  border-radius: 4px; border: 1px solid rgba(43, 31, 18, .3);
+}
+.g1930-swatch.documented { background: #d9c39a; }
+.g1930-swatch.estimated {
+  background: repeating-linear-gradient(135deg, #d9c39a 0 5px, #b9a074 5px 7px);
+  border: 2px dashed #6e4c1b;
+}
+.g1930-swatch.filler { background: #a9a59d; opacity: .6; }
+
+.g1930-sources { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--ink-soft); }
+.g1930-sources li + li { margin-top: 4px; }
+
+@media (max-width: 960px) {
+  .g1930-workspace { height: auto; }
+}
+@media (max-width: 720px) {
+  .g1930-banner { padding: 7px 14px; font-size: 12px; }
+}

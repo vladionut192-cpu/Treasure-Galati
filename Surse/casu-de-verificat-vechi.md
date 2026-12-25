@@ -295,3 +295,16 @@ Surse: Lista Monumentelor Istorice 2015 (județul Galați), revista „Danubius�
 - loc-160 (Casa Costache Negri): casa era pe locul Seminarului (nr. 48); placa de la nr. 46 e probabil greșit pusă (Mitrof 2018).
 - loc-175: LMI are „Casa Damian Drăgănescu” la Domnească 60. loc-71: LMI pune Statistica la Bălcescu 80, deci casa Auschnitt e probabil nr. 82.
 - LMI nu tranșează: Holban 1/3 (loc-55), Domnească 90 (loc-50), Cuza 40/48 (loc-380), Eminescu 32/34, Bălcescu 15/17, Universității 2/6, Logofăt Tăutu 21/23 (loc-430 / loc-20). Pentru Holban, articolul lui Marius Mitrof despre strada Holban (CEEOL, cu plată) e cea mai probabilă sursă.
+
+## Pini suspecți găsiți la reconstrucția 3D „Galați 1930” (25 decembrie 2026)
+
+Găsiți când am pus clădirile din jurul Parcului Eminescu în scena 3D (galati_map/galati1930_scene.json). În scenă am urmat fotografiile, nu pinii; fișele n-au fost modificate.
+
+- loc-127 (Suré) și loc-131 (Confiserie Universelle): pinii sunt la nord de Hotel Bristol, dar cărțile poștale arată pavilionul la sud de Bristol; pinul loc-131 cade într-un scuar.
+- loc-128 (Azuga): pinul e pe colțul de sud-vest, dar fișa spune că era la parterul Hotelului Continental (colțul de sud-est).
+- loc-130 (Cofetăria Centrală): pinul e pe latura de vest a Domneștii; descrierea spune „alături de Hotel Bristol” (latura de est).
+- loc-233 (Crissoveloni): pinul e la est de Casa Helder; descrierea spune la sud.
+- loc-229 (Casa Helder): în scenă e pe colțul de sud-est Domnească × Fraternității, cu colțul teșit spre nord-vest; de comparat cu formularea „flancul nordic al Pieței Regale”.
+- loc-228 (Hotel Splendid) și loc-231 (Cinema Trianon): pinii cad în carosabilul străzii Fraternității; nemodelate.
+- loc-235 (Marmorosch Blank): pinul e între Biserica Greacă și Casele Cavallioti, nu pe Domnească; nemodelată.
+- loc-224 (Sinagoga Mare): pinul e în spatele Poștei, dar adresa e „Podul de Piatră, zona Vovidenia”; nemodelată.

@@ -20,6 +20,7 @@ const PRECACHE_URLS = [
   'lists.html',
   'maps.html',
   'cladiri-disparute-3d.html',
+  'galati-1930.html',
   'batalia-galati-1918.html',
   'piata-regala-ar.html',
   'piata_regala_buildings.geojson',
@@ -43,6 +44,9 @@ const PRECACHE_URLS = [
   'styles/cladiri-3d.css',
   'js/cladiri-3d.js',
   'js/models3d/casa-helder.js',
+  // CSS + JS specifice paginii galati-1930.html (scena e date, vine din rețea/cache runtime)
+  'styles/galati-1930.css',
+  'js/galati-1930.js',
   'js/inline-shims.js',
   'js/boot.js',
   'js/main.js',

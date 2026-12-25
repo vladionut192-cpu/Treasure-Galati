@@ -721,6 +721,16 @@ export function initCoreMap(ctx) {
              <a href="cladiri-disparute-3d.html#${escapeHtml(item.id)}" class="ar-pilot-btn">${langEn ? 'Open 3D Inspector →' : 'Deschide reconstrucția 3D →'}</a>
            </div>`
         : '';
+      // Pilot „Galați 1930 în 3D” (galati-1930.html): scena din jurul Parcului Eminescu
+      const G1930_LOC_IDS = ['loc-259', 'loc-113'];
+      const g1930Html = G1930_LOC_IDS.includes(item.id)
+        ? `<div class="ar-pilot-card" style="margin-top:14px;margin-bottom:14px;">
+             <div class="ar-pilot-badge">🏙️ GALAȚI 1930 · 3D</div>
+             <h4>${langEn ? 'The neighbourhood around the park in the 1930s' : 'Cartierul din jurul parcului în anii 1930'}</h4>
+             <p>${langEn ? 'An approximate 3D reconstruction of the streets and buildings around Eminescu Park, with the level of certainty marked for every building.' : 'Reconstrucție 3D aproximativă a străzilor și clădirilor din jurul Parcului Eminescu, cu nivelul de încredere marcat pentru fiecare clădire.'}</p>
+             <a href="galati-1930.html" class="ar-pilot-btn">${langEn ? 'Open Galați 1930 in 3D →' : 'Deschide Galați 1930 în 3D →'}</a>
+           </div>`
+        : '';
       // Pilot AR — atașat la punctele care fac parte din experiența Piața Regală
       const AR_PILOT_LOC_IDS = ['loc-84', 'loc-127', 'loc-135', 'loc-229', 'loc-255'];  // Statuia Negri, Bodega Suré, Cinema Louvru, Casa Helder, Piața Regală
       const arPilotHtml = AR_PILOT_LOC_IDS.includes(item.id)
@@ -737,6 +747,7 @@ export function initCoreMap(ctx) {
         ${locationTxt && locationTxt !== titleTxt ? `<p class="addr">${escapeHtml(locationTxt)}</p>` : ''}
         ${heroImg}
         ${model3dHtml}
+        ${g1930Html}
         ${enNoticeHtml}
         ${galleryHtml}
         <div class="prose">${proseHtml}</div>

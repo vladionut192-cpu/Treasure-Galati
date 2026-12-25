@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galați 1930 în 3D · Parcul Eminescu · Heritage Galați</title>
+  <meta name="description" content="Reconstrucție 3D aproximativă a orașului din jurul Parcului Eminescu din Galați, în anii 1930, pe baza fișelor, a fotografiilor de epocă și a contururilor OSM.">
+  <link rel="canonical" href="https://ionpeblog.ro/galati_map/galati-1930.html">
+  <link rel="alternate" hreflang="ro" href="https://ionpeblog.ro/galati_map/galati-1930.html">
+  <link rel="alternate" hreflang="en" href="https://ionpeblog.ro/galati_map/galati-1930.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://ionpeblog.ro/galati_map/galati-1930.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo-sigiliu.svg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#F9EFD8">
+  <!-- Fonturi self-hosted (vendor/fonts/) -->
+  <link rel="preload" href="vendor/fonts/dm-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="vendor/fonts/dm-sans-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Galați 1930 în 3D · Heritage Galați">
+  <meta property="og:description" content="Orașul din jurul Parcului Eminescu, așa cum arăta în anii 1930: reconstrucție 3D aproximativă, cu nivel de încredere marcat pentru fiecare clădire.">
+  <meta property="og:url" content="https://ionpeblog.ro/galati_map/galati-1930.html">
+  <meta property="og:image" content="https://ionpeblog.ro/assets/images/local/casa-bijuteria-helder-turnul-cu-ceasul-vienez-ca8d2e79.jpg">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="Heritage Galați">
+  <link rel="stylesheet" href="styles/cladiri-3d.css">
+  <link rel="stylesheet" href="styles/galati-1930.css">
+  <script src="js/i18n.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+</head>
+<body class="g1930-page">
+  <header class="topbar">
+    <a class="logo" href="./index.html#map" aria-label="Heritage Galați — pagina principală">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">Heritage Galați</span>
+    </a>
+    <button class="topbar-burger" id="topbar-burger" type="button" data-i18n-aria-label="nav.menu" aria-label="Meniu" aria-expanded="false" aria-controls="topbar-nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+    <nav id="topbar-nav">
+      <a href="./index.html#map" data-i18n="nav.map">Hartă</a>
+      <a href="./index.html#stories" data-i18n="nav.stories">Povești</a>
+      <a href="./lists.html" data-i18n="nav.lists">Liste</a>
+      <a href="./maps.html" data-i18n="nav.maps">Hărți</a>
+      <a href="./cladiri-disparute-3d.html" class="active" data-i18n="nav.models3d">Clădiri 3D</a>
+      <a href="./index.html#about" data-i18n="nav.about">Despre</a>
+      <a href="./index.html#contribute" data-i18n="nav.contribute">Contribuie</a>
+      <div class="lang-picker" id="lang-picker">
+        <button type="button" class="lang-current" id="lang-current-btn" aria-haspopup="listbox" aria-expanded="false" data-i18n-aria-label="lang.switch" aria-label="Schimbă limba">
+          <span class="flag" aria-hidden="true" id="lang-current-flag">
+            <svg viewBox="0 0 30 20" width="22" height="14"><rect width="10" height="20" fill="#002b7f"/><rect x="10" width="10" height="20" fill="#fcd116"/><rect x="20" width="10" height="20" fill="#ce1126"/></svg>
+          </span>
+          <span class="lang-code" id="lang-current-code">RO</span>
+          <svg class="lang-chevron" viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="lang-menu" id="lang-menu" role="listbox" hidden>
+          <button type="button" class="lang-option" data-lang-btn="ro" role="option" aria-selected="true">
+            <span class="flag" aria-hidden="true">
+              <svg viewBox="0 0 30 20" width="22" height="14"><rect width="10" height="20" fill="#002b7f"/><rect x="10" width="10" height="20" fill="#fcd116"/><rect x="20" width="10" height="20" fill="#ce1126"/></svg>
+            </span>
+            <span class="lang-name" data-i18n="lang.romanian">Română</span>
+          </button>
+          <button type="button" class="lang-option" data-lang-btn="en" role="option" aria-selected="false">
+            <span class="flag" aria-hidden="true">
+              <svg viewBox="0 0 30 20" width="22" height="14">
+                <rect width="30" height="20" fill="#012169"/>
+                <path d="M0,0 L30,20 M30,0 L0,20" stroke="#fff" stroke-width="3"/>
+                <path d="M0,0 L30,20 M30,0 L0,20" stroke="#c8102e" stroke-width="2"/>
+                <path d="M15,0 V20 M0,10 H30" stroke="#fff" stroke-width="5"/>
+                <path d="M15,0 V20 M0,10 H30" stroke="#c8102e" stroke-width="3"/>
+              </svg>
+            </span>
+            <span class="lang-name" data-i18n="lang.english">Engleză</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Bandă de onestitate: ce e documentat și ce e estimat -->
+  <section class="g1930-banner" role="note">
+    <span class="g1930-banner-tag" data-i18n="g1930.banner_tag">Pilot</span>
+    <span data-i18n="g1930.banner">Reconstrucție aproximativă, pe baza fișelor, a fotografiilor de epocă și a contururilor OSM. Clădirile gri sunt țesut urban generic.</span>
+  </section>
+
+  <main class="workspace-3d g1930-workspace">
+    <div class="viewport-stage g1930-stage" id="g1930-stage">
+      <div id="g1930-canvas" role="region" aria-label="Scenă 3D: Galați în jurul Parcului Eminescu, anii 1930" data-i18n-aria-label="g1930.canvas_label"></div>
+
+      <div class="stage-header-overlay">
+        <p class="stage-eyebrow" data-i18n="g1930.eyebrow">Reconstrucție 3D · circa 1935</p>
+        <h1 class="stage-title" data-i18n="g1930.title">Galați 1930: în jurul Parcului Eminescu</h1>
+        <p class="stage-subtitle" data-i18n="g1930.subtitle">Click pe o clădire colorată pentru detalii</p>
+      </div>
+
+      <div class="g1930-status" id="g1930-status" role="status" aria-live="polite" data-i18n="g1930.loading">Se încarcă scena…</div>
+
+      <div class="stage-footer-bar">
+        <div class="camera-presets" role="group" aria-label="Unghiuri cameră">
+          <button type="button" class="preset-btn active" id="g1930-reset" data-i18n="g1930.reset_view">Vedere inițială</button>
+          <button type="button" class="preset-btn" id="g1930-top" data-i18n="g1930.top_view">De sus</button>
+        </div>
+        <div class="stage-hint" data-i18n="g1930.stage_hint">Trage pentru rotire · Scroll pentru zoom · Click dreapta pentru deplasare</div>
+      </div>
+    </div>
+
+    <aside class="dossier-panel g1930-panel" aria-label="Detalii clădire și legendă">
+      <div class="dossier-card g1930-info" id="g1930-info">
+        <h2 class="dossier-section-title" data-i18n="g1930.info_section">Clădirea selectată</h2>
+        <p class="g1930-empty" id="g1930-empty" data-i18n="g1930.info_empty">Alege o clădire colorată sau un monument din scenă ca să vezi pe ce se bazează reconstrucția.</p>
+        <div class="g1930-detail" id="g1930-detail" hidden>
+          <h3 class="g1930-name" id="g1930-name"></h3>
+          <p class="g1930-years" id="g1930-years"></p>
+          <p><span class="g1930-badge" id="g1930-badge"></span></p>
+          <p class="g1930-source" id="g1930-source"></p>
+          <div class="dossier-actions" id="g1930-actions"></div>
+        </div>
+      </div>
+
+      <div class="dossier-card">
+        <h2 class="dossier-section-title" data-i18n="g1930.legend_section">Cât de sigură e reconstrucția</h2>
+        <ul class="g1930-legend">
+          <li>
+            <span class="g1930-swatch documented" aria-hidden="true"></span>
+            <span><strong data-i18n="g1930.conf_documented">Documentată</strong><br><span data-i18n="g1930.conf_documented_desc">Contur din OSM sau dintr-un plan vechi, nivelurile văzute în fotografii.</span></span>
+          </li>
+          <li>
+            <span class="g1930-swatch estimated" aria-hidden="true"></span>
+            <span><strong data-i18n="g1930.conf_estimated">Estimată</strong><br><span data-i18n="g1930.conf_estimated_desc">Clădire dispărută: poziție după fișă, mărime și niveluri estimate din fotografii. Hașurată, cu contur punctat.</span></span>
+          </li>
+          <li>
+            <span class="g1930-swatch filler" aria-hidden="true"></span>
+            <span><strong data-i18n="g1930.conf_filler">Țesut urban generic</strong><br><span data-i18n="g1930.conf_filler_desc">Știm că zona era construită, dar nu avem date despre clădire. Gri, semitransparent.</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="dossier-card">
+        <h2 class="dossier-section-title" data-i18n="g1930.sources_section">Surse</h2>
+        <ul class="g1930-sources" id="g1930-sources"></ul>
+      </div>
+
+      <div class="dossier-actions">
+        <a href="./index.html?loc=loc-259#map" class="dossier-link-btn" data-i18n="g1930.view_on_map">Parcul Eminescu pe hartă</a>
+        <a href="./cladiri-disparute-3d.html" class="dossier-link-btn secondary" data-i18n="g1930.back_3d">Clădiri dispărute 3D</a>
+      </div>
+    </aside>
+  </main>
+
+  <script src="js/maps.head.js" defer></script>
+  <script type="module" src="js/galati-1930.js"></script>
+</body>
+</html>

@@ -617,6 +617,7 @@ def generate_sitemap(urls: list[str]) -> None:
         f"{BASE_URL}/galati_map/lists.html",
         f"{BASE_URL}/galati_map/maps.html",
         f"{BASE_URL}/galati_map/cladiri-disparute-3d.html",
+        f"{BASE_URL}/galati_map/galati-1930.html",
         f"{BASE_URL}/galati_map/batalia-galati-1918.html",
         f"{BASE_URL}/galati_map/piata-regala-ar.html",
     ]:
