@@ -332,6 +332,14 @@
       'g1930.sources_section': 'Surse',
       'g1930.view_on_map': 'Parcul Eminescu pe hartă',
       'g1930.back_3d': 'Clădiri dispărute 3D',
+      'g1930.detail_more': 'Detalii: mai multe',
+      'g1930.detail_less': 'Detalii: mai puține',
+      'g1930.people_on': 'Trecători: da',
+      'g1930.people_off': 'Trecători: nu',
+      'g1930.sepia': 'Foto de epocă',
+      'g1930.toggles_label': 'Opțiuni de afișare',
+      'g1930.decor_title': 'Decor, nu documentare',
+      'g1930.decor_note': 'Felinarele, băncile, gardul parcului, copacii de pe stradă, trecătorii și trăsurile sunt decorative: redau atmosfera epocii, nu poziții documentate. Le poți ascunde din butonul „Detalii”.',
     },
     en: {
       // ──────── NAV / TOPBAR ────────
@@ -659,6 +667,14 @@
       'g1930.sources_section': 'Sources',
       'g1930.view_on_map': 'Eminescu Park on the map',
       'g1930.back_3d': 'Lost buildings in 3D',
+      'g1930.detail_more': 'Detail: more',
+      'g1930.detail_less': 'Detail: less',
+      'g1930.people_on': 'Passers-by: on',
+      'g1930.people_off': 'Passers-by: off',
+      'g1930.sepia': 'Period photo',
+      'g1930.toggles_label': 'Display options',
+      'g1930.decor_title': 'Decor, not documentation',
+      'g1930.decor_note': 'Street lamps, benches, the park fence, street trees, passers-by and carriages are decorative: they convey the feel of the period, not documented positions. Hide them with the “Detail” button.',
     },
   };
 

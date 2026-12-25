@@ -15,8 +15,9 @@ const Z_PORCH = -17.0;   // fața pridvorului
 const Z_FRONT = -13.6;   // fațada de vest (turnuri + fronton)
 const Z_TR0 = -4.5;      // începutul transeptului
 const Z_TR1 = 4.5;
-const Z_APSE = 12.0;     // centrul absidei
-const APSE_R = 4.5;
+const Z_EAST = 16.4;     // fațada de est, plană, spre Str. Domnească (fără absidă ieșită:
+                         // altarele sunt înscrise în corp, foto 12-biserica-greaca_11 și _15, RADOR)
+const EAST_HW = 3.8;     // jumătatea lățimii travei centrale cu fronton, pe fațada de est
 const NAVE_HW = 6.5;     // jumătate din lățimea navei (front 13 m)
 const TR_HW = 12.5;      // jumătate din lungimea transeptului (estimată)
 const TOWER_W = 3.6;
@@ -213,6 +214,25 @@ export function buildBisericaGreacaModel() {
     box(parent, 0.4 * s, 0.06 * s, 0.06 * s, matGold, x, y + 0.45 * s, z);
   }
 
+  // Arhivoltă în relief în jurul ferestrelor înalte (nișele cu arc din foto _15)
+  const archivoltGeo = new THREE.TorusGeometry(1, 0.08, 4, 12, Math.PI);
+  function archivolt(parent, x, ySpring, r) {
+    const a = new THREE.Mesh(archivoltGeo, matTrim);
+    a.scale.set(r, r, 1.4);
+    a.position.set(x, ySpring, 0.1);
+    parent.add(a);
+  }
+  // Friză de arcade mici sub cornișă (motiv „lombard”, foto _11 și _15)
+  const miniArchGeo = new THREE.TorusGeometry(0.2, 0.05, 3, 6, Math.PI);
+  function lombardFrieze(parent, x0, x1, y) {
+    for (let x = x0 + 0.22; x <= x1 - 0.2; x += 0.5) {
+      const a = new THREE.Mesh(miniArchGeo, matTrim);
+      a.position.set(x, y, 0.12);
+      parent.add(a);
+    }
+    box(parent, x1 - x0, 0.1, 0.16, matTrim, (x0 + x1) / 2, y - 0.05, 0.1);
+  }
+
   // Cornișă cu dinți și parapet traforat de-a lungul unui perete (local, normala +z)
   function cornice(parent, x0, x1, y, withParapet) {
     const L = x1 - x0;
@@ -230,19 +250,12 @@ export function buildBisericaGreacaModel() {
   }
 
   // ── 1. Volumele principale: nava, transeptul, corul și absida ──
-  const navLen = Z_APSE - Z_FRONT;
-  const nave = box(root, NAVE_HW * 2, WALL_H, navLen, matWall, 0, WALL_H / 2, (Z_FRONT + Z_APSE) / 2);
+  const navLen = Z_EAST - Z_FRONT;
+  const nave = box(root, NAVE_HW * 2, WALL_H, navLen, matWall, 0, WALL_H / 2, (Z_FRONT + Z_EAST) / 2);
   nave.castShadow = true;
   box(root, TR_HW * 2, WALL_H, Z_TR1 - Z_TR0, matWall, 0, WALL_H / 2, (Z_TR0 + Z_TR1) / 2);
-  const apse = new THREE.Mesh(new THREE.CylinderGeometry(APSE_R, APSE_R, WALL_H - 1.5, 20, 1, false, -Math.PI / 2, Math.PI), matWall);
-  apse.position.set(0, (WALL_H - 1.5) / 2, Z_APSE);
-  root.add(apse);
-  const apseRoof = new THREE.Mesh(new THREE.SphereGeometry(APSE_R + 0.3, 16, 6, 0, Math.PI, 0, Math.PI / 2), matRoof);
-  apseRoof.scale.set(1, 0.45, 1);
-  apseRoof.position.set(0, WALL_H - 1.5, Z_APSE);
-  root.add(apseRoof);
   // Soclul
-  box(root, NAVE_HW * 2 + 0.3, 0.8, navLen + 0.3, matPlinth, 0, 0.4, (Z_FRONT + Z_APSE) / 2);
+  box(root, NAVE_HW * 2 + 0.3, 0.8, navLen + 0.3, matPlinth, 0, 0.4, (Z_FRONT + Z_EAST) / 2);
   box(root, TR_HW * 2 + 0.3, 0.8, Z_TR1 - Z_TR0 + 0.3, matPlinth, 0, 0.4, (Z_TR0 + Z_TR1) / 2);
 
   // Acoperișurile în două ape (ascunse parțial de parapete)
@@ -260,7 +273,7 @@ export function buildBisericaGreacaModel() {
     root.add(m);
     return m;
   }
-  gableRoof(Z_APSE - Z_FRONT - 4, NAVE_HW, 2.6, WALL_H, false, 0, (Z_FRONT + 4 + Z_APSE) / 2);
+  gableRoof(Z_EAST - Z_FRONT - 4.6, NAVE_HW, 2.6, WALL_H, false, 0, (Z_FRONT + 4 + Z_EAST - 0.6) / 2);
   gableRoof(TR_HW * 2 - 0.4, (Z_TR1 - Z_TR0) / 2, 2.6, WALL_H, true, 0, 0);
 
   // ── 2. Fațada de vest: fronton cu rozasă, turnuri, pridvor ──
@@ -346,10 +359,23 @@ export function buildBisericaGreacaModel() {
     dome.scale.set(1, 1.05, 1);
     dome.position.set(0, oy + octH + 0.42, 0);
     g.add(dome);
-    const fin = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.16, 0.6, 6), matDome);
-    fin.position.set(0, oy + octH + 0.42 + OCT_R * 1.05 + 0.25, 0);
-    g.add(fin);
-    addCross(g, 0, oy + octH + 0.42 + OCT_R * 1.05 + 0.5, 0, 1.0);
+    // nervurile cupolei mici (foto 1906 și _11)
+    const tRib = new THREE.TorusGeometry(OCT_R + 0.08, 0.05, 3, 6, Math.PI / 2);
+    for (let k = 0; k < 8; k++) {
+      const rib = new THREE.Mesh(tRib, matTrim);
+      rib.rotation.y = (k / 8) * Math.PI * 2;
+      rib.scale.set(1, 1.05, 1);
+      rib.position.set(0, oy + octH + 0.42, 0);
+      g.add(rib);
+    }
+    const tTop = oy + octH + 0.42 + OCT_R * 1.05;
+    const lan = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 0.55, 8), matWall);
+    lan.position.set(0, tTop + 0.2, 0);
+    g.add(lan);
+    const lanCap = new THREE.Mesh(new THREE.SphereGeometry(0.34, 8, 3, 0, Math.PI * 2, 0, Math.PI / 2), matDome);
+    lanCap.position.set(0, tTop + 0.47, 0);
+    g.add(lanCap);
+    addCross(g, 0, tTop + 0.75, 0, 1.0);
     west.add(g);
     return g;
   }
@@ -404,16 +430,21 @@ export function buildBisericaGreacaModel() {
     root.add(f);
     // în grupul local, x crește spre -Z pentru sd = +1 și spre +Z pentru sd = -1
     const zl = (z) => -sd * z;
-    [Z_FRONT + 4.6, Z_FRONT + 7.6].forEach((z) => archWindow(f, zl(z), 3.6, 1.1, 4.0));
-    [Z_TR1 + 2.4, Z_TR1 + 5.4].forEach((z) => archWindow(f, zl(z), 3.6, 1.1, 4.0));
-    [Z_FRONT + 3.1, Z_FRONT + 6.1, Z_FRONT + 9.1, Z_TR1, Z_TR1 + 3.9, Z_APSE].forEach((z) => {
+    const sideWins = [Z_FRONT + 4.6, Z_FRONT + 7.6, Z_TR1 + 2.3, Z_TR1 + 6.0, Z_TR1 + 9.7];
+    sideWins.forEach((z) => {
+      archWindow(f, zl(z), 3.6, 1.1, 4.0);
+      archivolt(f, zl(z), 3.6 + 4.0, 0.95);
+    });
+    [Z_FRONT + 3.1, Z_FRONT + 6.1, Z_FRONT + 9.1, Z_TR1, Z_TR1 + 4.15, Z_TR1 + 7.85, Z_EAST - 0.3].forEach((z) => {
       box(f, 0.5, WALL_H - 1.2, 0.18, matTrim, zl(z), 0.8 + (WALL_H - 1.2) / 2, 0.09);
     });
+    lombardFrieze(f, Math.min(zl(Z_TR1), zl(Z_EAST)) + 0.4, Math.max(zl(Z_TR1), zl(Z_EAST)) - 0.4, WALL_H - 0.95);
+    lombardFrieze(f, Math.min(zl(Z_FRONT + TOWER_W), zl(Z_TR0)) + 0.4, Math.max(zl(Z_FRONT + TOWER_W), zl(Z_TR0)) - 0.4, WALL_H - 0.95);
     const a = zl(Z_FRONT + TOWER_W);
     const b = zl(Z_TR0);
     cornice(f, Math.min(a, b), Math.max(a, b), WALL_H, true);
     const c2 = zl(Z_TR1);
-    const d2 = zl(Z_APSE);
+    const d2 = zl(Z_EAST);
     cornice(f, Math.min(c2, d2), Math.max(c2, d2), WALL_H, true);
   });
 
@@ -426,16 +457,35 @@ export function buildBisericaGreacaModel() {
     const hw = (Z_TR1 - Z_TR0) / 2;
     box(f, 0.6, WALL_H - 0.8, 0.25, matTrim, -hw + 0.3, 0.8 + (WALL_H - 0.8) / 2, 0.12);
     box(f, 0.6, WALL_H - 0.8, 0.25, matTrim, hw - 0.3, 0.8 + (WALL_H - 0.8) / 2, 0.12);
-    archWindow(f, 0, 2.4, 2.0, 3.6);
-    // Arcada oarbă de sub fronton (foto 12-biserica-greaca_11, stânga)
-    for (let k = 0; k < 6; k++) {
-      const x = -2.75 + k * 1.1;
-      archWindow(f, x, 7.4, 0.62, 1.4, { blind: true, noSill: true });
-    }
-    box(f, hw * 2 - 0.6, 0.18, 0.3, matTrim, 0, 7.25, 0.14);
+    // Rozasă mare sus și portal lateral cu fronton jos (foto 12-biserica-greaca_11 și _15:
+    // brațul de nord, spre str. Iancu Fotea)
+    const rr = new THREE.Mesh(new THREE.TorusGeometry(1.75, 0.2, 6, 24), matTrim);
+    rr.position.set(0, 7.3, 0.12);
+    f.add(rr);
+    const rg = new THREE.Mesh(new THREE.CircleGeometry(1.7, 24), matRose);
+    rg.position.set(0, 7.3, 0.1);
+    f.add(rg);
+    box(f, 1.5, 2.9, 0.06, matDark, 0, 0.8 + 1.45, 0.05);                        // ușa
+    const dArch = new THREE.Mesh(archGlassGeo, matDark);
+    dArch.scale.set(0.75, 0.75, 1);
+    dArch.position.set(0, 3.7, 0.05);
+    f.add(dArch);
+    box(f, 0.3, 3.4, 0.22, matTrim, -0.95, 0.8 + 1.7, 0.1);
+    box(f, 0.3, 3.4, 0.22, matTrim, 0.95, 0.8 + 1.7, 0.1);
+    box(f, 2.6, 0.22, 0.4, matTrim, 0, 4.65, 0.15);
+    const dpS = new THREE.Shape();                                              // frontonul portalului
+    dpS.moveTo(-1.35, 0);
+    dpS.lineTo(1.35, 0);
+    dpS.lineTo(0, 0.7);
+    dpS.closePath();
+    const dp = new THREE.Mesh(new THREE.ExtrudeGeometry(dpS, { depth: 0.3, bevelEnabled: false }), matTrim);
+    dp.position.set(0, 4.76, 0.02);
+    f.add(dp);
+    archWindow(f, -2.6, 2.6, 0.75, 2.6);
+    archWindow(f, 2.6, 2.6, 0.75, 2.6);
+    lombardFrieze(f, -hw + 0.6, hw - 0.6, WALL_H - 0.95);
     gable(f, hw + 0.2, 3.0, WALL_H, 0.8, -0.8);
-    belfry(f, 0, WALL_H + 2.85, -0.4);
-    // cornișa laterală a transeptului (spre nava principală)
+    addCross(f, 0, WALL_H + 3.05, -0.3, 1.1);
   });
   [-1, 1].forEach((sd) => {
     // laturile de vest și de est ale brațelor transeptului
@@ -458,14 +508,14 @@ export function buildBisericaGreacaModel() {
   drum.position.set(0, DRUM_BASE + DRUM_H / 2, 0);
   drum.castShadow = true;
   root.add(drum);
-  const nWin = 12;
+  const nWin = 16;
   for (let k = 0; k < nWin; k++) {
     const a = (k / nWin) * Math.PI * 2;
     const f = new THREE.Group();
     f.rotation.y = a;
     f.position.set(Math.sin(a) * DRUM_R, 0, Math.cos(a) * DRUM_R);
-    box(f, 0.75, 1.9, 0.06, matGlass, 0, DRUM_BASE + 1.7, 0.03);
-    box(f, 0.22, DRUM_H - 0.4, 0.16, matTrim, 0.85, DRUM_BASE + DRUM_H / 2, 0.06);
+    box(f, 0.62, 1.9, 0.06, matGlass, 0, DRUM_BASE + 1.75, 0.03);
+    box(f, 0.2, DRUM_H - 0.4, 0.16, matTrim, 0.82, DRUM_BASE + DRUM_H / 2, 0.06);
     root.add(f);
   }
   const drumCor = new THREE.Mesh(new THREE.CylinderGeometry(DRUM_R + 0.4, DRUM_R + 0.15, 0.5, 24), matTrim);
@@ -494,15 +544,39 @@ export function buildBisericaGreacaModel() {
   root.add(spire);
   addCross(root, 0, domeTop + 2.1, 0, 1.4);
 
-  // Absida: trei ferestre
-  for (let k = -1; k <= 1; k++) {
-    const a = (k * Math.PI) / 4;
-    const f = new THREE.Group();
-    f.rotation.y = a;
-    f.position.set(Math.sin(a) * APSE_R, 0, Z_APSE + Math.cos(a) * APSE_R);
-    archWindow(f, 0, 3.4, 0.95, 3.0);
-    root.add(f);
+  // ── 6. Fațada de est (spre Domnească): travee centrală cu fronton, arcadă
+  // în trepte sub fronton și clopotniță; două travee laterale cu parapet.
+  // Trei ferestre înalte, ca în fotografia aeriană RADOR (cca. 1936-1940).
+  const east = new THREE.Group();
+  east.position.set(0, 0, Z_EAST);
+  root.add(east);
+  const EAST_H = WALL_H + 0.6;
+  box(east, EAST_HW * 2, EAST_H, 0.7, matWall, 0, EAST_H / 2, 0.35);           // traveea centrală ușor ieșită
+  box(east, EAST_HW * 2 + 0.3, 0.8, 1.0, matPlinth, 0, 0.4, 0.35);
+  [-1, 1].forEach((sd) => box(east, 0.6, EAST_H - 0.8, 0.25, matTrim, sd * (EAST_HW - 0.3), 0.8 + (EAST_H - 0.8) / 2, 0.78));
+  const eFace = new THREE.Group();
+  eFace.position.set(0, 0, 0.7);
+  east.add(eFace);
+  archWindow(eFace, 0, 2.6, 1.5, 4.4);
+  archivolt(eFace, 0, 7.0, 1.2);
+  // arcada oarbă în trepte, sub fronton (foto _11 stânga și _15 stânga)
+  for (let k = -2; k <= 2; k++) {
+    const hk = 1.6 - Math.abs(k) * 0.35;
+    archWindow(eFace, k * 1.05, 8.55, 0.6, hk, { blind: true, noSill: true });
   }
+  box(eFace, EAST_HW * 2 - 0.8, 0.18, 0.3, matTrim, 0, 8.4, 0.12);
+  gable(east, EAST_HW + 0.2, 3.2, EAST_H, 0.7, 0.0);
+  belfry(east, 0, EAST_H + 3.0, 0.3);
+  // traveele laterale (până la colțurile navei)
+  [-1, 1].forEach((sd) => {
+    const cx = sd * (EAST_HW + NAVE_HW) / 2;
+    archWindow(east, cx, 3.4, 1.0, 3.6);
+    archivolt(east, cx, 7.0, 0.85);
+    const wing = new THREE.Group();
+    wing.position.set(cx, 0, 0);
+    east.add(wing);
+    cornice(wing, -(NAVE_HW - EAST_HW) / 2, (NAVE_HW - EAST_HW) / 2, WALL_H, true);
+  });
 
   const allMeshes = [];
   root.traverse((o) => {
@@ -537,15 +611,18 @@ export const BISERICA_GREACA_SPEC = {
   name_en: 'Greek Church of the Transfiguration',
   years: '1866–1872 – azi (turnurile de vest prăbușite în 1940)',
   width_m: TR_HW * 2,
-  depth_m: Z_APSE + APSE_R - Z_PORCH,
+  depth_m: Z_EAST + 1.0 - Z_PORCH,
   height_m: 24.6,
   sources: [
     '../assets/images/pubcrawl/12-biserica-greaca_06.jpg',
     '../assets/images/pubcrawl/12-biserica-greaca_11.jpg',
+    '../assets/images/pubcrawl/12-biserica-greaca_15.jpg',
     '../assets/images/pubcrawl/12-biserica-greaca_09.jpg',
+    '../assets/images/pubcrawl/12-biserica-greaca_05.jpg',
     '../assets/images/pubcrawl/12-biserica-greaca_08.jpg',
     '../assets/images/Biserica-Greaca-1-845x1024-9509176cac17.jpg',
+    'Fotografie aeriană oblică „Panoramă aeriană a orașului Galați”, cca. 1936-1940, Arhivele Naționale ale României, Colecția RADOR, cota BU-FD-01073-9-00857-0004, CC BY-SA 4.0 (https://memoriipesticla.ro/imagine/2276); copie de lucru: /private/tmp/claude-501/s/311973727887/scratchpad/g1930/research/rador_aerian_galati.jpg, decupaj crop_rador_A.png',
     'OpenStreetMap, way 735343093 (amprenta în cruce, cca. 34 × 29 m)'
   ],
-  notes: 'Documentat în fotografii (1906, începutul secolului XX, anii ’30): fațada de vest cu fronton, rozasă cvadrilobă și clopotniță mică deschisă, cele două turnuri cu fus pătrat, balustradă traforată, etaj octogonal cu ferestre în arc și ochi de bou, cupole mici cu cruce, pridvorul cu arcadă mare și fronton, ferestrele înalte în arc ale navei, parapetul traforat de pe cornișă, frontonul transeptului cu arcadă oarbă, tamburul cu ferestre și cupola cu nervuri. Lungimea totală (cca. 34 m) și lățimea frontului (cca. 13 m) după amprenta OSM. Estimat: înălțimile (după proporțiile din fotografii), lungimea brațelor transeptului (24 m, simetric; amprenta OSM are anexe asimetrice), absida de est și latura de est (nu apar clar în imagini), culorile (fotografiile vechi sunt alb-negru).'
+  notes: 'Starea dinainte de cutremurul din 10 noiembrie 1940. Documentat: fațada de vest cu fronton, rozasă și clopotniță mică, pridvorul cu arcadă mare și fronton, cele două turnuri de vest cu fus pătrat, balustradă, etaj octogonal cu ferestre în arc și ochi de bou, cupole mici cu nervuri, lanternă și cruce (foto 1906, _11, _09 și fotografia aeriană RADOR, unde turnurile se văd încă, deci imaginea e dinainte de noiembrie 1940); cupola centrală cu nervuri pe tambur cu ferestre înguste (16, după _15); laturile cu ferestre înalte în nișe cu arhivoltă, pilaștri, friză de arcade mici și parapet traforat; brațele transeptului cu rozasă mare, portal cu fronton și cruce pe fronton (_11 și _15, brațul de nord, spre str. Iancu Fotea); fațada de est spre Domnească este plană, cu travee centrală cu fronton, arcadă oarbă în trepte și clopotniță, și trei ferestre înalte (_11, _15 și RADOR, unde partea de est e spre aparat și nu are absidă ieșită; cele trei altare sunt înscrise în corp). Orientare: turnurile spre vest, cu fața principală pe -Z; în scenă fațada de est e cea dinspre stradă. Estimat: înălțimile (după proporțiile din fotografii; turnurile cca. 24 m cu crucea), lungimea brațelor transeptului (simetrice, 24 m; amprenta OSM are anexe asimetrice), detaliile laturii de sud, ale fațadei de est văzute doar de departe și culorile (fotografiile sunt alb-negru; s-a păstrat o tencuială deschisă, caldă, cu ornamente mai deschise).'
 };

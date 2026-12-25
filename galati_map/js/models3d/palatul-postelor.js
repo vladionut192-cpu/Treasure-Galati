@@ -157,12 +157,12 @@ export function buildPalatulPostelorModel() {
   const matBrick = new THREE.MeshStandardMaterial({ map: brickTex, color: 0xd88a78, roughness: 0.9, metalness: 0.02 });
   const matStone = new THREE.MeshStandardMaterial({ map: stoneTex, color: 0xe4ddcf, roughness: 0.86, metalness: 0.03 });
   const matTrim = new THREE.MeshStandardMaterial({ color: 0xf3eee2, roughness: 0.72, metalness: 0.05 });
-  const matStuccoRelief = new THREE.MeshStandardMaterial({ color: 0xe7dac2, roughness: 0.65, metalness: 0.08 });
+  const matStuccoRelief = matTrim; // comasat: mai puține materiale = mai puține apeluri de desenare
   const matPlinth = new THREE.MeshStandardMaterial({ color: 0x8e8374, roughness: 0.88, metalness: 0.05 });
   const matWindowFrame = new THREE.MeshStandardMaterial({ color: 0x5a3a26, roughness: 0.55, metalness: 0.1 });
   const matGlass = new THREE.MeshStandardMaterial({ color: 0x243342, roughness: 0.15, metalness: 0.75, emissive: new THREE.Color(0x000000), emissiveIntensity: 0 });
   windowGlassMaterials.push({ mat: matGlass, nightColor: 0xffbe6b, intensity: 0.75 });
-  const matDoor = new THREE.MeshStandardMaterial({ color: 0x4a2c1c, roughness: 0.5, metalness: 0.15 });
+  const matDoor = matWindowFrame;
   const matGate = new THREE.MeshStandardMaterial({ color: 0x2a2c2e, roughness: 0.45, metalness: 0.6 });
   const matRoof = new THREE.MeshStandardMaterial({ color: 0x5b6266, roughness: 0.55, metalness: 0.4, side: THREE.DoubleSide });
   const matWood = new THREE.MeshStandardMaterial({ color: 0x7a4b2a, roughness: 0.7, metalness: 0.03 });
@@ -293,10 +293,18 @@ export function buildPalatulPostelorModel() {
 
   // Cornișa și frontonul triunghiular cu cartuș
   box(front, pavW + 0.6, 0.45, 0.6, matTrim, pcx, PAV_EAVE - 0.1, fz + 0.2);
+  // Fronton „cu umeri” (Secession): laturi verticale scurte, pante abrupte și vârf
+  // teșit cu acroter, ca în fotografiile de azi (Palatul-Postei-1, -2)
+  const GR = PAV_APEX - PAV_EAVE - 0.15;
   const gableShape = new THREE.Shape();
   gableShape.moveTo(-pavW / 2 - 0.3, 0);
   gableShape.lineTo(pavW / 2 + 0.3, 0);
-  gableShape.lineTo(0, PAV_APEX - PAV_EAVE - 0.15);
+  gableShape.lineTo(pavW / 2 + 0.3, 0.75);
+  gableShape.lineTo(pavW / 2 - 0.25, 0.75);
+  gableShape.lineTo(0.55, GR);
+  gableShape.lineTo(-0.55, GR);
+  gableShape.lineTo(-pavW / 2 + 0.25, 0.75);
+  gableShape.lineTo(-pavW / 2 - 0.3, 0.75);
   gableShape.closePath();
   const gableGeo = new THREE.ExtrudeGeometry(gableShape, { depth: 0.5, bevelEnabled: false });
   const gable = new THREE.Mesh(gableGeo, matTrim);
@@ -369,7 +377,8 @@ export function buildPalatulPostelorModel() {
   box(root, W + 2 * OV, 0.1, OV, matWood, 0, EAVE + 0.12, D / 2 + OV / 2);
 
   // Coșuri de fum
-  [[-12, 2.5], [-3, -2.0], [13.5, 2.0]].forEach(([cx, cz]) => {
+  // Coșurile apar ca un șir pe panta dinspre stradă în fotografia din anii ’50 (bcb161f5)
+  [[-14, -1.2], [-8.5, -1.2], [-3, -1.2], [12, -1.2], [15.5, 2.0], [-12, 2.5]].forEach(([cx, cz]) => {
     box(root, 0.7, 2.2, 0.7, matChimney, cx, RIDGE - 0.3, cz);
     box(root, 0.86, 0.14, 0.86, matPlinth, cx, RIDGE + 0.85, cz);
   });
@@ -422,7 +431,7 @@ export const PALATUL_POSTELOR_SPEC = {
     '../assets/images/local/palatul-postelor-bcb161f5.jpg',
     '../assets/images/Palatul-Postei-1-1024x711-be123cda2874.jpg',
     '../assets/images/Palatul-Postei-2-683x1024-64cbde19fa51.jpg',
-    'OpenStreetMap, way 1149448658 (amprenta clădirii, cca. 35 × 16 m)'
+    'OpenStreetMap, way 1149448658 (front cca. 35 m, adâncime cca. 16 m pe latura principală)'
   ],
-  notes: 'Documentat: lungimea frontului și adâncimea după amprenta OSM; compoziția fațadei după fotografia din anii ’50 și fotografiile actuale: aripa sălii cu travee mari (fereastră triplă dreptunghiulară și fereastră triplă în arc), soclul de piatră cu ferestre pereche, zidăria tărcată din cărămidă roșie și benzi albe, lanțurile de piatră, friza cu meandru, streașina pe console, pavilionul intrării cu coloane, trei ferestre și fronton cu cartuș, aripa dreaptă cu poarta de trăsuri. Estimat: numărul exact de travee al aripii mari (6; în fotografia veche se văd 5 și o parte din a șasea), înălțimile (cca. 11 m la streașină, 15 m la fronton), panta acoperișului, culorile din anii ’30 (fotografiile vechi sunt alb-negru; am folosit culorile de azi). Copertina modernă a intrării nu e modelată. Laturile și spatele nu apar în imagini și sunt simplificate.'
+  notes: 'Documentat (fotografia din anii ’50 și fotografiile de azi; fațada nu s-a schimbat esențial de la 1908): aripa sălii de ghișee cu 6 travee mari (pereche de ferestre în soclul de piatră, fereastră triplă dreptunghiulară, fereastră triplă în arc cu cheie), pavilionul intrării cu coloane pe postamente și fronton „cu umeri” (Secession) cu medalion în relief, aripa cu poarta de trăsuri cu arc în segment, zidăria tărcată din cărămidă roșie și benzi albe de piatră, lanțurile de piatră de la colțuri, friza cu meandru în trepte, streașina adâncă pe console de lemn, acoperișul în patru ape cu un șir de coșuri pe panta dinspre stradă (bcb161f5). Estimat: înălțimile exacte, adâncimea corpului (amprenta OSM e mai adâncă din cauza anexelor din spate, care nu sunt modelate), laturile și spatele, culoarea acoperișului (tablă), reliefurile frontonului (simplificate). Nu am găsit Palatul Poștei în fotografia aeriană RADOR (cca. 1936-1940): e la marginea cadrului sau în afara lui, așa că acoperișul rămâne cel din fotografiile de la sol. Nicio firmă din anii ’30 nu e documentată în sursele găsite, de aceea nu am pus inscripții. Fotografiile vechi sunt alb-negru; roșul cărămizii vine de la clădirea de azi.'
 };

@@ -84,3 +84,38 @@
 @media (max-width: 720px) {
   .g1930-banner { padding: 7px 14px; font-size: 12px; }
 }
+
+/* Comutatoare de afișare (detalii, trecători, foto de epocă) */
+.g1930-toggles .preset-btn[aria-pressed="true"] {
+  background: #f3e3bf;
+  border-color: rgba(110, 76, 27, .55);
+}
+#g1930-sepia-toggle[aria-pressed="true"] {
+  background: #6e4c1b; color: #f9efd8; border-color: #6e4c1b;
+}
+.g1930-decor-note {
+  margin: 14px 0 0; padding: 10px 12px;
+  border-left: 3px solid #c9952b;
+  background: rgba(201, 149, 43, .08);
+  font-size: 12.5px; line-height: 1.45; color: var(--ink-soft);
+}
+
+/* Filtru „foto de epocă”: doar CSS pe canvas, fără post-procesare WebGL */
+#g1930-canvas::after {
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s ease;
+  background: radial-gradient(ellipse at 50% 46%, rgba(0, 0, 0, 0) 55%, rgba(48, 30, 10, .42) 100%);
+}
+#g1930-canvas canvas { transition: filter .3s ease; }
+.g1930-stage.is-sepia #g1930-canvas canvas {
+  filter: sepia(.82) saturate(.8) contrast(1.08) brightness(.97);
+}
+.g1930-stage.is-sepia #g1930-canvas::after { opacity: 1; }
+
+@media (max-width: 720px) {
+  .g1930-toggles .preset-btn { padding: 6px 10px; font-size: 11.5px; }
+  .g1930-stage .stage-hint { display: none; }
+}

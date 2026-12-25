@@ -7,7 +7,7 @@
 
 // Versiunea e suprascrisă automat la deploy de CI (tg-<git sha>) — vezi
 // .github/workflows/deploy.yml. Valoarea de aici contează doar pe local.
-const CACHE_VERSION = 'tg-v120';
+const CACHE_VERSION = 'tg-v121';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DATA_CACHE = `${CACHE_VERSION}-data`;
 const IMAGE_CACHE = `${CACHE_VERSION}-images`;

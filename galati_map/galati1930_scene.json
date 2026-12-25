@@ -14,13 +14,20 @@
    "Cărți poștale și fotografii de epocă din galeriile fișelor (bvau.ro, „Galații de odinioară”, Ion Casu)",
    "Contururi de clădiri, străzi și parc: © OpenStreetMap contributors (ODbL), extras Overpass, decembrie 2026",
    "piata_regala_buildings.geojson (cercetarea Pieței Regale)",
-   "Aleile și copacii din parc urmează traseul de azi (OSM, după renovarea din 2018-2019), nu cel din anii 1930"
+   "Fotografie aeriană oblică „Panoramă aeriană a orașului Galați”, c. 1936-1940, Arhivele Naționale ale României, Colecția RADOR, cota BU-FD-01073-9-00857-0004 (memoriipesticla.ro/imagine/2276), licență CC BY-SA 4.0, atribuire „Arhivele Naționale ale României, Colecția RADOR”",
+   "Cristian Dragoș Căldăraru, „O descriere a orașului Galați din anul 1942”, Danubius XXXVII (2019), pp. 213-250 (Cinema „Central” pe latura de nord a parcului, fără stradă)",
+   "Leo Wehrli, „Galaz, Strasse”, 1936, ETH-Bibliothek Zürich (Wikimedia Commons), licență CC BY-SA 4.0 (pavaj din piatră cubică, felinare suspendate pe cablu)",
+   "Carte poștală „Galați, Grădina din Centru”, Ed. David Stern, nr. 3627, 1925 (lac cu maluri de piatră artificială, fântână cu jet)",
+   "Aleile din parc urmează traseul de azi (OSM, după renovarea din 2018-2019); lacul, fântâna și densitatea copacilor sunt adăugate după sursele din anii 1925-1940"
   ],
   "notes": [
    "documented = contur OSM al unei clădiri care există și azi, niveluri văzute în fotografii; estimated = clădire dispărută sau atribuire nesigură, poziție după fișă, dimensiuni estimate din fotografii; filler = țesut urban generic, fără date, de afișat neutru și semitransparent",
    "Străzile sunt cele de azi din OSM, păstrate doar dacă fișele atestă existența lor în anii 1930; aliniamentele exacte de atunci pot diferi, mai ales spre Piața Regală, distrusă în august 1944 și resistematizată",
    "Piața Regală (sudul zonei) e lăsată deschisă în jurul locului statuii lui Costache Negri; hotelurile Splendid și Trianon nu sunt modelate, pozițiile lor nu se pot împăca cu Banca Națională",
-   "Fișele de tip chiriaș (restaurante, cofetării) sunt atașate clădirii-gazdă prin other_cards"
+   "Fișele de tip chiriaș (restaurante, cofetării) sunt atașate clădirii-gazdă prin other_cards",
+   "Fotografia aeriană RADOR e făcută dinspre est-sud-est (camera privește spre circa 300°, la circa 35° sub orizont); am potrivit-o cu OSM prin 8 puncte de control (biserica, intersecțiile Domneștii, Palatul de Justiție), cu o eroare de circa 5 m",
+   "Țesutul „filler” e regenerat ca fronturi continue de-a lungul străzilor, cu acoperișuri în pante, 1-3 niveluri și curți interioare, după tipologia din fotografia aeriană; grădinile văzute în fotografie (în fața capătului de est al bisericii, pe latura de nord a străzii Gamulea, curtea ecranului) sunt lăsate libere",
+   "Schemă extinsă: park.water (poligoane de apă, edge, bridge), park.fountains (coords, basin_r_m), park.trees.mode „dense” (coronament matur și continuu), terraces (poligon și număr de mese, decor), buildings[].kind = „screen” (perete-ecran fără ferestre), streets[].lamps = „catenary” (felinare suspendate pe cablu deasupra axului străzii)"
   ]
  },
  "streets": [
@@ -99,7 +106,8 @@
     ]
    ],
    "confidence": "documented",
-   "source_note": "Strada principală, atestată în toate fișele zonei"
+   "source_note": "Strada principală, atestată în toate fișele zonei; pavaj din piatră cubică și felinare suspendate pe cablu deasupra axului străzii în fotografia lui Leo Wehrli din 1936 (ETH-Bibliothek Zürich, CC BY-SA 4.0)",
+   "lamps": "catenary"
   },
   {
    "name": "Str. General Iacob Lahovary",
@@ -344,7 +352,7 @@
     ]
    ],
    "confidence": "documented",
-   "source_note": "Biserica Greacă (colț Domnească × Maior Foti), Casele Cavallioti, Sala Orpheus (1926, 1931, 1934)"
+   "source_note": "Biserica Greacă (colț Domnească × Maior Foti), Casele Cavallioti, Sala Orpheus (1926, 1931, 1934); în fotografia aeriană c. 1936-1940 (ANIC/RADOR) e stradă carosabilă, cu automobile parcate pe latura bisericii și copaci"
   },
   {
    "name": "Str. Maior Iancu Fotea (tronsonul de lângă parc)",
@@ -1927,10 +1935,186 @@
    }
   ],
   "trees": {
-   "count": 91,
-   "mode": "scatter"
+   "count": 175,
+   "mode": "dense"
   },
-  "source_note": "Contur și alei după OSM (amenajarea de azi, după renovarea din 2018–2019); cărțile poștale din 1901–1921 arată în plus un bazin cu fântână arteziană, stâncării și un chioșc, nepoziționate aici"
+  "source_note": "Contur și alei după OSM (amenajarea de azi, după renovarea din 2018-2019); în fotografia aeriană c. 1936-1940 (ANIC/RADOR) parcul are un coronament dens, matur și continuu, redat aici cu arbori mari și deși; lacul cu podeț și fântâna sunt adăugate după cartea poștală din 1925 și fișele loc-113 și loc-259. Chioșcul rustic și bufetul nu sunt poziționate",
+  "water": [
+   {
+    "polygon": [
+     [
+      28.054801,
+      45.4362
+     ],
+     [
+      28.054833,
+      45.436193
+     ],
+     [
+      28.054851,
+      45.436194
+     ],
+     [
+      28.054873,
+      45.436198
+     ],
+     [
+      28.054888,
+      45.436204
+     ],
+     [
+      28.05491,
+      45.43621
+     ],
+     [
+      28.054944,
+      45.436226
+     ],
+     [
+      28.054932,
+      45.436236
+     ],
+     [
+      28.054928,
+      45.436243
+     ],
+     [
+      28.054927,
+      45.436251
+     ],
+     [
+      28.054931,
+      45.43626
+     ],
+     [
+      28.054939,
+      45.436267
+     ],
+     [
+      28.054948,
+      45.436271
+     ],
+     [
+      28.05496,
+      45.436273
+     ],
+     [
+      28.054973,
+      45.436271
+     ],
+     [
+      28.054987,
+      45.436279
+     ],
+     [
+      28.055015,
+      45.436304
+     ],
+     [
+      28.055052,
+      45.436321
+     ],
+     [
+      28.055051,
+      45.436331
+     ],
+     [
+      28.055051,
+      45.436345
+     ],
+     [
+      28.055043,
+      45.436353
+     ],
+     [
+      28.055033,
+      45.436356
+     ],
+     [
+      28.055013,
+      45.436353
+     ],
+     [
+      28.054921,
+      45.436313
+     ],
+     [
+      28.054933,
+      45.436303
+     ],
+     [
+      28.054937,
+      45.436292
+     ],
+     [
+      28.054936,
+      45.436286
+     ],
+     [
+      28.054933,
+      45.436279
+     ],
+     [
+      28.054921,
+      45.436271
+     ],
+     [
+      28.054908,
+      45.436268
+     ],
+     [
+      28.054893,
+      45.436269
+     ],
+     [
+      28.054882,
+      45.436273
+     ],
+     [
+      28.05487,
+      45.436283
+     ],
+     [
+      28.054824,
+      45.436248
+     ],
+     [
+      28.054804,
+      45.436227
+     ],
+     [
+      28.054801,
+      45.436212
+     ],
+     [
+      28.054801,
+      45.4362
+     ]
+    ],
+    "edge": "rocaille",
+    "bridge": [
+     [
+      28.05496,
+      45.436248
+     ],
+     [
+      28.054905,
+      45.436291
+     ]
+    ],
+    "source_note": "Lacul mic din mijlocul parcului (fișa loc-259: patinajul de iarnă „pe lacul mic din mijloc”; fișa loc-113: lac și pod rustic din 1913), cu maluri de piatră artificială ca în cartea poștală „Grădina din Centru” (Ed. David Stern, 1925); poziția urmează podețul păstrat până azi (OSM), forma și mărimea lacului sunt estimate"
+   }
+  ],
+  "fountains": [
+   {
+    "coords": [
+     28.055462,
+     45.436056
+    ],
+    "basin_r_m": 3.2,
+    "source_note": "Fântână cu jet într-un rond, în cartea poștală din 1925 (Ed. David Stern); rondul circular din partea de est a parcului se vede în fotografia aeriană c. 1936-1940 (ANIC/RADOR) și corespunde rondului de azi (OSM). Bazinul și jetul sunt estimate"
+   }
+  ]
  },
  "monuments": [
   {
@@ -2094,10 +2278,10 @@
    "roof": "dome",
    "style": "church",
    "color": "#e9e2d2",
-   "front_bearing_deg": 100,
+   "front_bearing_deg": 277,
    "confidence": "documented",
    "years": "1866–1872",
-   "source_note": "Contur OSM; turle și cupolă în fotografiile din anii 1920–1930 (cele două turle mici au căzut la cutremur)",
+   "source_note": "Contur OSM (crucea are brațul de vest mai lat, cu turnurile, iar capătul de est dă spre Str. Domnească); fațada cu cele două turnuri privește spre vest, ca în fotografia aeriană c. 1936-1940 (ANIC/RADOR), unde turnurile stau în spatele cupolei, iar latura de est, cu trei ferestre înalte, dă spre Domnească; turnurile au căzut la cutremurul din noiembrie 1940",
    "hero": "biserica-greaca",
    "hero_rotation_deg": 0,
    "osm_way": 735343093
@@ -2779,24 +2963,24 @@
    "name_en": "Hotel Bristol",
    "footprint": [
     [
-     28.055887,
-     45.436045
+     28.055942,
+     45.436239
     ],
     [
-     28.056114,
-     45.436013
+     28.055902,
+     45.436097
     ],
     [
-     28.056168,
-     45.436209
+     28.056203,
+     45.436054
+    ],
+    [
+     28.056243,
+     45.436196
     ],
     [
      28.055942,
-     45.43624
-    ],
-    [
-     28.055887,
-     45.436045
+     45.436239
     ]
    ],
    "floors": 4,
@@ -2807,7 +2991,7 @@
    "front_bearing_deg": 281,
    "confidence": "estimated",
    "years": "1880–după 1948",
-   "source_note": "Poziție după fișă; parter, trei etaje și mansardă, front de circa 22 m, estimate din cărțile poștale din 1901–1930",
+   "source_note": "Poziție după fișă și după cărțile poștale din 1901-1930 (front de circa 16 m, parter înalt, două etaje și mansardă, corp de curte în spate); fotografia aeriană c. 1936-1940 (ANIC/RADOR) arată pe acest front un bloc cu curte interioară și un corp mai înalt, cu patru niveluri",
    "hero": "hotel-bristol",
    "hero_rotation_deg": 0
   },
@@ -2839,14 +3023,14 @@
     ]
    ],
    "floors": 3,
-   "height_m": 15.0,
-   "roof": "mansard",
+   "height_m": 15.5,
+   "roof": "hip",
    "style": "eclectic",
    "color": "#efe6cf",
    "front_bearing_deg": 281,
    "confidence": "estimated",
    "years": "înainte de 1901–după 1944",
-   "source_note": "Numite în legendele cărților poștale din 1901 și 1906 („casele Gheuca”, la stânga Hotelului Bristol privind din parc); parter, două etaje și mansardă, lungime estimată"
+   "source_note": "Numite în legendele cărților poștale din 1901 și 1906 („casele Gheuca”, la stânga Hotelului Bristol privind din parc); în fotografia aeriană c. 1936-1940 (ANIC/RADOR) frontul de vizavi de parc e un bloc cu trei niveluri, acoperiș în pante și curte interioară; lungime estimată"
   },
   {
    "id": "b-pavilionul-sure",
@@ -3284,6 +3468,122 @@
    "source_note": "Poziție aproximativă, lângă Sala Orpheus pe str. Maior Foti; volum cubist estimat, fără fotografie"
   },
   {
+   "id": "b-cinema-central",
+   "card": null,
+   "name": "Cinema „Central” (sala de pe latura de nord a parcului)",
+   "name_en": "“Central” Cinema (hall on the north side of the park)",
+   "footprint": [
+    [
+     28.054895,
+     45.436513
+    ],
+    [
+     28.055574,
+     45.436433
+    ],
+    [
+     28.055625,
+     45.436647
+    ],
+    [
+     28.054946,
+     45.436727
+    ],
+    [
+     28.054895,
+     45.436513
+    ]
+   ],
+   "floors": 2,
+   "height_m": 15.0,
+   "roof": "gable",
+   "style": "interwar",
+   "color": "#e7dfcd",
+   "front_bearing_deg": 100,
+   "confidence": "estimated",
+   "years": "interbelic (existent în 1942); azi Cinema Olimpic, pe același lot",
+   "source_note": "Volum alungit est-vest, acoperiș în două ape și înălțime după fotografia aeriană c. 1936-1940 (ANIC/RADOR), unde sala e lipită de copacii parcului; Căldăraru, „O descriere a orașului Galați din anul 1942” (Danubius XXXVII, 2019, p. 239) pune Cinema „Central” pe latura de nord a Parcului Municipal, fără stradă între sală și parc; fișa loc-258: „Central, devenit Olimpic”. Lungimea (circa 54 m) și lățimea (circa 24 m) sunt estimate din fotografie",
+   "other_cards": [
+    "loc-41",
+    "loc-258"
+   ]
+  },
+  {
+   "id": "b-local-terasa-parc",
+   "card": null,
+   "name": "Local cu terasă la colțul parcului (neidentificat)",
+   "name_en": "Café with terrace at the park corner (unidentified)",
+   "footprint": [
+    [
+     28.055596,
+     45.43644
+    ],
+    [
+     28.055741,
+     45.436422
+    ],
+    [
+     28.055764,
+     45.43652
+    ],
+    [
+     28.055619,
+     45.436538
+    ],
+    [
+     28.055596,
+     45.43644
+    ]
+   ],
+   "floors": 1,
+   "height_m": 7.0,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#e6dccb",
+   "front_bearing_deg": 190,
+   "confidence": "estimated",
+   "years": "anii 1930",
+   "source_note": "Clădire joasă cu o terasă cu multe mese și scaune la colțul de nord-est al parcului, pe o mică piațetă deschisă spre Domnească, în fotografia aeriană c. 1936-1940 (ANIC/RADOR); numele localului nu e cunoscut, dimensiunile sunt estimate"
+  },
+  {
+   "id": "b-ecran-cinema-vara",
+   "card": null,
+   "kind": "screen",
+   "name": "Ecran de cinematograf în aer liber (identificare probabilă)",
+   "name_en": "Open-air cinema screen (probable identification)",
+   "footprint": [
+    [
+     28.055212,
+     45.436827
+    ],
+    [
+     28.05522,
+     45.436826
+    ],
+    [
+     28.055245,
+     45.436933
+    ],
+    [
+     28.055238,
+     45.436934
+    ],
+    [
+     28.055212,
+     45.436827
+    ]
+   ],
+   "floors": 1,
+   "height_m": 8.0,
+   "roof": "flat",
+   "style": "generic",
+   "color": "#f2efe6",
+   "front_bearing_deg": 100,
+   "confidence": "estimated",
+   "years": "anii 1930 (c. 1936-1940)",
+   "source_note": "Un perete alb dreptunghiular, cu un câmp închis la mijloc, într-o curte deschisă dintre sala Cinema „Central” și Biserica Greacă, în fotografia aeriană c. 1936-1940 (ANIC/RADOR); destinația de ecran pentru proiecții de vară e dedusă din formă și din vecinătatea sălii, nu e confirmată de o sursă scrisă. Băncile din curte sunt decor"
+  },
+  {
    "id": "f-001",
    "card": null,
    "name": null,
@@ -3326,7 +3626,7 @@
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic",
+   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic, cu acoperiș în pante ca în fotografia aeriană c. 1936-1940 (ANIC/RADOR)",
    "osm_way": 451692015
   },
   {
@@ -3364,7 +3664,7 @@
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic",
+   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic, cu acoperiș în pante ca în fotografia aeriană c. 1936-1940 (ANIC/RADOR)",
    "osm_way": 451692016
   },
   {
@@ -3402,7 +3702,7 @@
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic",
+   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic, cu acoperiș în pante ca în fotografia aeriană c. 1936-1940 (ANIC/RADOR)",
    "osm_way": 1524540967
   },
   {
@@ -3440,7 +3740,7 @@
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic",
+   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic, cu acoperiș în pante ca în fotografia aeriană c. 1936-1940 (ANIC/RADOR)",
    "osm_way": 1524540971
   },
   {
@@ -3478,7 +3778,7 @@
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic",
+   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic, cu acoperiș în pante ca în fotografia aeriană c. 1936-1940 (ANIC/RADOR)",
    "osm_way": 1524540976
   },
   {
@@ -3516,7 +3816,7 @@
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic",
+   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic, cu acoperiș în pante ca în fotografia aeriană c. 1936-1940 (ANIC/RADOR)",
    "osm_way": 1524725113
   },
   {
@@ -3554,7 +3854,7 @@
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic",
+   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic, cu acoperiș în pante ca în fotografia aeriană c. 1936-1940 (ANIC/RADOR)",
    "osm_way": 1524725114
   },
   {
@@ -3592,7 +3892,7 @@
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic",
+   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic, cu acoperiș în pante ca în fotografia aeriană c. 1936-1940 (ANIC/RADOR)",
    "osm_way": 1524725116
   },
   {
@@ -3630,7 +3930,7 @@
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic",
+   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic, cu acoperiș în pante ca în fotografia aeriană c. 1936-1940 (ANIC/RADOR)",
    "osm_way": 1524812927
   },
   {
@@ -3668,7 +3968,7 @@
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic",
+   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic, cu acoperiș în pante ca în fotografia aeriană c. 1936-1940 (ANIC/RADOR)",
    "osm_way": 1524812944
   },
   {
@@ -3706,7 +4006,7 @@
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic",
+   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic, cu acoperiș în pante ca în fotografia aeriană c. 1936-1940 (ANIC/RADOR)",
    "osm_way": 1524812949
   },
   {
@@ -3744,7 +4044,7 @@
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic",
+   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic, cu acoperiș în pante ca în fotografia aeriană c. 1936-1940 (ANIC/RADOR)",
    "osm_way": 1524812950
   },
   {
@@ -3782,7 +4082,7 @@
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic",
+   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic, cu acoperiș în pante ca în fotografia aeriană c. 1936-1940 (ANIC/RADOR)",
    "osm_way": 1524812951
   },
   {
@@ -3836,7 +4136,7 @@
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic",
+   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic, cu acoperiș în pante ca în fotografia aeriană c. 1936-1940 (ANIC/RADOR)",
    "osm_way": 1553878993
   },
   {
@@ -3874,141 +4174,11 @@
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic",
+   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic, cu acoperiș în pante ca în fotografia aeriană c. 1936-1940 (ANIC/RADOR)",
    "osm_way": 1553878994
   },
   {
    "id": "f-016",
-   "card": null,
-   "name": null,
-   "name_en": null,
-   "footprint": [
-    [
-     28.055699,
-     45.436887
-    ],
-    [
-     28.055653,
-     45.436693
-    ],
-    [
-     28.055621,
-     45.436697
-    ],
-    [
-     28.055564,
-     45.43646
-    ],
-    [
-     28.055644,
-     45.436451
-    ],
-    [
-     28.055747,
-     45.436881
-    ],
-    [
-     28.055699,
-     45.436887
-    ]
-   ],
-   "floors": 1,
-   "height_m": 6.0,
-   "roof": "hip",
-   "style": "generic",
-   "color": "#bdbab3",
-   "front_bearing_deg": null,
-   "confidence": "filler",
-   "years": null,
-   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic",
-   "osm_way": 1557613372
-  },
-  {
-   "id": "f-017",
-   "card": null,
-   "name": null,
-   "name_en": null,
-   "footprint": [
-    [
-     28.055669,
-     45.436556
-    ],
-    [
-     28.055644,
-     45.436451
-    ],
-    [
-     28.055737,
-     45.43644
-    ],
-    [
-     28.055762,
-     45.436545
-    ],
-    [
-     28.055669,
-     45.436556
-    ]
-   ],
-   "floors": 1,
-   "height_m": 6.0,
-   "roof": "hip",
-   "style": "generic",
-   "color": "#bdbab3",
-   "front_bearing_deg": null,
-   "confidence": "filler",
-   "years": null,
-   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic",
-   "osm_way": 1557613373
-  },
-  {
-   "id": "f-018",
-   "card": null,
-   "name": null,
-   "name_en": null,
-   "footprint": [
-    [
-     28.055509,
-     45.436909
-    ],
-    [
-     28.05545,
-     45.43666
-    ],
-    [
-     28.055608,
-     45.436641
-    ],
-    [
-     28.055621,
-     45.436697
-    ],
-    [
-     28.055653,
-     45.436693
-    ],
-    [
-     28.055699,
-     45.436887
-    ],
-    [
-     28.055509,
-     45.436909
-    ]
-   ],
-   "floors": 1,
-   "height_m": 6.0,
-   "roof": "hip",
-   "style": "generic",
-   "color": "#bdbab3",
-   "front_bearing_deg": null,
-   "confidence": "filler",
-   "years": null,
-   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic",
-   "osm_way": 1557667233
-  },
-  {
-   "id": "f-019",
    "card": null,
    "name": null,
    "name_en": null,
@@ -4074,11 +4244,11 @@
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic",
+   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic, cu acoperiș în pante ca în fotografia aeriană c. 1936-1940 (ANIC/RADOR)",
    "osm_way": 1561749355
   },
   {
-   "id": "f-020",
+   "id": "f-017",
    "card": null,
    "name": null,
    "name_en": null,
@@ -4120,11 +4290,11 @@
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic",
+   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic, cu acoperiș în pante ca în fotografia aeriană c. 1936-1940 (ANIC/RADOR)",
    "osm_way": 1561813587
   },
   {
-   "id": "f-021",
+   "id": "f-018",
    "card": null,
    "name": null,
    "name_en": null,
@@ -4166,11 +4336,11 @@
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic",
+   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic, cu acoperiș în pante ca în fotografia aeriană c. 1936-1940 (ANIC/RADOR)",
    "osm_way": 1561813588
   },
   {
-   "id": "f-022",
+   "id": "f-019",
    "card": null,
    "name": null,
    "name_en": null,
@@ -4244,11 +4414,11 @@
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic",
+   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic, cu acoperiș în pante ca în fotografia aeriană c. 1936-1940 (ANIC/RADOR)",
    "osm_way": 1561813591
   },
   {
-   "id": "f-023",
+   "id": "f-020",
    "card": null,
    "name": null,
    "name_en": null,
@@ -4290,11 +4460,11 @@
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic",
+   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic, cu acoperiș în pante ca în fotografia aeriană c. 1936-1940 (ANIC/RADOR)",
    "osm_way": 1561813592
   },
   {
-   "id": "f-024",
+   "id": "f-021",
    "card": null,
    "name": null,
    "name_en": null,
@@ -4412,8 +4582,127 @@
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic",
+   "source_note": "Contur OSM al unei clădiri mici actuale, de vârstă necunoscută; folosit ca țesut urban generic, cu acoperiș în pante ca în fotografia aeriană c. 1936-1940 (ANIC/RADOR)",
    "osm_way": 1561813593
+  },
+  {
+   "id": "f-022",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.055076,
+     45.43443
+    ],
+    [
+     28.055268,
+     45.434409
+    ],
+    [
+     28.055297,
+     45.434545
+    ],
+    [
+     28.055105,
+     45.434565
+    ],
+    [
+     28.055076,
+     45.43443
+    ]
+   ],
+   "floors": 2,
+   "height_m": 13.6,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-023",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.055135,
+     45.434687
+    ],
+    [
+     28.05511,
+     45.434567
+    ],
+    [
+     28.055298,
+     45.434547
+    ],
+    [
+     28.055313,
+     45.434619
+    ],
+    [
+     28.05528,
+     45.434649
+    ],
+    [
+     28.05526,
+     45.434674
+    ],
+    [
+     28.055135,
+     45.434687
+    ]
+   ],
+   "floors": 3,
+   "height_m": 16.9,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-024",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.055451,
+     45.435238
+    ],
+    [
+     28.05526,
+     45.43526
+    ],
+    [
+     28.055239,
+     45.435165
+    ],
+    [
+     28.055429,
+     45.435144
+    ],
+    [
+     28.055451,
+     45.435238
+    ]
+   ],
+   "floors": 3,
+   "height_m": 17.0,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-025",
@@ -4422,35 +4711,35 @@
    "name_en": null,
    "footprint": [
     [
-     28.055467,
-     45.435227
+     28.055086,
+     45.43528
     ],
     [
-     28.055504,
-     45.435388
+     28.055073,
+     45.435224
     ],
     [
-     28.05534,
-     45.435407
+     28.055244,
+     45.435204
     ],
     [
-     28.055303,
-     45.435246
+     28.055257,
+     45.43526
     ],
     [
-     28.055467,
-     45.435227
+     28.055086,
+     45.43528
     ]
    ],
-   "floors": 1,
-   "height_m": 4.5,
-   "roof": "hip",
+   "floors": 3,
+   "height_m": 14.2,
+   "roof": "gable",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-026",
@@ -4459,35 +4748,35 @@
    "name_en": null,
    "footprint": [
     [
-     28.055689,
-     45.43522
+     28.055305,
+     45.435412
     ],
     [
-     28.055853,
-     45.435201
+     28.055271,
+     45.435261
     ],
     [
-     28.05588,
-     45.435317
+     28.055451,
+     45.43524
     ],
     [
-     28.055716,
-     45.435336
+     28.055486,
+     45.435391
     ],
     [
-     28.055689,
-     45.43522
+     28.055305,
+     45.435412
     ]
    ],
    "floors": 1,
-   "height_m": 4.5,
+   "height_m": 10.0,
    "roof": "hip",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-027",
@@ -4496,35 +4785,63 @@
    "name_en": null,
    "footprint": [
     [
-     28.056052,
-     45.43657
-    ],
-    [
-     28.056215,
-     45.436545
-    ],
-    [
-     28.05625,
+     28.055647,
      45.43666
     ],
     [
-     28.056088,
-     45.436685
+     28.055601,
+     45.436507
     ],
     [
-     28.056052,
-     45.43657
+     28.055603,
+     45.436507
+    ],
+    [
+     28.055611,
+     45.43654
+    ],
+    [
+     28.055618,
+     45.436544
+    ],
+    [
+     28.055765,
+     45.436526
+    ],
+    [
+     28.055771,
+     45.436523
+    ],
+    [
+     28.055772,
+     45.43652
+    ],
+    [
+     28.055764,
+     45.436482
+    ],
+    [
+     28.055779,
+     45.43648
+    ],
+    [
+     28.055826,
+     45.436633
+    ],
+    [
+     28.055647,
+     45.43666
     ]
    ],
-   "floors": 1,
-   "height_m": 4.5,
-   "roof": "hip",
+   "floors": 3,
+   "height_m": 17.1,
+   "roof": "gable",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-028",
@@ -4533,35 +4850,59 @@
    "name_en": null,
    "footprint": [
     [
-     28.056304,
-     45.437366
+     28.055901,
+     45.436872
     ],
     [
-     28.056469,
-     45.437352
+     28.055918,
+     45.436924
     ],
     [
-     28.056493,
-     45.437486
+     28.055752,
+     45.43695
     ],
     [
-     28.056328,
-     45.437501
+     28.055744,
+     45.436918
     ],
     [
-     28.056304,
-     45.437366
+     28.055737,
+     45.436915
+    ],
+    [
+     28.055716,
+     45.436918
+    ],
+    [
+     28.055705,
+     45.436884
+    ],
+    [
+     28.055771,
+     45.436873
+    ],
+    [
+     28.055776,
+     45.436888
+    ],
+    [
+     28.055784,
+     45.436891
+    ],
+    [
+     28.055901,
+     45.436872
     ]
    ],
-   "floors": 1,
-   "height_m": 4.5,
-   "roof": "gable",
+   "floors": 2,
+   "height_m": 11.1,
+   "roof": "hip",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-029",
@@ -4570,35 +4911,35 @@
    "name_en": null,
    "footprint": [
     [
-     28.055131,
-     45.435738
+     28.056113,
+     45.437649
     ],
     [
-     28.054955,
-     45.435761
+     28.055922,
+     45.437666
     ],
     [
-     28.054925,
-     45.435645
+     28.055907,
+     45.437585
     ],
     [
-     28.055101,
-     45.435623
+     28.056095,
+     45.437548
     ],
     [
-     28.055131,
-     45.435738
+     28.056113,
+     45.437649
     ]
    ],
-   "floors": 1,
-   "height_m": 4.5,
+   "floors": 2,
+   "height_m": 12.6,
    "roof": "hip",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-030",
@@ -4607,35 +4948,35 @@
    "name_en": null,
    "footprint": [
     [
-     28.054762,
-     45.435784
+     28.055806,
+     45.437676
     ],
     [
-     28.05461,
-     45.435796
+     28.055797,
+     45.437623
     ],
     [
-     28.054591,
-     45.435679
+     28.055909,
+     45.437613
     ],
     [
-     28.054744,
-     45.435667
+     28.055918,
+     45.437667
     ],
     [
-     28.054762,
-     45.435784
+     28.055806,
+     45.437676
     ]
    ],
-   "floors": 2,
-   "height_m": 8.0,
+   "floors": 1,
+   "height_m": 6.9,
    "roof": "gable",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-031",
@@ -4644,35 +4985,35 @@
    "name_en": null,
    "footprint": [
     [
-     28.056423,
-     45.435724
+     28.055954,
+     45.437748
     ],
     [
-     28.056448,
-     45.43584
+     28.05594,
+     45.437667
     ],
     [
-     28.056308,
-     45.435855
+     28.056114,
+     45.437652
     ],
     [
-     28.056284,
-     45.435738
+     28.056128,
+     45.437732
     ],
     [
-     28.056423,
-     45.435724
+     28.055954,
+     45.437748
     ]
    ],
    "floors": 2,
-   "height_m": 8.0,
+   "height_m": 11.6,
    "roof": "hip",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-032",
@@ -4681,35 +5022,47 @@
    "name_en": null,
    "footprint": [
     [
-     28.054045,
-     45.435908
+     28.055895,
+     45.435205
     ],
     [
-     28.054011,
-     45.436023
+     28.05571,
+     45.435226
     ],
     [
-     28.05386,
-     45.436
+     28.05568,
+     45.435097
     ],
     [
-     28.053895,
-     45.435885
+     28.055688,
+     45.435097
     ],
     [
-     28.054045,
-     45.435908
+     28.05569,
+     45.435103
+    ],
+    [
+     28.055697,
+     45.435106
+    ],
+    [
+     28.05587,
+     45.435095
+    ],
+    [
+     28.055895,
+     45.435205
     ]
    ],
    "floors": 1,
-   "height_m": 4.5,
+   "height_m": 10.1,
    "roof": "hip",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-033",
@@ -4718,35 +5071,35 @@
    "name_en": null,
    "footprint": [
     [
-     28.053883,
-     45.435883
+     28.055906,
+     45.435321
     ],
     [
-     28.053837,
-     45.435996
+     28.055736,
+     45.43534
     ],
     [
-     28.053616,
-     45.435951
+     28.05571,
+     45.435228
     ],
     [
-     28.053662,
-     45.435838
+     28.05588,
+     45.435209
     ],
     [
-     28.053883,
-     45.435883
+     28.055906,
+     45.435321
     ]
    ],
    "floors": 2,
-   "height_m": 8.0,
+   "height_m": 13.0,
    "roof": "hip",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-034",
@@ -4755,35 +5108,35 @@
    "name_en": null,
    "footprint": [
     [
-     28.056965,
-     45.435499
+     28.056048,
+     45.435305
     ],
     [
-     28.057107,
-     45.43554
+     28.055909,
+     45.43532
     ],
     [
-     28.057044,
-     45.435649
+     28.055896,
+     45.435265
     ],
     [
-     28.056901,
-     45.435607
+     28.056035,
+     45.435249
     ],
     [
-     28.056965,
-     45.435499
+     28.056048,
+     45.435305
     ]
    ],
-   "floors": 1,
-   "height_m": 4.5,
-   "roof": "hip",
+   "floors": 2,
+   "height_m": 10.6,
+   "roof": "gable",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-035",
@@ -4792,35 +5145,47 @@
    "name_en": null,
    "footprint": [
     [
-     28.05673,
-     45.434929
+     28.055898,
+     45.435398
     ],
     [
-     28.056729,
-     45.435047
+     28.055754,
+     45.435415
     ],
     [
-     28.056576,
-     45.435047
+     28.055737,
+     45.435343
     ],
     [
-     28.056576,
-     45.434929
+     28.055903,
+     45.435323
     ],
     [
-     28.05673,
-     45.434929
+     28.055926,
+     45.435423
+    ],
+    [
+     28.055912,
+     45.435425
+    ],
+    [
+     28.055907,
+     45.435402
+    ],
+    [
+     28.055898,
+     45.435398
     ]
    ],
-   "floors": 1,
-   "height_m": 4.5,
-   "roof": "gable",
+   "floors": 3,
+   "height_m": 16.0,
+   "roof": "hip",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-036",
@@ -4829,35 +5194,35 @@
    "name_en": null,
    "footprint": [
     [
-     28.052839,
-     45.436686
+     28.056067,
+     45.435407
     ],
     [
-     28.052879,
-     45.43659
+     28.055929,
+     45.435423
     ],
     [
-     28.053039,
-     45.436623
+     28.055916,
+     45.435366
     ],
     [
-     28.052999,
-     45.436719
+     28.056054,
+     45.43535
     ],
     [
-     28.052839,
-     45.436686
+     28.056067,
+     45.435407
     ]
    ],
-   "floors": 1,
-   "height_m": 4.5,
-   "roof": "hip",
+   "floors": 2,
+   "height_m": 10.6,
+   "roof": "gable",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-037",
@@ -4866,35 +5231,47 @@
    "name_en": null,
    "footprint": [
     [
-     28.052942,
-     45.436481
+     28.056294,
+     45.436616
     ],
     [
-     28.05301,
-     45.436364
+     28.056095,
+     45.436646
     ],
     [
-     28.053164,
-     45.436408
+     28.056068,
+     45.43656
     ],
     [
-     28.053096,
-     45.436525
+     28.056238,
+     45.436535
     ],
     [
-     28.052942,
-     45.436481
+     28.056243,
+     45.436529
+    ],
+    [
+     28.056236,
+     45.436503
+    ],
+    [
+     28.056259,
+     45.4365
+    ],
+    [
+     28.056294,
+     45.436616
     ]
    ],
-   "floors": 1,
-   "height_m": 4.5,
+   "floors": 3,
+   "height_m": 16.7,
    "roof": "hip",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-038",
@@ -4903,35 +5280,35 @@
    "name_en": null,
    "footprint": [
     [
-     28.053243,
-     45.435946
+     28.056307,
+     45.436716
     ],
     [
-     28.053309,
-     45.435828
+     28.056126,
+     45.436745
     ],
     [
-     28.053464,
-     45.435871
+     28.056096,
+     45.436649
     ],
     [
-     28.053398,
-     45.435989
+     28.056277,
+     45.436621
     ],
     [
-     28.053243,
-     45.435946
+     28.056307,
+     45.436716
     ]
    ],
    "floors": 2,
-   "height_m": 8.0,
+   "height_m": 12.3,
    "roof": "hip",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-039",
@@ -4940,35 +5317,43 @@
    "name_en": null,
    "footprint": [
     [
-     28.053572,
-     45.435369
+     28.056438,
+     45.436639
     ],
     [
-     28.053643,
-     45.435253
+     28.056293,
+     45.436662
     ],
     [
-     28.053795,
-     45.435299
+     28.05628,
+     45.43662
     ],
     [
-     28.053724,
-     45.435415
+     28.056296,
+     45.436618
     ],
     [
-     28.053572,
-     45.435369
+     28.056297,
+     45.436614
+    ],
+    [
+     28.056424,
+     45.436594
+    ],
+    [
+     28.056438,
+     45.436639
     ]
    ],
-   "floors": 1,
-   "height_m": 4.5,
-   "roof": "hip",
+   "floors": 2,
+   "height_m": 10.1,
+   "roof": "gable",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-040",
@@ -4977,35 +5362,35 @@
    "name_en": null,
    "footprint": [
     [
-     28.053023,
-     45.435966
+     28.056515,
+     45.437423
     ],
     [
-     28.052868,
-     45.435923
+     28.056337,
+     45.437438
     ],
     [
-     28.052924,
-     45.435822
+     28.056323,
+     45.437363
     ],
     [
-     28.053079,
-     45.435865
+     28.056496,
+     45.437317
     ],
     [
-     28.053023,
-     45.435966
+     28.056515,
+     45.437423
     ]
    ],
-   "floors": 1,
-   "height_m": 4.5,
-   "roof": "gable",
+   "floors": 3,
+   "height_m": 16.8,
+   "roof": "hip",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-041",
@@ -5014,35 +5399,43 @@
    "name_en": null,
    "footprint": [
     [
-     28.053155,
-     45.435731
+     28.056561,
+     45.437589
     ],
     [
-     28.053002,
-     45.435686
+     28.056366,
+     45.437606
     ],
     [
-     28.05306,
-     45.435586
+     28.056337,
+     45.437441
     ],
     [
-     28.053214,
-     45.435631
+     28.056515,
+     45.437425
     ],
     [
-     28.053155,
-     45.435731
+     28.056518,
+     45.437422
+    ],
+    [
+     28.056531,
+     45.437421
+    ],
+    [
+     28.056561,
+     45.437589
     ]
    ],
-   "floors": 1,
-   "height_m": 4.5,
+   "floors": 2,
+   "height_m": 13.6,
    "roof": "hip",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-042",
@@ -5051,35 +5444,39 @@
    "name_en": null,
    "footprint": [
     [
-     28.053279,
-     45.435516
+     28.056441,
+     45.435464
     ],
     [
-     28.053124,
-     45.435472
+     28.056577,
+     45.435449
     ],
     [
-     28.0532,
-     45.435338
+     28.056588,
+     45.4355
     ],
     [
-     28.053355,
-     45.435381
+     28.056551,
+     45.435558
     ],
     [
-     28.053279,
-     45.435516
+     28.056463,
+     45.435567
+    ],
+    [
+     28.056441,
+     45.435464
     ]
    ],
-   "floors": 1,
-   "height_m": 4.5,
-   "roof": "gable",
+   "floors": 3,
+   "height_m": 15.8,
+   "roof": "hip",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-043",
@@ -5088,35 +5485,39 @@
    "name_en": null,
    "footprint": [
     [
-     28.054102,
-     45.437564
+     28.056291,
+     45.435474
     ],
     [
-     28.054302,
-     45.437533
+     28.056439,
+     45.435458
     ],
     [
-     28.054337,
-     45.437648
+     28.056437,
+     45.435464
     ],
     [
-     28.054137,
-     45.437679
+     28.056459,
+     45.435567
     ],
     [
-     28.054102,
-     45.437564
+     28.056314,
+     45.435583
+    ],
+    [
+     28.056291,
+     45.435474
     ]
    ],
-   "floors": 1,
-   "height_m": 4.5,
+   "floors": 2,
+   "height_m": 12.6,
    "roof": "hip",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-044",
@@ -5125,35 +5526,35 @@
    "name_en": null,
    "footprint": [
     [
-     28.054512,
-     45.437501
+     28.056353,
+     45.435378
     ],
     [
-     28.054687,
-     45.437473
+     28.056421,
+     45.435371
     ],
     [
-     28.054724,
-     45.437588
+     28.056439,
+     45.435456
     ],
     [
-     28.054549,
-     45.437616
+     28.056371,
+     45.435463
     ],
     [
-     28.054512,
-     45.437501
+     28.056353,
+     45.435378
     ]
    ],
-   "floors": 1,
-   "height_m": 4.5,
-   "roof": "hip",
+   "floors": 2,
+   "height_m": 10.2,
+   "roof": "gable",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-045",
@@ -5162,35 +5563,47 @@
    "name_en": null,
    "footprint": [
     [
-     28.055037,
-     45.437403
+     28.055174,
+     45.435719
     ],
     [
-     28.05526,
-     45.437361
+     28.055143,
+     45.435598
     ],
     [
-     28.055302,
-     45.437475
+     28.05527,
+     45.435582
     ],
     [
-     28.05508,
-     45.437517
+     28.055296,
+     45.435696
     ],
     [
-     28.055037,
-     45.437403
+     28.055304,
+     45.4357
+    ],
+    [
+     28.055335,
+     45.435696
+    ],
+    [
+     28.055336,
+     45.435698
+    ],
+    [
+     28.055174,
+     45.435719
     ]
    ],
    "floors": 1,
-   "height_m": 4.5,
-   "roof": "gable",
+   "height_m": 9.5,
+   "roof": "hip",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-046",
@@ -5199,35 +5612,35 @@
    "name_en": null,
    "footprint": [
     [
-     28.053696,
-     45.437514
+     28.055004,
+     45.435632
     ],
     [
-     28.05366,
-     45.437399
+     28.055144,
+     45.435614
     ],
     [
-     28.053835,
-     45.437372
+     28.055171,
+     45.43572
     ],
     [
-     28.053871,
-     45.437487
+     28.055032,
+     45.435737
     ],
     [
-     28.053696,
-     45.437514
+     28.055004,
+     45.435632
     ]
    ],
    "floors": 2,
-   "height_m": 8.0,
-   "roof": "gable",
+   "height_m": 12.4,
+   "roof": "hip",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-047",
@@ -5236,35 +5649,43 @@
    "name_en": null,
    "footprint": [
     [
-     28.054782,
-     45.437339
+     28.054864,
+     45.435636
     ],
     [
-     28.054736,
-     45.437226
+     28.055003,
+     45.435619
     ],
     [
-     28.054872,
-     45.437199
+     28.055005,
+     45.435629
     ],
     [
-     28.054917,
-     45.437312
+     28.055001,
+     45.435632
     ],
     [
-     28.054782,
-     45.437339
+     28.055028,
+     45.435738
+    ],
+    [
+     28.054893,
+     45.435754
+    ],
+    [
+     28.054864,
+     45.435636
     ]
    ],
-   "floors": 1,
-   "height_m": 4.5,
+   "floors": 2,
+   "height_m": 12.3,
    "roof": "hip",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-048",
@@ -5273,35 +5694,43 @@
    "name_en": null,
    "footprint": [
     [
-     28.055127,
-     45.43727
+     28.054674,
+     45.435653
     ],
     [
-     28.055088,
-     45.437156
+     28.054864,
+     45.43563
     ],
     [
-     28.055238,
-     45.437131
+     28.054864,
+     45.435633
     ],
     [
-     28.055277,
-     45.437245
+     28.054861,
+     45.435636
     ],
     [
-     28.055127,
-     45.43727
+     28.05489,
+     45.435755
+    ],
+    [
+     28.054704,
+     45.435777
+    ],
+    [
+     28.054674,
+     45.435653
     ]
    ],
-   "floors": 1,
-   "height_m": 4.5,
+   "floors": 3,
+   "height_m": 17.0,
    "roof": "hip",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-049",
@@ -5310,35 +5739,35 @@
    "name_en": null,
    "footprint": [
     [
-     28.054695,
-     45.437172
+     28.054564,
+     45.435664
     ],
     [
-     28.054668,
-     45.437047
+     28.054673,
+     45.435659
     ],
     [
-     28.054832,
-     45.437029
+     28.054701,
+     45.435777
     ],
     [
-     28.05486,
-     45.437154
+     28.054576,
+     45.435783
     ],
     [
-     28.054695,
-     45.437172
+     28.054564,
+     45.435664
     ]
    ],
-   "floors": 1,
-   "height_m": 4.5,
+   "floors": 2,
+   "height_m": 11.9,
    "roof": "hip",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-050",
@@ -5347,35 +5776,35 @@
    "name_en": null,
    "footprint": [
     [
-     28.054664,
-     45.437037
+     28.054402,
+     45.43568
     ],
     [
-     28.054624,
-     45.436941
+     28.054562,
+     45.435678
     ],
     [
-     28.054784,
-     45.436908
+     28.054572,
+     45.435783
     ],
     [
-     28.054824,
-     45.437003
+     28.054405,
+     45.435785
     ],
     [
-     28.054664,
-     45.437037
+     28.054402,
+     45.43568
     ]
    ],
-   "floors": 1,
-   "height_m": 4.5,
-   "roof": "gable",
+   "floors": 2,
+   "height_m": 12.5,
+   "roof": "hip",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-051",
@@ -5384,35 +5813,47 @@
    "name_en": null,
    "footprint": [
     [
-     28.05455,
-     45.437169
+     28.054411,
+     45.435671
     ],
     [
-     28.054386,
-     45.437186
+     28.05441,
+     45.435678
     ],
     [
-     28.054365,
-     45.437088
+     28.054401,
+     45.435678
     ],
     [
-     28.05453,
-     45.437071
+     28.054399,
+     45.43568
     ],
     [
-     28.05455,
-     45.437169
+     28.054401,
+     45.435785
+    ],
+    [
+     28.054288,
+     45.435782
+    ],
+    [
+     28.054306,
+     45.435668
+    ],
+    [
+     28.054411,
+     45.435671
     ]
    ],
    "floors": 1,
-   "height_m": 4.5,
+   "height_m": 8.8,
    "roof": "hip",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-052",
@@ -5421,35 +5862,47 @@
    "name_en": null,
    "footprint": [
     [
-     28.05447,
-     45.436938
+     28.053627,
+     45.435673
     ],
     [
-     28.054346,
-     45.437016
+     28.053503,
+     45.435646
     ],
     [
-     28.054209,
-     45.436908
+     28.053536,
+     45.435571
     ],
     [
-     28.054333,
-     45.43683
+     28.053619,
+     45.435592
     ],
     [
-     28.05447,
-     45.436938
+     28.053627,
+     45.435589
+    ],
+    [
+     28.053643,
+     45.435556
+    ],
+    [
+     28.053684,
+     45.435565
+    ],
+    [
+     28.053627,
+     45.435673
     ]
    ],
-   "floors": 1,
-   "height_m": 4.5,
+   "floors": 2,
+   "height_m": 12.4,
    "roof": "hip",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-053",
@@ -5458,35 +5911,39 @@
    "name_en": null,
    "footprint": [
     [
-     28.057053,
-     45.43642
+     28.056363,
+     45.435857
     ],
     [
-     28.056899,
-     45.436464
+     28.05634,
+     45.435747
     ],
     [
-     28.056823,
-     45.436329
+     28.056475,
+     45.435732
     ],
     [
-     28.056978,
-     45.436286
+     28.056481,
+     45.43576
     ],
     [
-     28.057053,
-     45.43642
+     28.056462,
+     45.435847
+    ],
+    [
+     28.056363,
+     45.435857
     ]
    ],
-   "floors": 1,
-   "height_m": 4.5,
-   "roof": "gable",
+   "floors": 2,
+   "height_m": 12.2,
+   "roof": "hip",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-054",
@@ -5495,35 +5952,43 @@
    "name_en": null,
    "footprint": [
     [
-     28.056918,
-     45.436178
+     28.056235,
+     45.435881
     ],
     [
-     28.056763,
-     45.436221
+     28.056209,
+     45.435761
     ],
     [
-     28.056707,
-     45.43612
+     28.056336,
+     45.435747
     ],
     [
-     28.056862,
-     45.436077
+     28.05636,
+     45.435858
     ],
     [
-     28.056918,
-     45.436178
+     28.056364,
+     45.435859
+    ],
+    [
+     28.056366,
+     45.435867
+    ],
+    [
+     28.056235,
+     45.435881
     ]
    ],
-   "floors": 1,
-   "height_m": 4.5,
+   "floors": 2,
+   "height_m": 12.0,
    "roof": "hip",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-055",
@@ -5532,35 +5997,35 @@
    "name_en": null,
    "footprint": [
     [
-     28.056945,
-     45.437047
+     28.056047,
+     45.435882
     ],
     [
-     28.056757,
-     45.437104
+     28.056025,
+     45.435781
     ],
     [
-     28.056692,
-     45.436996
+     28.056206,
+     45.435761
     ],
     [
-     28.05688,
-     45.436939
+     28.056228,
+     45.435862
     ],
     [
-     28.056945,
-     45.437047
+     28.056047,
+     45.435882
     ]
    ],
-   "floors": 2,
-   "height_m": 8.0,
-   "roof": "gable",
+   "floors": 1,
+   "height_m": 8.9,
+   "roof": "hip",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-056",
@@ -5569,35 +6034,35 @@
    "name_en": null,
    "footprint": [
     [
-     28.056633,
-     45.437262
+     28.056048,
+     45.435884
     ],
     [
-     28.056699,
-     45.43737
+     28.056124,
+     45.435875
     ],
     [
-     28.056522,
-     45.437423
+     28.056153,
+     45.436007
     ],
     [
-     28.056456,
-     45.437315
+     28.056083,
+     45.436014
     ],
     [
-     28.056633,
-     45.437262
+     28.056048,
+     45.435884
     ]
    ],
    "floors": 1,
-   "height_m": 4.5,
-   "roof": "hip",
+   "height_m": 6.9,
+   "roof": "gable",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-057",
@@ -5606,35 +6071,35 @@
    "name_en": null,
    "footprint": [
     [
-     28.056626,
-     45.435487
+     28.05518,
+     45.435988
     ],
     [
-     28.056503,
-     45.435408
+     28.055154,
+     45.435889
     ],
     [
-     28.056606,
-     45.435327
+     28.055292,
+     45.435871
     ],
     [
-     28.056729,
-     45.435406
+     28.055315,
+     45.435972
     ],
     [
-     28.056626,
-     45.435487
+     28.05518,
+     45.435988
     ]
    ],
-   "floors": 1,
-   "height_m": 4.5,
-   "roof": "hip",
+   "floors": 2,
+   "height_m": 12.5,
+   "roof": "gable",
    "style": "generic",
    "color": "#bdbab3",
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
   },
   {
    "id": "f-058",
@@ -5643,27 +6108,5115 @@
    "name_en": null,
    "footprint": [
     [
-     28.056792,
-     45.435272
+     28.053986,
+     45.436028
     ],
     [
-     28.05663,
-     45.435245
+     28.054015,
+     45.435917
     ],
     [
-     28.056663,
-     45.435148
+     28.054171,
+     45.435938
     ],
     [
-     28.056825,
-     45.435175
+     28.054154,
+     45.436054
     ],
     [
-     28.056792,
-     45.435272
+     28.054042,
+     45.436039
+    ],
+    [
+     28.054036,
+     45.436033
+    ],
+    [
+     28.053986,
+     45.436028
+    ]
+   ],
+   "floors": 1,
+   "height_m": 9.5,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-059",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054077,
+     45.436158
+    ],
+    [
+     28.054105,
+     45.43605
+    ],
+    [
+     28.054154,
+     45.436056
+    ],
+    [
+     28.054137,
+     45.436166
+    ],
+    [
+     28.054077,
+     45.436158
+    ]
+   ],
+   "floors": 1,
+   "height_m": 6.6,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-060",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054012,
+     45.435917
+    ],
+    [
+     28.053978,
+     45.436027
+    ],
+    [
+     28.053917,
+     45.436021
+    ],
+    [
+     28.053911,
+     45.436023
+    ],
+    [
+     28.053909,
+     45.436026
+    ],
+    [
+     28.053769,
+     45.436003
+    ],
+    [
+     28.053809,
+     45.435883
+    ],
+    [
+     28.054012,
+     45.435917
     ]
    ],
    "floors": 2,
+   "height_m": 13.3,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-061",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.053596,
+     45.43597
+    ],
+    [
+     28.053646,
+     45.435849
+    ],
+    [
+     28.053806,
+     45.435883
+    ],
+    [
+     28.053793,
+     45.435921
+    ],
+    [
+     28.053758,
+     45.436004
+    ],
+    [
+     28.053596,
+     45.43597
+    ]
+   ],
+   "floors": 2,
+   "height_m": 13.1,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-062",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.053439,
+     45.435912
+    ],
+    [
+     28.05348,
+     45.435814
+    ],
+    [
+     28.053643,
+     45.435849
+    ],
+    [
+     28.053602,
+     45.435946
+    ],
+    [
+     28.053439,
+     45.435912
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.4,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-063",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.053354,
+     45.435784
+    ],
+    [
+     28.053477,
+     45.435814
+    ],
+    [
+     28.053429,
+     45.435919
+    ],
+    [
+     28.053294,
+     45.435887
+    ],
+    [
+     28.053354,
+     45.435784
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.8,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-064",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.053319,
+     45.435976
+    ],
+    [
+     28.053354,
+     45.435904
+    ],
+    [
+     28.053428,
+     45.435922
+    ],
+    [
+     28.053392,
+     45.435994
+    ],
+    [
+     28.053319,
+     45.435976
+    ]
+   ],
+   "floors": 2,
+   "height_m": 10.5,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-065",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056916,
+     45.435612
+    ],
+    [
+     28.05676,
+     45.435567
+    ],
+    [
+     28.056763,
+     45.435562
+    ],
+    [
+     28.056863,
+     45.435484
+    ],
+    [
+     28.056972,
+     45.435515
+    ],
+    [
+     28.056916,
+     45.435612
+    ]
+   ],
+   "floors": 1,
+   "height_m": 9.0,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-066",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.05707,
+     45.435667
+    ],
+    [
+     28.056911,
+     45.43562
+    ],
+    [
+     28.056915,
+     45.435614
+    ],
+    [
+     28.056919,
+     45.435613
+    ],
+    [
+     28.056975,
+     45.435516
+    ],
+    [
+     28.057131,
+     45.435562
+    ],
+    [
+     28.05707,
+     45.435667
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.9,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-067",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.057252,
+     45.43573
+    ],
+    [
+     28.057065,
+     45.435676
+    ],
+    [
+     28.057069,
+     45.435669
+    ],
+    [
+     28.057073,
+     45.435668
+    ],
+    [
+     28.057134,
+     45.435563
+    ],
+    [
+     28.057318,
+     45.435616
+    ],
+    [
+     28.057252,
+     45.43573
+    ]
+   ],
+   "floors": 2,
+   "height_m": 13.3,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-068",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.057077,
+     45.43581
+    ],
+    [
+     28.057,
+     45.435788
+    ],
+    [
+     28.057064,
+     45.435678
+    ],
+    [
+     28.05714,
+     45.4357
+    ],
+    [
+     28.057077,
+     45.43581
+    ]
+   ],
+   "floors": 2,
+   "height_m": 10.6,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-069",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.057388,
+     45.435755
+    ],
+    [
+     28.057262,
+     45.435718
+    ],
+    [
+     28.057321,
+     45.435617
+    ],
+    [
+     28.057447,
+     45.435653
+    ],
+    [
+     28.057388,
+     45.435755
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.2,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-070",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.057099,
+     45.435263
+    ],
+    [
+     28.057034,
+     45.435375
+    ],
+    [
+     28.056945,
+     45.435349
+    ],
+    [
+     28.056984,
+     45.43523
+    ],
+    [
+     28.057099,
+     45.435263
+    ]
+   ],
+   "floors": 3,
+   "height_m": 16.2,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-071",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.057237,
+     45.435326
+    ],
+    [
+     28.057183,
+     45.435418
+    ],
+    [
+     28.057037,
+     45.435376
+    ],
+    [
+     28.057091,
+     45.435283
+    ],
+    [
+     28.057237,
+     45.435326
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.3,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-072",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056459,
+     45.434785
+    ],
+    [
+     28.056257,
+     45.434787
+    ],
+    [
+     28.056255,
+     45.434704
+    ],
+    [
+     28.056448,
+     45.434699
+    ],
+    [
+     28.056455,
+     45.434695
+    ],
+    [
+     28.056455,
+     45.434678
+    ],
+    [
+     28.056457,
+     45.434678
+    ],
+    [
+     28.056459,
+     45.434785
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.6,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-073",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056249,
+     45.434704
+    ],
+    [
+     28.056254,
+     45.434787
+    ],
+    [
+     28.056106,
+     45.434794
+    ],
+    [
+     28.056098,
+     45.434708
+    ],
+    [
+     28.056249,
+     45.434704
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.6,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-074",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056045,
+     45.43471
+    ],
+    [
+     28.056095,
+     45.434709
+    ],
+    [
+     28.056103,
+     45.434794
+    ],
+    [
+     28.055985,
+     45.434802
+    ],
+    [
+     28.055983,
+     45.434773
+    ],
+    [
+     28.055977,
+     45.434747
+    ],
+    [
+     28.055956,
+     45.434696
+    ],
+    [
+     28.056036,
+     45.434691
+    ],
+    [
+     28.056037,
+     45.434706
+    ],
+    [
+     28.056045,
+     45.43471
+    ]
+   ],
+   "floors": 1,
+   "height_m": 8.9,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-075",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.05601,
+     45.4346
+    ],
+    [
+     28.056021,
+     45.43469
+    ],
+    [
+     28.055954,
+     45.434694
+    ],
+    [
+     28.055948,
+     45.434684
+    ],
+    [
+     28.055938,
+     45.434605
+    ],
+    [
+     28.05601,
+     45.4346
+    ]
+   ],
+   "floors": 1,
+   "height_m": 6.8,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-076",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056694,
+     45.43505
+    ],
+    [
+     28.056693,
+     45.434943
+    ],
+    [
+     28.056885,
+     45.434942
+    ],
+    [
+     28.056849,
+     45.435049
+    ],
+    [
+     28.056694,
+     45.43505
+    ]
+   ],
+   "floors": 1,
+   "height_m": 9.1,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-077",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.05669,
+     45.434943
+    ],
+    [
+     28.05669,
+     45.435057
+    ],
+    [
+     28.056487,
+     45.435055
+    ],
+    [
+     28.05649,
+     45.434941
+    ],
+    [
+     28.05669,
+     45.434943
+    ]
+   ],
+   "floors": 1,
+   "height_m": 9.4,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-078",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056304,
+     45.435062
+    ],
+    [
+     28.056289,
+     45.434942
+    ],
+    [
+     28.056486,
+     45.434941
+    ],
+    [
+     28.056484,
+     45.435055
+    ],
+    [
+     28.056491,
+     45.435057
+    ],
+    [
+     28.056491,
+     45.435062
+    ],
+    [
+     28.056304,
+     45.435062
+    ]
+   ],
+   "floors": 1,
+   "height_m": 9.7,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-079",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056418,
+     45.435197
+    ],
+    [
+     28.056416,
+     45.435065
+    ],
+    [
+     28.056491,
+     45.435065
+    ],
+    [
+     28.056493,
+     45.435197
+    ],
+    [
+     28.056418,
+     45.435197
+    ]
+   ],
+   "floors": 1,
+   "height_m": 6.8,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-080",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.05302,
+     45.436747
+    ],
+    [
+     28.053002,
+     45.436891
+    ],
+    [
+     28.052828,
+     45.436881
+    ],
+    [
+     28.052846,
+     45.436736
+    ],
+    [
+     28.05302,
+     45.436747
+    ]
+   ],
+   "floors": 2,
+   "height_m": 13.3,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-081",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.053058,
+     45.436633
+    ],
+    [
+     28.053019,
+     45.436745
+    ],
+    [
+     28.052846,
+     45.436734
+    ],
+    [
+     28.052892,
+     45.436604
+    ],
+    [
+     28.053058,
+     45.436633
+    ]
+   ],
+   "floors": 1,
+   "height_m": 9.7,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-082",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.053125,
+     45.436506
+    ],
+    [
+     28.053054,
+     45.43663
+    ],
+    [
+     28.052893,
+     45.436602
+    ],
+    [
+     28.052973,
+     45.436463
+    ],
+    [
+     28.053125,
+     45.436506
+    ]
+   ],
+   "floors": 2,
+   "height_m": 13.0,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-083",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.053176,
+     45.436411
+    ],
+    [
+     28.053123,
+     45.436503
+    ],
+    [
+     28.052974,
+     45.436461
+    ],
+    [
+     28.053027,
+     45.436368
+    ],
+    [
+     28.053176,
+     45.436411
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.4,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-084",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.053029,
+     45.436366
+    ],
+    [
+     28.053066,
+     45.436301
+    ],
+    [
+     28.053075,
+     45.436304
+    ],
+    [
+     28.053067,
+     45.436335
+    ],
+    [
+     28.053072,
+     45.436341
+    ],
+    [
+     28.053167,
+     45.436347
+    ],
+    [
+     28.053173,
+     45.436344
+    ],
+    [
+     28.053177,
+     45.436333
+    ],
+    [
+     28.053209,
+     45.436343
+    ],
+    [
+     28.053172,
+     45.436408
+    ],
+    [
+     28.053029,
+     45.436366
+    ]
+   ],
+   "floors": 2,
+   "height_m": 11.1,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-085",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.053403,
+     45.436018
+    ],
+    [
+     28.053327,
+     45.436155
+    ],
+    [
+     28.05325,
+     45.436134
+    ],
+    [
+     28.053265,
+     45.436093
+    ],
+    [
+     28.053264,
+     45.436089
+    ],
+    [
+     28.053197,
+     45.436065
+    ],
+    [
+     28.053248,
+     45.435975
+    ],
+    [
+     28.053403,
+     45.436018
+    ]
+   ],
+   "floors": 1,
+   "height_m": 9.5,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-086",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.05352,
+     45.43605
+    ],
+    [
+     28.053491,
+     45.436102
+    ],
+    [
+     28.053377,
+     45.43607
+    ],
+    [
+     28.053406,
+     45.436019
+    ],
+    [
+     28.05352,
+     45.43605
+    ]
+   ],
+   "floors": 1,
+   "height_m": 6.9,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-087",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.053592,
+     45.43537
+    ],
+    [
+     28.053746,
+     45.435414
+    ],
+    [
+     28.053686,
+     45.435521
+    ],
+    [
+     28.05368,
+     45.435517
+    ],
+    [
+     28.053528,
+     45.435484
+    ],
+    [
+     28.053592,
+     45.43537
+    ]
+   ],
+   "floors": 2,
+   "height_m": 13.0,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-088",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.053811,
+     45.435283
+    ],
+    [
+     28.053731,
+     45.435407
+    ],
+    [
+     28.053593,
+     45.435368
+    ],
+    [
+     28.053675,
+     45.43524
+    ],
+    [
+     28.053811,
+     45.435283
+    ]
+   ],
+   "floors": 1,
+   "height_m": 9.0,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-089",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054044,
+     45.435009
+    ],
+    [
+     28.053975,
+     45.435098
+    ],
+    [
+     28.053972,
+     45.435096
+    ],
+    [
+     28.053982,
+     45.435083
+    ],
+    [
+     28.053979,
+     45.435078
+    ],
+    [
+     28.053842,
+     45.435022
+    ],
+    [
+     28.053896,
+     45.434952
+    ],
+    [
+     28.054044,
+     45.435009
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.3,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-090",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054048,
+     45.434762
+    ],
+    [
+     28.054131,
+     45.434648
+    ],
+    [
+     28.054266,
+     45.434697
+    ],
+    [
+     28.054184,
+     45.43481
+    ],
+    [
+     28.054082,
+     45.434766
+    ],
+    [
+     28.054064,
+     45.434762
+    ],
+    [
+     28.054048,
+     45.434762
+    ]
+   ],
+   "floors": 3,
+   "height_m": 16.2,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-091",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054396,
+     45.434744
+    ],
+    [
+     28.054367,
+     45.434784
+    ],
+    [
+     28.05424,
+     45.434738
+    ],
+    [
+     28.054269,
+     45.434698
+    ],
+    [
+     28.054396,
+     45.434744
+    ]
+   ],
+   "floors": 2,
+   "height_m": 10.1,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-092",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054323,
+     45.434589
+    ],
+    [
+     28.054275,
+     45.434684
+    ],
+    [
+     28.054154,
+     45.434654
+    ],
+    [
+     28.054132,
+     45.434646
+    ],
+    [
+     28.054179,
+     45.434553
+    ],
+    [
+     28.054323,
+     45.434589
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.3,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-093",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.05444,
+     45.434674
+    ],
+    [
+     28.054417,
+     45.43472
+    ],
+    [
+     28.054278,
+     45.434685
+    ],
+    [
+     28.054301,
+     45.434639
+    ],
+    [
+     28.05444,
+     45.434674
+    ]
+   ],
+   "floors": 1,
+   "height_m": 6.7,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-094",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.052696,
+     45.436233
+    ],
+    [
+     28.052831,
+     45.436272
+    ],
+    [
+     28.052755,
+     45.436404
+    ],
+    [
+     28.05262,
+     45.436365
+    ],
+    [
+     28.052696,
+     45.436233
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.4,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-095",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.05288,
+     45.436186
+    ],
+    [
+     28.052832,
+     45.43627
+    ],
+    [
+     28.052698,
+     45.436231
+    ],
+    [
+     28.052692,
+     45.436233
+    ],
+    [
+     28.052741,
+     45.436147
+    ],
+    [
+     28.05288,
+     45.436186
+    ]
+   ],
+   "floors": 1,
+   "height_m": 9.0,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-096",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.052873,
+     45.435889
+    ],
+    [
+     28.053022,
+     45.43593
+    ],
+    [
+     28.052964,
+     45.436035
+    ],
+    [
+     28.052815,
+     45.435993
+    ],
+    [
+     28.052873,
+     45.435889
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.8,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-097",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.052727,
+     45.435951
+    ],
+    [
+     28.052821,
+     45.435977
+    ],
+    [
+     28.052813,
+     45.435993
+    ],
+    [
+     28.052805,
+     45.435991
+    ],
+    [
+     28.052799,
+     45.435994
+    ],
+    [
+     28.052781,
+     45.436025
+    ],
+    [
+     28.052699,
+     45.436002
+    ],
+    [
+     28.052727,
+     45.435951
+    ]
+   ],
+   "floors": 2,
+   "height_m": 10.5,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-098",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.05293,
+     45.435796
+    ],
+    [
+     28.053074,
+     45.435836
+    ],
+    [
+     28.053023,
+     45.435928
+    ],
+    [
+     28.052879,
+     45.435888
+    ],
+    [
+     28.05293,
+     45.435796
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.3,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-099",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.053012,
+     45.435658
+    ],
+    [
+     28.053154,
+     45.435699
+    ],
+    [
+     28.053075,
+     45.435834
+    ],
+    [
+     28.052933,
+     45.435795
+    ],
+    [
+     28.053012,
+     45.435658
+    ]
+   ],
+   "floors": 1,
+   "height_m": 9.1,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-100",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.053078,
+     45.435566
+    ],
+    [
+     28.053209,
+     45.435604
+    ],
+    [
+     28.053155,
+     45.435697
+    ],
+    [
+     28.053024,
+     45.435659
+    ],
+    [
+     28.053078,
+     45.435566
+    ]
+   ],
+   "floors": 1,
+   "height_m": 8.8,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-101",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.053093,
+     45.435474
+    ],
+    [
+     28.053257,
+     45.43552
+    ],
+    [
+     28.05321,
+     45.435602
+    ],
+    [
+     28.053079,
+     45.435564
+    ],
+    [
+     28.053075,
+     45.435566
+    ],
+    [
+     28.053046,
+     45.435558
+    ],
+    [
+     28.053093,
+     45.435474
+    ]
+   ],
+   "floors": 2,
+   "height_m": 11.9,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-102",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.053155,
+     45.43539
+    ],
+    [
+     28.053306,
+     45.435433
+    ],
+    [
+     28.053258,
+     45.435518
+    ],
+    [
+     28.053107,
+     45.435475
+    ],
+    [
+     28.053155,
+     45.43539
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.0,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-103",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.053332,
+     45.435286
+    ],
+    [
+     28.053379,
+     45.435302
+    ],
+    [
+     28.053307,
+     45.435431
+    ],
+    [
+     28.053156,
+     45.435388
+    ],
+    [
+     28.05323,
+     45.435258
+    ],
+    [
+     28.053332,
+     45.435286
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.9,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-104",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.053434,
+     45.43496
+    ],
+    [
+     28.053581,
+     45.435016
+    ],
+    [
+     28.053518,
+     45.435099
+    ],
+    [
+     28.053366,
+     45.435049
+    ],
+    [
+     28.053434,
+     45.43496
+    ]
+   ],
+   "floors": 1,
+   "height_m": 9.6,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-105",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.053602,
+     45.434758
+    ],
+    [
+     28.053739,
+     45.434815
+    ],
+    [
+     28.053707,
+     45.434854
+    ],
+    [
+     28.053595,
+     45.434816
+    ],
+    [
+     28.053586,
+     45.434818
+    ],
+    [
+     28.053577,
+     45.434832
+    ],
+    [
+     28.053551,
+     45.434821
+    ],
+    [
+     28.053602,
+     45.434758
+    ]
+   ],
+   "floors": 3,
+   "height_m": 14.7,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-106",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054309,
+     45.437651
+    ],
+    [
+     28.054122,
+     45.43768
+    ],
+    [
+     28.054091,
+     45.43758
+    ],
+    [
+     28.054278,
+     45.437551
+    ],
+    [
+     28.054309,
+     45.437651
+    ]
+   ],
+   "floors": 1,
+   "height_m": 8.9,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-107",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054515,
+     45.437634
+    ],
+    [
+     28.054313,
+     45.437666
+    ],
+    [
+     28.054309,
+     45.437653
+    ],
+    [
+     28.054312,
+     45.43765
+    ],
+    [
+     28.054281,
+     45.43755
+    ],
+    [
+     28.054479,
+     45.437519
+    ],
+    [
+     28.054515,
+     45.437634
+    ]
+   ],
+   "floors": 1,
+   "height_m": 9.5,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-108",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054548,
+     45.43774
+    ],
+    [
+     28.054478,
+     45.437751
+    ],
+    [
+     28.054446,
+     45.437647
+    ],
+    [
+     28.054516,
+     45.437637
+    ],
+    [
+     28.054548,
+     45.43774
+    ]
+   ],
+   "floors": 1,
+   "height_m": 6.7,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-109",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054695,
+     45.437599
+    ],
+    [
+     28.054516,
+     45.437627
+    ],
+    [
+     28.054483,
+     45.437519
+    ],
+    [
+     28.054661,
+     45.437491
+    ],
+    [
+     28.054695,
+     45.437599
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.7,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-110",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054621,
+     45.437719
+    ],
+    [
+     28.054548,
+     45.437731
+    ],
+    [
+     28.054516,
+     45.437629
+    ],
+    [
+     28.05459,
+     45.437617
+    ],
+    [
+     28.054621,
+     45.437719
+    ]
+   ],
+   "floors": 1,
+   "height_m": 6.9,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-111",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054883,
+     45.437576
+    ],
+    [
+     28.054708,
+     45.43761
+    ],
+    [
+     28.054678,
+     45.437534
+    ],
+    [
+     28.054664,
+     45.437491
+    ],
+    [
+     28.054836,
+     45.437457
+    ],
+    [
+     28.054883,
+     45.437576
+    ]
+   ],
+   "floors": 2,
+   "height_m": 13.3,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-112",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.05492,
+     45.437672
+    ],
+    [
+     28.054843,
+     45.437687
+    ],
+    [
+     28.054807,
+     45.437593
+    ],
+    [
+     28.054884,
+     45.437578
+    ],
+    [
+     28.05492,
+     45.437672
+    ]
+   ],
+   "floors": 2,
+   "height_m": 10.6,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-113",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.055231,
+     45.437499
+    ],
+    [
+     28.055034,
+     45.437538
+    ],
+    [
+     28.055023,
+     45.43751
+    ],
+    [
+     28.05505,
+     45.437504
+    ],
+    [
+     28.055054,
+     45.437499
+    ],
+    [
+     28.055024,
+     45.43742
+    ],
+    [
+     28.055187,
+     45.437388
+    ],
+    [
+     28.055231,
+     45.437499
+    ]
+   ],
+   "floors": 1,
+   "height_m": 9.5,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-114",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.055073,
+     45.437636
+    ],
+    [
+     28.055035,
+     45.43754
+    ],
+    [
+     28.055107,
+     45.437526
+    ],
+    [
+     28.055136,
+     45.437601
+    ],
+    [
+     28.055122,
+     45.437602
+    ],
+    [
+     28.055117,
+     45.437606
+    ],
+    [
+     28.055122,
+     45.437627
+    ],
+    [
+     28.055073,
+     45.437636
+    ]
+   ],
+   "floors": 1,
+   "height_m": 6.8,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-115",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.055327,
+     45.437364
+    ],
+    [
+     28.055368,
+     45.437483
+    ],
+    [
+     28.055357,
+     45.437485
+    ],
+    [
+     28.055345,
+     45.437483
+    ],
+    [
+     28.055313,
+     45.437484
+    ],
+    [
+     28.055286,
+     45.437491
+    ],
+    [
+     28.055268,
+     45.4375
+    ],
+    [
+     28.055227,
+     45.437507
+    ],
+    [
+     28.055226,
+     45.437503
+    ],
+    [
+     28.055233,
+     45.437501
+    ],
+    [
+     28.055234,
+     45.437499
+    ],
+    [
+     28.05519,
+     45.437387
+    ],
+    [
+     28.055327,
+     45.437364
+    ]
+   ],
+   "floors": 1,
+   "height_m": 8.9,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-116",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.053948,
+     45.437347
+    ],
+    [
+     28.053982,
+     45.437456
+    ],
+    [
+     28.05384,
+     45.437478
+    ],
+    [
+     28.053806,
+     45.437369
+    ],
+    [
+     28.053948,
+     45.437347
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.4,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-117",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054356,
+     45.437336
+    ],
+    [
+     28.054375,
+     45.437395
+    ],
+    [
+     28.054232,
+     45.437417
+    ],
+    [
+     28.054201,
+     45.437319
+    ],
+    [
+     28.054255,
+     45.43731
+    ],
+    [
+     28.054262,
+     45.437342
+    ],
+    [
+     28.054269,
+     45.437346
+    ],
+    [
+     28.054356,
+     45.437336
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.3,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-118",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054517,
+     45.43726
+    ],
+    [
+     28.054551,
+     45.437368
+    ],
+    [
+     28.054406,
+     45.43739
+    ],
+    [
+     28.054388,
+     45.437333
+    ],
+    [
+     28.054455,
+     45.437325
+    ],
+    [
+     28.054458,
+     45.43732
+    ],
+    [
+     28.054447,
+     45.437271
+    ],
+    [
+     28.054517,
+     45.43726
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.5,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-119",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054859,
+     45.437206
+    ],
+    [
+     28.054897,
+     45.437302
+    ],
+    [
+     28.05474,
+     45.437334
+    ],
+    [
+     28.054723,
+     45.437233
+    ],
+    [
+     28.054859,
+     45.437206
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.3,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-120",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054988,
+     45.437172
+    ],
+    [
+     28.055029,
+     45.437276
+    ],
+    [
+     28.0549,
+     45.437301
+    ],
+    [
+     28.054862,
+     45.437206
+    ],
+    [
+     28.054858,
+     45.437204
+    ],
+    [
+     28.054856,
+     45.437198
+    ],
+    [
+     28.054988,
+     45.437172
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.2,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-121",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.055032,
+     45.437275
+    ],
+    [
+     28.054988,
+     45.437163
+    ],
+    [
+     28.055187,
+     45.437126
+    ],
+    [
+     28.055228,
+     45.437239
+    ],
+    [
+     28.055032,
+     45.437275
+    ]
+   ],
+   "floors": 3,
+   "height_m": 16.6,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-122",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.055359,
+     45.437112
+    ],
+    [
+     28.055392,
+     45.437211
+    ],
+    [
+     28.055231,
+     45.437239
+    ],
+    [
+     28.055195,
+     45.437139
+    ],
+    [
+     28.055359,
+     45.437112
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.4,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-123",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.055319,
+     45.436994
+    ],
+    [
+     28.055358,
+     45.437109
+    ],
+    [
+     28.055287,
+     45.437121
+    ],
+    [
+     28.055247,
+     45.437006
+    ],
+    [
+     28.055319,
+     45.436994
+    ]
+   ],
+   "floors": 2,
+   "height_m": 10.4,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-124",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.055514,
+     45.437166
+    ],
+    [
+     28.055522,
+     45.43719
+    ],
+    [
+     28.055396,
+     45.437211
+    ],
+    [
+     28.055361,
+     45.437111
+    ],
+    [
+     28.055467,
+     45.437093
+    ],
+    [
+     28.055474,
+     45.437123
+    ],
+    [
+     28.055479,
+     45.437127
+    ],
+    [
+     28.055486,
+     45.437127
+    ],
+    [
+     28.055496,
+     45.437164
+    ],
+    [
+     28.055502,
+     45.437167
+    ],
+    [
+     28.055514,
+     45.437166
+    ]
+   ],
+   "floors": 3,
+   "height_m": 15.6,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-125",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054121,
+     45.436435
+    ],
+    [
+     28.054044,
+     45.436439
+    ],
+    [
+     28.053952,
+     45.436428
+    ],
+    [
+     28.053945,
+     45.436369
+    ],
+    [
+     28.053963,
+     45.436371
+    ],
+    [
+     28.053971,
+     45.436368
+    ],
+    [
+     28.053984,
+     45.436306
+    ],
+    [
+     28.054106,
+     45.436299
+    ],
+    [
+     28.054092,
+     45.436376
+    ],
+    [
+     28.054094,
+     45.436393
+    ],
+    [
+     28.054121,
+     45.436435
+    ]
+   ],
+   "floors": 2,
+   "height_m": 13.1,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-126",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054009,
+     45.436195
+    ],
+    [
+     28.054126,
+     45.436207
+    ],
+    [
+     28.054107,
+     45.436297
+    ],
+    [
+     28.054092,
+     45.436298
+    ],
+    [
+     28.053989,
+     45.436286
+    ],
+    [
+     28.054009,
+     45.436195
+    ]
+   ],
+   "floors": 3,
+   "height_m": 15.6,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-127",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.05486,
+     45.437097
+    ],
+    [
+     28.054876,
+     45.437192
+    ],
+    [
+     28.054854,
+     45.437197
+    ],
+    [
+     28.054855,
+     45.437205
+    ],
+    [
+     28.054725,
+     45.437231
+    ],
+    [
+     28.054705,
+     45.43711
+    ],
+    [
+     28.05486,
+     45.437097
+    ]
+   ],
+   "floors": 3,
+   "height_m": 16.3,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-128",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054862,
+     45.437085
+    ],
+    [
+     28.054735,
+     45.437105
+    ],
+    [
+     28.054704,
+     45.437108
+    ],
+    [
+     28.054695,
+     45.437066
+    ],
+    [
+     28.054672,
+     45.437006
+    ],
+    [
+     28.054829,
+     45.436982
+    ],
+    [
+     28.054862,
+     45.437085
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.6,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-129",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054956,
+     45.437022
+    ],
+    [
+     28.05497,
+     45.437068
+    ],
+    [
+     28.054865,
+     45.437085
+    ],
+    [
+     28.05485,
+     45.437039
+    ],
+    [
+     28.054956,
+     45.437022
+    ]
+   ],
+   "floors": 1,
+   "height_m": 6.6,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-130",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054812,
+     45.436971
+    ],
+    [
+     28.054696,
+     45.437
+    ],
+    [
+     28.054671,
+     45.437004
+    ],
+    [
+     28.054621,
+     45.436893
+    ],
+    [
+     28.054602,
+     45.436871
+    ],
+    [
+     28.054742,
+     45.436835
+    ],
+    [
+     28.054812,
+     45.436971
+    ]
+   ],
+   "floors": 3,
+   "height_m": 16.1,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-131",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054591,
+     45.436697
+    ],
+    [
+     28.054718,
+     45.436798
+    ],
+    [
+     28.054609,
+     45.436867
+    ],
+    [
+     28.0546,
+     45.436869
+    ],
+    [
+     28.054475,
+     45.436769
+    ],
+    [
+     28.054591,
+     45.436697
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.7,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-132",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.05455,
+     45.436635
+    ],
+    [
+     28.054594,
+     45.436696
+    ],
+    [
+     28.054589,
+     45.436695
+    ],
+    [
+     28.054474,
+     45.436767
+    ],
+    [
+     28.054414,
+     45.436684
+    ],
+    [
+     28.05455,
+     45.436635
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.4,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-133",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054595,
+     45.436543
+    ],
+    [
+     28.05459,
+     45.436686
+    ],
+    [
+     28.05455,
+     45.436633
+    ],
+    [
+     28.054414,
+     45.436681
+    ],
+    [
+     28.054419,
+     45.43654
+    ],
+    [
+     28.054595,
+     45.436543
+    ]
+   ],
+   "floors": 2,
+   "height_m": 13.3,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-134",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054744,
+     45.436546
+    ],
+    [
+     28.054742,
+     45.436592
+    ],
+    [
+     28.054597,
+     45.436589
+    ],
+    [
+     28.054598,
+     45.436544
+    ],
+    [
+     28.054744,
+     45.436546
+    ]
+   ],
+   "floors": 1,
+   "height_m": 6.5,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-135",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054368,
+     45.437141
+    ],
+    [
+     28.054525,
+     45.437128
+    ],
+    [
+     28.054545,
+     45.437248
+    ],
+    [
+     28.054444,
+     45.437256
+    ],
+    [
+     28.054429,
+     45.437189
+    ],
+    [
+     28.054421,
+     45.437186
+    ],
+    [
+     28.054376,
+     45.437191
+    ],
+    [
+     28.054368,
+     45.437141
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.8,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-136",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054346,
+     45.437045
+    ],
+    [
+     28.054488,
+     45.437021
+    ],
+    [
+     28.054524,
+     45.437126
+    ],
+    [
+     28.054377,
+     45.437138
+    ],
+    [
+     28.054346,
+     45.437045
+    ]
+   ],
+   "floors": 1,
+   "height_m": 9.0,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-137",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.05417,
+     45.437075
+    ],
+    [
+     28.054343,
+     45.437046
+    ],
+    [
+     28.05436,
+     45.437095
+    ],
+    [
+     28.05426,
+     45.437112
+    ],
+    [
+     28.05422,
+     45.437116
+    ],
+    [
+     28.054214,
+     45.43712
+    ],
+    [
+     28.054187,
+     45.437124
+    ],
+    [
+     28.05417,
+     45.437075
+    ]
+   ],
+   "floors": 1,
+   "height_m": 6.7,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-138",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054293,
+     45.436977
+    ],
+    [
+     28.054443,
+     45.436937
+    ],
+    [
+     28.054487,
+     45.437019
+    ],
+    [
+     28.05433,
+     45.437045
+    ],
+    [
+     28.054293,
+     45.436977
+    ]
+   ],
+   "floors": 2,
+   "height_m": 11.9,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-139",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054207,
+     45.436932
+    ],
+    [
+     28.054336,
+     45.436852
+    ],
+    [
+     28.05444,
+     45.436935
+    ],
+    [
+     28.054291,
+     45.436975
+    ],
+    [
+     28.05429,
+     45.436978
+    ],
+    [
+     28.05431,
+     45.437014
+    ],
+    [
+     28.054207,
+     45.436932
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.9,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-140",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054255,
+     45.436788
+    ],
+    [
+     28.054334,
+     45.43685
+    ],
+    [
+     28.054317,
+     45.436861
+    ],
+    [
+     28.054207,
+     45.436913
+    ],
+    [
+     28.0541,
+     45.4368
+    ],
+    [
+     28.054229,
+     45.436739
+    ],
+    [
+     28.054237,
+     45.436767
+    ],
+    [
+     28.054255,
+     45.436788
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.7,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-141",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.057427,
+     45.43652
+    ],
+    [
+     28.057467,
+     45.436626
+    ],
+    [
+     28.05733,
+     45.436651
+    ],
+    [
+     28.05729,
+     45.436545
+    ],
+    [
+     28.057427,
+     45.43652
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.3,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-142",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.057456,
+     45.436512
+    ],
+    [
+     28.057289,
+     45.436543
+    ],
+    [
+     28.057247,
+     45.436439
+    ],
+    [
+     28.05726,
+     45.436436
+    ],
+    [
+     28.057421,
+     45.436427
+    ],
+    [
+     28.057456,
+     45.436512
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.8,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-143",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.057061,
+     45.436097
+    ],
+    [
+     28.057209,
+     45.436055
+    ],
+    [
+     28.057249,
+     45.436126
+    ],
+    [
+     28.057091,
+     45.436152
+    ],
+    [
+     28.057061,
+     45.436097
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.1,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-144",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.05694,
+     45.435798
+    ],
+    [
+     28.057081,
+     45.435881
+    ],
+    [
+     28.057055,
+     45.435903
+    ],
+    [
+     28.05696,
+     45.435935
+    ],
+    [
+     28.056943,
+     45.435921
+    ],
+    [
+     28.056897,
+     45.435894
+    ],
+    [
+     28.05687,
+     45.435884
+    ],
+    [
+     28.056842,
+     45.43588
+    ],
+    [
+     28.05694,
+     45.435798
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.6,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-145",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056839,
+     45.43588
+    ],
+    [
+     28.056655,
+     45.43587
+    ],
+    [
+     28.05666,
+     45.43582
+    ],
+    [
+     28.056671,
+     45.435775
+    ],
+    [
+     28.056768,
+     45.435791
+    ],
+    [
+     28.056776,
+     45.435787
+    ],
+    [
+     28.056783,
+     45.435766
+    ],
+    [
+     28.056854,
+     45.43577
+    ],
+    [
+     28.056843,
+     45.435876
+    ],
+    [
+     28.056839,
+     45.43588
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.7,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-146",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056898,
+     45.436462
+    ],
+    [
+     28.057038,
+     45.436431
+    ],
+    [
+     28.057089,
+     45.436546
+    ],
+    [
+     28.056946,
+     45.436569
+    ],
+    [
+     28.056898,
+     45.436462
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.4,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-147",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056809,
+     45.436349
+    ],
+    [
+     28.056968,
+     45.436305
+    ],
+    [
+     28.057037,
+     45.436429
+    ],
+    [
+     28.056897,
+     45.43646
+    ],
+    [
+     28.056895,
+     45.436463
+    ],
+    [
+     28.056898,
+     45.43647
+    ],
+    [
+     28.056879,
+     45.436475
+    ],
+    [
+     28.056809,
+     45.436349
+    ]
+   ],
+   "floors": 3,
+   "height_m": 16.8,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-148",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056761,
+     45.436264
+    ],
+    [
+     28.05692,
+     45.43622
+    ],
+    [
+     28.056967,
+     45.436303
+    ],
+    [
+     28.056808,
+     45.436347
+    ],
+    [
+     28.056761,
+     45.436264
+    ]
+   ],
+   "floors": 3,
+   "height_m": 15.5,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-149",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056728,
+     45.436152
+    ],
+    [
+     28.056861,
+     45.436115
+    ],
+    [
+     28.056919,
+     45.436218
+    ],
+    [
+     28.056786,
+     45.436255
+    ],
+    [
+     28.056728,
+     45.436152
+    ]
+   ],
+   "floors": 1,
+   "height_m": 8.8,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-150",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056566,
+     45.436198
+    ],
+    [
+     28.056725,
+     45.436153
+    ],
+    [
+     28.056754,
+     45.436204
+    ],
+    [
+     28.056594,
+     45.436249
+    ],
+    [
+     28.056566,
+     45.436198
+    ]
+   ],
+   "floors": 1,
+   "height_m": 6.9,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-151",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056608,
+     45.436096
+    ],
+    [
+     28.056739,
+     45.436016
+    ],
+    [
+     28.056859,
+     45.436113
+    ],
+    [
+     28.056689,
+     45.436161
+    ],
+    [
+     28.056608,
+     45.436096
+    ]
+   ],
+   "floors": 2,
+   "height_m": 13.2,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-152",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056707,
+     45.436017
+    ],
+    [
+     28.056698,
+     45.436038
+    ],
+    [
+     28.056606,
+     45.436095
+    ],
+    [
+     28.056606,
+     45.436097
+    ],
+    [
+     28.056623,
+     45.436111
+    ],
+    [
+     28.056474,
+     45.436079
+    ],
+    [
+     28.056519,
+     45.435976
+    ],
+    [
+     28.056544,
+     45.435991
+    ],
+    [
+     28.056595,
+     45.43601
+    ],
+    [
+     28.056624,
+     45.436015
+    ],
+    [
+     28.056707,
+     45.436017
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.6,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-153",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056497,
+     45.435955
+    ],
+    [
+     28.056517,
+     45.435973
+    ],
+    [
+     28.056515,
+     45.435977
+    ],
+    [
+     28.056362,
+     45.436014
+    ],
+    [
+     28.056303,
+     45.43589
+    ],
+    [
+     28.05646,
+     45.435852
+    ],
+    [
+     28.056465,
+     45.435902
+    ],
+    [
+     28.056483,
+     45.435939
+    ],
+    [
+     28.056497,
+     45.435955
+    ]
+   ],
+   "floors": 1,
+   "height_m": 9.5,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-154",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056188,
+     45.435917
+    ],
+    [
+     28.0563,
+     45.435891
+    ],
+    [
+     28.056324,
+     45.43594
+    ],
+    [
+     28.056212,
+     45.435967
+    ],
+    [
+     28.056188,
+     45.435917
+    ]
+   ],
+   "floors": 1,
+   "height_m": 6.8,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-155",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056932,
+     45.437036
+    ],
+    [
+     28.056872,
+     45.436936
+    ],
+    [
+     28.057013,
+     45.436893
+    ],
+    [
+     28.05706,
+     45.436992
+    ],
+    [
+     28.057065,
+     45.436996
+    ],
+    [
+     28.056932,
+     45.437036
+    ]
+   ],
+   "floors": 1,
+   "height_m": 9.2,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-156",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056704,
+     45.436994
+    ],
+    [
+     28.056872,
+     45.436943
+    ],
+    [
+     28.056929,
+     45.437037
+    ],
+    [
+     28.056761,
+     45.437088
+    ],
+    [
+     28.056704,
+     45.436994
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.4,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-157",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056631,
+     45.436873
+    ],
+    [
+     28.056699,
+     45.436852
+    ],
+    [
+     28.056771,
+     45.436971
+    ],
+    [
+     28.056703,
+     45.436992
+    ],
+    [
+     28.056631,
+     45.436873
+    ]
+   ],
+   "floors": 1,
+   "height_m": 6.8,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-158",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056535,
+     45.437038
+    ],
+    [
+     28.056697,
+     45.436988
+    ],
+    [
+     28.056758,
+     45.437089
+    ],
+    [
+     28.056596,
+     45.437138
+    ],
+    [
+     28.056535,
+     45.437038
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.7,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-159",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056541,
+     45.43691
+    ],
+    [
+     28.056604,
+     45.437014
+    ],
+    [
+     28.056533,
+     45.437036
+    ],
+    [
+     28.056475,
+     45.436941
+    ],
+    [
+     28.056474,
+     45.436931
+    ],
+    [
+     28.056541,
+     45.43691
+    ]
+   ],
+   "floors": 1,
+   "height_m": 6.9,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-160",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.05653,
+     45.437419
+    ],
+    [
+     28.056512,
+     45.437389
+    ],
+    [
+     28.056499,
+     45.437317
+    ],
+    [
+     28.056556,
+     45.4373
+    ],
+    [
+     28.056606,
+     45.437414
+    ],
+    [
+     28.05654,
+     45.437435
+    ],
+    [
+     28.056534,
+     45.43742
+    ],
+    [
+     28.05653,
+     45.437419
+    ]
+   ],
+   "floors": 1,
+   "height_m": 7.6,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-161",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056895,
+     45.435609
+    ],
+    [
+     28.056846,
+     45.435694
+    ],
+    [
+     28.056811,
+     45.435684
+    ],
+    [
+     28.056821,
+     45.435653
+    ],
+    [
+     28.056818,
+     45.435647
+    ],
+    [
+     28.056723,
+     45.435631
+    ],
+    [
+     28.056758,
+     45.435569
+    ],
+    [
+     28.056895,
+     45.435609
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.1,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-162",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.057166,
+     45.435208
+    ],
+    [
+     28.057142,
+     45.435278
+    ],
+    [
+     28.057098,
+     45.435271
+    ],
+    [
+     28.057102,
+     45.435264
+    ],
+    [
+     28.0571,
+     45.435261
+    ],
+    [
+     28.056987,
+     45.435229
+    ],
+    [
+     28.057003,
+     45.435181
+    ],
+    [
+     28.057166,
+     45.435208
+    ]
+   ],
+   "floors": 2,
+   "height_m": 11.1,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-163",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.05659,
+     45.435497
+    ],
+    [
+     28.056578,
+     45.435447
+    ],
+    [
+     28.056493,
+     45.435456
+    ],
+    [
+     28.056456,
+     45.435434
+    ],
+    [
+     28.056543,
+     45.43536
+    ],
+    [
+     28.056666,
+     45.435434
+    ],
+    [
+     28.05659,
+     45.435497
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.1,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-164",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056604,
+     45.435283
+    ],
+    [
+     28.056745,
+     45.435348
+    ],
+    [
+     28.056668,
+     45.435432
+    ],
+    [
+     28.056545,
+     45.435359
+    ],
+    [
+     28.056541,
+     45.435359
+    ],
+    [
+     28.056527,
+     45.43537
+    ],
+    [
+     28.056525,
+     45.435369
+    ],
+    [
+     28.056604,
+     45.435283
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.5,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-165",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.05644,
+     45.435264
+    ],
+    [
+     28.056565,
+     45.435321
+    ],
+    [
+     28.056522,
+     45.435368
+    ],
+    [
+     28.056397,
+     45.435311
+    ],
+    [
+     28.05644,
+     45.435264
+    ]
+   ],
+   "floors": 1,
+   "height_m": 6.9,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-166",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056632,
+     45.435231
+    ],
+    [
+     28.056778,
+     45.435257
+    ],
+    [
+     28.056746,
+     45.435345
+    ],
+    [
+     28.056613,
+     45.435284
+    ],
+    [
+     28.056632,
+     45.435231
+    ]
+   ],
+   "floors": 3,
+   "height_m": 15.6,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-167",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056663,
+     45.435102
+    ],
+    [
+     28.056821,
+     45.435128
+    ],
+    [
+     28.056778,
+     45.435255
+    ],
+    [
+     28.056633,
+     45.435229
+    ],
+    [
+     28.056628,
+     45.435232
+    ],
+    [
+     28.05662,
+     45.435231
+    ],
+    [
+     28.056663,
+     45.435102
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.9,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-168",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056805,
+     45.435051
+    ],
+    [
+     28.056844,
+     45.435058
+    ],
+    [
+     28.056821,
+     45.435126
+    ],
+    [
+     28.056678,
+     45.435102
+    ],
+    [
+     28.056695,
+     45.435052
+    ],
+    [
+     28.056805,
+     45.435051
+    ]
+   ],
+   "floors": 2,
+   "height_m": 11.1,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Volum generic de umplere: front continuu de clădiri cu 1-3 niveluri și acoperiș în pante, cu curți în interiorul cvartalului, după tipologia din fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea fiecărui volum sunt generice"
+  },
+  {
+   "id": "f-169",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056486,
+     45.436545
+    ],
+    [
+     28.056373,
+     45.436562
+    ],
+    [
+     28.056346,
+     45.436472
+    ],
+    [
+     28.056459,
+     45.436455
+    ],
+    [
+     28.056486,
+     45.436545
+    ]
+   ],
+   "floors": 1,
+   "height_m": 8.5,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Corp de curte generic: interiorul acestui cvartal apare construit dens în fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea sunt generice"
+  },
+  {
+   "id": "f-170",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056538,
+     45.436661
+    ],
+    [
+     28.056392,
+     45.436683
+    ],
+    [
+     28.056382,
+     45.43665
+    ],
+    [
+     28.056439,
+     45.436641
+    ],
+    [
+     28.056441,
+     45.436638
+    ],
+    [
+     28.056426,
+     45.436593
+    ],
+    [
+     28.056367,
+     45.436601
+    ],
+    [
+     28.056362,
+     45.436586
+    ],
+    [
+     28.056509,
+     45.436564
+    ],
+    [
+     28.056538,
+     45.436661
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.4,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Corp de curte generic: interiorul acestui cvartal apare construit dens în fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea sunt generice"
+  },
+  {
+   "id": "f-171",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056556,
+     45.436775
+    ],
+    [
+     28.056441,
+     45.436792
+    ],
+    [
+     28.056414,
+     45.436702
+    ],
+    [
+     28.056529,
+     45.436685
+    ],
+    [
+     28.056556,
+     45.436775
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.1,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Corp de curte generic: interiorul acestui cvartal apare construit dens în fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea sunt generice"
+  },
+  {
+   "id": "f-172",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056733,
+     45.436631
+    ],
+    [
+     28.056572,
+     45.436655
+    ],
+    [
+     28.056544,
+     45.43656
+    ],
+    [
+     28.056704,
+     45.436536
+    ],
+    [
+     28.056733,
+     45.436631
+    ]
+   ],
+   "floors": 1,
+   "height_m": 8.7,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Corp de curte generic: interiorul acestui cvartal apare construit dens în fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea sunt generice"
+  },
+  {
+   "id": "f-173",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056763,
+     45.436736
+    ],
+    [
+     28.056606,
+     45.43676
+    ],
+    [
+     28.056583,
+     45.436685
+    ],
+    [
+     28.05674,
+     45.436661
+    ],
+    [
+     28.056763,
+     45.436736
+    ]
+   ],
+   "floors": 2,
+   "height_m": 11.4,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Corp de curte generic: interiorul acestui cvartal apare construit dens în fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea sunt generice"
+  },
+  {
+   "id": "f-174",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056799,
+     45.436857
+    ],
+    [
+     28.056713,
+     45.43687
+    ],
+    [
+     28.056701,
+     45.436851
+    ],
+    [
+     28.056698,
+     45.43685
+    ],
+    [
+     28.056639,
+     45.436868
+    ],
+    [
+     28.056616,
+     45.436794
+    ],
+    [
+     28.056773,
+     45.436771
+    ],
+    [
+     28.056799,
+     45.436857
+    ]
+   ],
+   "floors": 2,
+   "height_m": 11.9,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Corp de curte generic: interiorul acestui cvartal apare construit dens în fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea sunt generice"
+  },
+  {
+   "id": "f-175",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056733,
+     45.436541
+    ],
+    [
+     28.056896,
+     45.436516
+    ],
+    [
+     28.056913,
+     45.436574
+    ],
+    [
+     28.056902,
+     45.436576
+    ],
+    [
+     28.056897,
+     45.436579
+    ],
+    [
+     28.056901,
+     45.436596
+    ],
+    [
+     28.056757,
+     45.436618
+    ],
+    [
+     28.056733,
+     45.436541
+    ]
+   ],
+   "floors": 1,
+   "height_m": 7.9,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Corp de curte generic: interiorul acestui cvartal apare construit dens în fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea sunt generice"
+  },
+  {
+   "id": "f-176",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056793,
+     45.436732
+    ],
+    [
+     28.05677,
+     45.436656
+    ],
+    [
+     28.056913,
+     45.436634
+    ],
+    [
+     28.056932,
+     45.436695
+    ],
+    [
+     28.056938,
+     45.436699
+    ],
+    [
+     28.056948,
+     45.436698
+    ],
+    [
+     28.056951,
+     45.436708
+    ],
+    [
+     28.056793,
+     45.436732
+    ]
+   ],
+   "floors": 1,
+   "height_m": 7.9,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Corp de curte generic: interiorul acestui cvartal apare construit dens în fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea sunt generice"
+  },
+  {
+   "id": "f-177",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056835,
+     45.436854
+    ],
+    [
+     28.056808,
+     45.436762
+    ],
+    [
+     28.056942,
+     45.436742
+    ],
+    [
+     28.056983,
+     45.436832
+    ],
+    [
+     28.056835,
+     45.436854
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.2,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Corp de curte generic: interiorul acestui cvartal apare construit dens în fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea sunt generice"
+  },
+  {
+   "id": "f-178",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054926,
+     45.436805
+    ],
+    [
+     28.05479,
+     45.436826
+    ],
+    [
+     28.054766,
+     45.436747
+    ],
+    [
+     28.054902,
+     45.436727
+    ],
+    [
+     28.054926,
+     45.436805
+    ]
+   ],
+   "floors": 1,
    "height_m": 8.0,
    "roof": "hip",
    "style": "generic",
@@ -5671,7 +11224,525 @@
    "front_bearing_deg": null,
    "confidence": "filler",
    "years": null,
-   "source_note": "Volum generic de umplere pe frontul unei străzi existente în anii 1930; fără date"
+   "source_note": "Corp de curte generic: interiorul acestui cvartal apare construit dens în fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea sunt generice"
+  },
+  {
+   "id": "f-179",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054965,
+     45.436927
+    ],
+    [
+     28.054823,
+     45.436948
+    ],
+    [
+     28.054796,
+     45.436856
+    ],
+    [
+     28.054938,
+     45.436835
+    ],
+    [
+     28.054965,
+     45.436927
+    ]
+   ],
+   "floors": 2,
+   "height_m": 12.1,
+   "roof": "gable",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Corp de curte generic: interiorul acestui cvartal apare construit dens în fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea sunt generice"
+  },
+  {
+   "id": "f-180",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054983,
+     45.437036
+    ],
+    [
+     28.054964,
+     45.437039
+    ],
+    [
+     28.054959,
+     45.437021
+    ],
+    [
+     28.054955,
+     45.43702
+    ],
+    [
+     28.054864,
+     45.437034
+    ],
+    [
+     28.054847,
+     45.436977
+    ],
+    [
+     28.054961,
+     45.43696
+    ],
+    [
+     28.054983,
+     45.437036
+    ]
+   ],
+   "floors": 2,
+   "height_m": 11.4,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Corp de curte generic: interiorul acestui cvartal apare construit dens în fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea sunt generice"
+  },
+  {
+   "id": "f-181",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.054905,
+     45.437173
+    ],
+    [
+     28.054879,
+     45.437087
+    ],
+    [
+     28.054994,
+     45.43707
+    ],
+    [
+     28.05502,
+     45.437155
+    ],
+    [
+     28.054905,
+     45.437173
+    ]
+   ],
+   "floors": 2,
+   "height_m": 11.9,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Corp de curte generic: interiorul acestui cvartal apare construit dens în fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea sunt generice"
+  },
+  {
+   "id": "f-182",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.055117,
+     45.436781
+    ],
+    [
+     28.054977,
+     45.436802
+    ],
+    [
+     28.054956,
+     45.436732
+    ],
+    [
+     28.055097,
+     45.436715
+    ],
+    [
+     28.055117,
+     45.436781
+    ]
+   ],
+   "floors": 2,
+   "height_m": 11.9,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Corp de curte generic: interiorul acestui cvartal apare construit dens în fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea sunt generice"
+  },
+  {
+   "id": "f-183",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.05519,
+     45.437002
+    ],
+    [
+     28.055037,
+     45.437025
+    ],
+    [
+     28.055016,
+     45.436954
+    ],
+    [
+     28.055169,
+     45.436931
+    ],
+    [
+     28.05519,
+     45.437002
+    ]
+   ],
+   "floors": 2,
+   "height_m": 11.3,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Corp de curte generic: interiorul acestui cvartal apare construit dens în fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea sunt generice"
+  },
+  {
+   "id": "f-184",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.055221,
+     45.43713
+    ],
+    [
+     28.055193,
+     45.437135
+    ],
+    [
+     28.05519,
+     45.437125
+    ],
+    [
+     28.055186,
+     45.437124
+    ],
+    [
+     28.055081,
+     45.437143
+    ],
+    [
+     28.055055,
+     45.437056
+    ],
+    [
+     28.055192,
+     45.437035
+    ],
+    [
+     28.055221,
+     45.43713
+    ]
+   ],
+   "floors": 1,
+   "height_m": 8.7,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Corp de curte generic: interiorul acestui cvartal apare construit dens în fotografia aeriană c. 1936-1940 (ANIC/RADOR); poziția și mărimea sunt generice"
+  },
+  {
+   "id": "f-185",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056176,
+     45.436011
+    ],
+    [
+     28.056361,
+     45.436011
+    ],
+    [
+     28.056362,
+     45.436014
+    ],
+    [
+     28.056373,
+     45.436011
+    ],
+    [
+     28.056504,
+     45.436011
+    ],
+    [
+     28.056474,
+     45.436079
+    ],
+    [
+     28.056496,
+     45.436084
+    ],
+    [
+     28.056219,
+     45.436084
+    ],
+    [
+     28.056208,
+     45.43605
+    ],
+    [
+     28.056202,
+     45.436049
+    ],
+    [
+     28.056176,
+     45.436052
+    ],
+    [
+     28.056176,
+     45.436011
+    ]
+   ],
+   "floors": 3,
+   "height_m": 14.7,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Aripă de curte generică: blocul de vizavi de parc are curte interioară în fotografia aeriană c. 1936-1940 (ANIC/RADOR); conturul exact nu e cunoscut"
+  },
+  {
+   "id": "f-186",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056471,
+     45.436084
+    ],
+    [
+     28.056496,
+     45.436084
+    ],
+    [
+     28.056586,
+     45.436103
+    ],
+    [
+     28.056586,
+     45.436192
+    ],
+    [
+     28.056566,
+     45.436198
+    ],
+    [
+     28.056586,
+     45.436233
+    ],
+    [
+     28.056586,
+     45.436427
+    ],
+    [
+     28.056471,
+     45.436427
+    ],
+    [
+     28.056471,
+     45.436084
+    ]
+   ],
+   "floors": 3,
+   "height_m": 14.7,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Aripă de curte generică: blocul de vizavi de parc are curte interioară în fotografia aeriană c. 1936-1940 (ANIC/RADOR); conturul exact nu e cunoscut"
+  },
+  {
+   "id": "f-187",
+   "card": null,
+   "name": null,
+   "name_en": null,
+   "footprint": [
+    [
+     28.056213,
+     45.436427
+    ],
+    [
+     28.056586,
+     45.436427
+    ],
+    [
+     28.056586,
+     45.436491
+    ],
+    [
+     28.05647,
+     45.436491
+    ],
+    [
+     28.056459,
+     45.436455
+    ],
+    [
+     28.056346,
+     45.436472
+    ],
+    [
+     28.056351,
+     45.436491
+    ],
+    [
+     28.056231,
+     45.436491
+    ],
+    [
+     28.056213,
+     45.436427
+    ]
+   ],
+   "floors": 3,
+   "height_m": 14.7,
+   "roof": "hip",
+   "style": "generic",
+   "color": "#bdbab3",
+   "front_bearing_deg": null,
+   "confidence": "filler",
+   "years": null,
+   "source_note": "Aripă de curte generică: blocul de vizavi de parc are curte interioară în fotografia aeriană c. 1936-1940 (ANIC/RADOR); conturul exact nu e cunoscut"
+  }
+ ],
+ "terraces": [
+  {
+   "id": "t-terasa-parc",
+   "polygon": [
+    [
+     28.055563,
+     45.43644
+    ],
+    [
+     28.055554,
+     45.436402
+    ],
+    [
+     28.05568,
+     45.436386
+    ],
+    [
+     28.05568,
+     45.436386
+    ],
+    [
+     28.05568,
+     45.436386
+    ],
+    [
+     28.055681,
+     45.436385
+    ],
+    [
+     28.055681,
+     45.436385
+    ],
+    [
+     28.055681,
+     45.436385
+    ],
+    [
+     28.055682,
+     45.436385
+    ],
+    [
+     28.055682,
+     45.436385
+    ],
+    [
+     28.055682,
+     45.436385
+    ],
+    [
+     28.055682,
+     45.436384
+    ],
+    [
+     28.055683,
+     45.436384
+    ],
+    [
+     28.055683,
+     45.436384
+    ],
+    [
+     28.055683,
+     45.436384
+    ],
+    [
+     28.055683,
+     45.436383
+    ],
+    [
+     28.055683,
+     45.436383
+    ],
+    [
+     28.055683,
+     45.436383
+    ],
+    [
+     28.055683,
+     45.436382
+    ],
+    [
+     28.055678,
+     45.436366
+    ],
+    [
+     28.055764,
+     45.436355
+    ],
+    [
+     28.055778,
+     45.436414
+    ],
+    [
+     28.055563,
+     45.43644
+    ]
+   ],
+   "tables": 12,
+   "source_note": "Mese și scaune văzute în fotografia aeriană c. 1936-1940 (ANIC/RADOR); numărul și așezarea meselor sunt decorative"
   }
  ]
 }

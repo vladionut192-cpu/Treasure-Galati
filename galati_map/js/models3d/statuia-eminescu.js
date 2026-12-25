@@ -12,9 +12,9 @@
 
 import * as THREE from '../../vendor/three/three.module.min.js';
 
-const STEP = { w: 3.0, h: 0.35, d: 2.4 };
-const DIE = { w: 1.9, h: 1.1, d: 1.4 };
-const ROCK_TOP = 2.05;     // vârful stâncii pe care stau figurile
+const STEP = { w: 3.0, h: 0.25, d: 2.4 };
+const DIE = { w: 1.9, h: 0.95, d: 1.4 };
+const ROCK_TOP = 1.95;     // vârful blocului brut pe care stau figurile
 const POET_H = 2.7;        // poetul, ușor peste mărimea naturală (estimat)
 
 function makeInscriptionTexture() {
@@ -41,12 +41,12 @@ export function buildStatuiaEminescuModel(opts = {}) {
   const matPedestal = new THREE.MeshStandardMaterial({ color: 0xdcd8cf, roughness: 0.55, metalness: 0.04 });
   const matPedestalDark = new THREE.MeshStandardMaterial({ color: 0xc9c4b9, roughness: 0.6, metalness: 0.04 });
   const matFigure = bronze
-    ? new THREE.MeshStandardMaterial({ color: 0x6e5a3a, roughness: 0.38, metalness: 0.8, flatShading: true })
-    : new THREE.MeshStandardMaterial({ color: 0xf1eee7, roughness: 0.45, metalness: 0.02, flatShading: true });
+    ? new THREE.MeshStandardMaterial({ color: 0x6e5a3a, roughness: 0.38, metalness: 0.8 })
+    : new THREE.MeshStandardMaterial({ color: 0xeeebe4, roughness: 0.42, metalness: 0.02 });
   const matRock = bronze
     ? matPedestalDark
     : new THREE.MeshStandardMaterial({ color: 0xe8e4dc, roughness: 0.6, metalness: 0.02, flatShading: true });
-  const matInscr = new THREE.MeshStandardMaterial({ map: makeInscriptionTexture(), transparent: true, roughness: 0.6 });
+  const matInscr = new THREE.MeshStandardMaterial({ map: makeInscriptionTexture(), alphaTest: 0.3, roughness: 0.6 });
 
   function add(geo, mat, x, y, z, parent = root) {
     const m = new THREE.Mesh(geo, mat);
@@ -55,83 +55,121 @@ export function buildStatuiaEminescuModel(opts = {}) {
     return m;
   }
 
-  // ── 1. Soclul de marmură: treaptă, bază profilată, cub cu inscripție, cornișă ──
+  // ── 1. Soclul: două trepte, bază profilată, cub cu inscripție, cornișă ──
+  // Treptele apar în cartea poștală 7f1b4aa0; cubul lat și scund în cea din 1915 (c684580e).
   add(new THREE.BoxGeometry(STEP.w, STEP.h, STEP.d), matPedestalDark, 0, STEP.h / 2, 0);
-  add(new THREE.BoxGeometry(DIE.w + 0.3, 0.16, DIE.d + 0.3), matPedestal, 0, STEP.h + 0.08, 0);
-  const dieY0 = STEP.h + 0.16;
+  const s2 = { w: STEP.w - 0.5, h: 0.22, d: STEP.d - 0.45 };
+  add(new THREE.BoxGeometry(s2.w, s2.h, s2.d), matPedestalDark, 0, STEP.h + s2.h / 2, 0);
+  const baseY = STEP.h + s2.h;
+  add(new THREE.BoxGeometry(DIE.w + 0.26, 0.14, DIE.d + 0.26), matPedestal, 0, baseY + 0.07, 0);
+  add(new THREE.BoxGeometry(DIE.w + 0.12, 0.08, DIE.d + 0.12), matPedestal, 0, baseY + 0.18, 0);
+  const dieY0 = baseY + 0.22;
   add(new THREE.BoxGeometry(DIE.w, DIE.h, DIE.d), matPedestal, 0, dieY0 + DIE.h / 2, 0);
   const capY = dieY0 + DIE.h;
-  add(new THREE.BoxGeometry(DIE.w + 0.22, 0.1, DIE.d + 0.22), matPedestal, 0, capY + 0.05, 0);
-  add(new THREE.BoxGeometry(DIE.w + 0.08, 0.1, DIE.d + 0.08), matPedestal, 0, capY + 0.15, 0);
-  const inscr = add(new THREE.PlaneGeometry(1.5, 0.375), matInscr, 0, dieY0 + DIE.h * 0.62, -DIE.d / 2 - 0.006);
+  add(new THREE.BoxGeometry(DIE.w + 0.08, 0.08, DIE.d + 0.08), matPedestal, 0, capY + 0.04, 0);
+  add(new THREE.BoxGeometry(DIE.w + 0.22, 0.12, DIE.d + 0.22), matPedestal, 0, capY + 0.14, 0);
+  // Placa superioară, mai îngustă, pe care stă blocul sculptat (foto 1915)
+  add(new THREE.BoxGeometry(DIE.w - 0.2, 0.14, DIE.d - 0.15), matPedestal, 0, capY + 0.27, 0);
+  const inscr = add(new THREE.PlaneGeometry(1.5, 0.375), matInscr, 0, dieY0 + DIE.h * 0.55, -DIE.d / 2 - 0.006);
   inscr.rotation.y = Math.PI;
-  // Placa de marmură de sub inscripție (vizibilă în foto din 1921)
-  add(new THREE.BoxGeometry(0.62, 0.42, 0.04), matPedestalDark, 0, dieY0 + 0.3, -DIE.d / 2 - 0.02);
 
-  // Stânca brută pe care stau figurile
-  const rockGeo = new THREE.IcosahedronGeometry(1, 1);
+  // Blocul brut de marmură pe care stau figurile (cioplit „neterminat”, foto 1915)
+  const rockGeo = new THREE.IcosahedronGeometry(1, 2);
   const pos = rockGeo.attributes.position;
   for (let i = 0; i < pos.count; i++) {
-    const j = 1 + 0.12 * Math.sin(i * 12.9898) * Math.cos(i * 4.1414);
-    pos.setXYZ(i, pos.getX(i) * j, pos.getY(i) * j, pos.getZ(i) * j);
+    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+    const j = 1 + 0.1 * Math.sin(x * 9.1 + z * 4.3) * Math.cos(y * 7.7 + x * 3.1);
+    pos.setXYZ(i, x * j, y * j, z * j);
   }
   rockGeo.computeVertexNormals();
-  const rock = add(rockGeo, matRock, 0, capY + 0.2, 0.05);
-  rock.scale.set(0.95, 0.3, 0.7);
+  const topY = capY + 0.34;
+  const rock = add(rockGeo, matRock, 0, topY, 0.02);
+  rock.scale.set(0.82, 0.26, 0.6);
 
-  // ── 2. Poetul: mantie lungă (lathe), umeri, cap cu păr bogat ──
+  // Mantie cu falduri: profil rotit (lathe) cu raza modulată de unghi și înălțime
+  function draped(profile, segs, folds, amp, sq) {
+    const g = new THREE.LatheGeometry(profile, segs);
+    const p = g.attributes.position;
+    const yMax = profile[profile.length - 1].y;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+      const a = Math.atan2(z, x);
+      const t = 1 - y / yMax;                                   // faldurile cresc spre poale
+      const k = 1 + amp * t * (Math.sin(a * folds + y * 1.7) * 0.7 + Math.sin(a * (folds + 3) - y * 2.3) * 0.3);
+      p.setXYZ(i, x * k, y, z * k * sq);
+    }
+    g.computeVertexNormals();
+    return g;
+  }
+
+  // ── 2. Poetul: mantie amplă până la pământ, cu trenă spre spate, umeri, cap cu păr bogat ──
   const poet = new THREE.Group();
-  poet.position.set(0.15, ROCK_TOP - 0.1, 0.05);
+  poet.position.set(0.12, ROCK_TOP, 0.08);
+  poet.rotation.y = -0.18;                                      // ușor întors spre muză
   root.add(poet);
   const s = POET_H / 2.7;
+  const V = (r, y) => new THREE.Vector2(r * s, y * s);
   const cloakProfile = [
-    [0.0, 0.0], [0.5, 0.0], [0.52, 0.12], [0.47, 0.6], [0.41, 1.1],
-    [0.37, 1.55], [0.36, 1.85], [0.36, 2.04], [0.3, 2.19], [0.12, 2.27], [0.0, 2.28]
-  ].map(([r, y]) => new THREE.Vector2(r * s, y * s));
-  const cloak = add(new THREE.LatheGeometry(cloakProfile, 12), matFigure, 0, 0, 0, poet);
-  cloak.scale.set(1, 1, 0.72);
-  // Pliul mantiei aruncat peste umăr (volum asimetric din foto 1915)
-  const drape = add(new THREE.CylinderGeometry(0.12 * s, 0.3 * s, 1.9 * s, 7), matFigure, 0.2 * s, 1.15 * s, -0.08 * s, poet);
-  drape.rotation.z = 0.12;
-  // Umerii și pieptul
-  const shoulders = add(new THREE.SphereGeometry(1, 10, 6), matFigure, 0, 2.18 * s, 0, poet);
-  shoulders.scale.set(0.42 * s, 0.15 * s, 0.25 * s);
-  // Brațul stâng îndoit la piept, mâna ținând mantia
-  const arm = add(new THREE.CapsuleGeometry(0.065 * s, 0.42 * s, 3, 6), matFigure, -0.12 * s, 1.85 * s, -0.2 * s, poet);
-  arm.rotation.z = 1.2;
-  arm.rotation.y = 0.4;
-  // Gâtul, capul și părul
-  add(new THREE.CylinderGeometry(0.06 * s, 0.07 * s, 0.14 * s, 7), matFigure, 0, 2.33 * s, 0, poet);
-  const head = add(new THREE.SphereGeometry(0.14 * s, 10, 8), matFigure, 0, 2.5 * s, -0.01 * s, poet);
-  head.scale.set(0.9, 1.1, 1);
-  const hair = add(new THREE.SphereGeometry(0.155 * s, 10, 7), matFigure, 0, 2.56 * s, 0.035 * s, poet);
-  hair.scale.set(1.08, 0.88, 1.05);
-  // Capul ușor aplecat, privirea „spre interior”
-  head.rotation.x = 0.15;
+    V(0.0, 0.0), V(0.6, 0.0), V(0.62, 0.06), V(0.55, 0.35), V(0.46, 0.8), V(0.4, 1.2),
+    V(0.37, 1.55), V(0.36, 1.82), V(0.35, 2.0), V(0.29, 2.13), V(0.16, 2.21), V(0.07, 2.24), V(0.0, 2.25)
+  ];
+  add(draped(cloakProfile, 24, 7, 0.22, 0.74), matFigure, 0, 0, 0, poet);
+  // Trena mantiei, revărsată pe bloc în spate și spre stânga lui (masa largă de la bază, foto 1915)
+  const train = add(draped([V(0, 0), V(0.5, 0), V(0.42, 0.3), V(0.24, 0.75), V(0.0, 0.95)], 14, 5, 0.2, 0.8), matFigure, 0.12 * s, 0, 0.28 * s, poet);
+  train.scale.set(1.15, 1, 1.1);
+  // Marginea mantiei, strânsă de mâna dreaptă la piept: un val în relief pe diagonală
+  const edge = add(new THREE.CylinderGeometry(0.05 * s, 0.09 * s, 1.5 * s, 8), matFigure, -0.1 * s, 1.15 * s, -0.27 * s, poet);
+  edge.rotation.z = 0.16;
+  edge.scale.set(1, 1, 0.6);
+  add(new THREE.SphereGeometry(0.07 * s, 8, 6), matFigure, -0.03 * s, 1.86 * s, -0.25 * s, poet);  // mâna
+  // Gulerul ridicat al mantiei
+  const collar = add(new THREE.CylinderGeometry(0.15 * s, 0.2 * s, 0.14 * s, 12, 1, true), matFigure, 0, 2.2 * s, 0.01 * s, poet);
+  collar.scale.set(1, 1, 0.85);
+  // Gâtul, capul (aplecat ușor, privirea „spre interior”) și părul bogat, dat pe spate
+  add(new THREE.CylinderGeometry(0.065 * s, 0.075 * s, 0.16 * s, 8), matFigure, 0, 2.3 * s, 0, poet);
+  const headG = new THREE.Group();
+  headG.position.set(0, 2.46 * s, -0.01 * s);
+  headG.rotation.x = 0.14;
+  poet.add(headG);
+  const head = add(new THREE.SphereGeometry(0.125 * s, 14, 10), matFigure, 0, 0, -0.01 * s, headG);
+  head.scale.set(0.86, 1.12, 0.98);
+  add(new THREE.SphereGeometry(0.045 * s, 6, 4), matFigure, 0, -0.01 * s, -0.12 * s, headG); // nasul
+  const brow = add(new THREE.SphereGeometry(0.1 * s, 10, 6), matFigure, 0, 0.06 * s, -0.04 * s, headG);
+  brow.scale.set(1.02, 0.6, 0.9);
+  const hair = add(new THREE.SphereGeometry(0.15 * s, 14, 9), matFigure, 0, 0.05 * s, 0.05 * s, headG);
+  hair.scale.set(1.0, 0.86, 1.12);
+  const hairBack = add(new THREE.SphereGeometry(0.11 * s, 10, 7), matFigure, 0, -0.06 * s, 0.11 * s, headG);
+  hairBack.scale.set(1.15, 0.9, 0.8);
+  // Mustața (Eminescu poartă mustață în fotografia din 1885)
+  const mus = add(new THREE.CapsuleGeometry(0.016 * s, 0.07 * s, 2, 6), matFigure, 0, -0.06 * s, -0.11 * s, headG);
+  mus.rotation.z = Math.PI / 2;
 
-  // ── 3. Muza: figură mai mică, în stânga poetului (dreapta privitorului), cu cununa ridicată ──
+  // ── 3. Muza (geniul): figură zveltă, mai mică, la stânga poetului (dreapta privitorului),
+  // ridicând cununa de lauri spre el; capul ei ajunge cam la mijlocul poetului (foto 1915) ──
   const muse = new THREE.Group();
-  muse.position.set(-0.46, ROCK_TOP - 0.08, -0.22);
-  muse.rotation.y = 0.6;
-  muse.scale.setScalar(1.15); // cca. 1,75 m, capul la pieptul poetului (foto 1915)
+  muse.position.set(-0.5, ROCK_TOP, -0.2);
+  muse.rotation.y = 0.75;
   root.add(muse);
-  const m = 1.0;
-  const bodyProfile = [
-    [0.0, 0.0], [0.2, 0.0], [0.19, 0.3], [0.15, 0.7], [0.14, 0.95],
-    [0.12, 1.2], [0.13, 1.38], [0.1, 1.5], [0.0, 1.52]
-  ].map(([r, y]) => new THREE.Vector2(r * m, y * m));
-  const mBody = add(new THREE.LatheGeometry(bodyProfile, 9), matFigure, 0, 0, 0, muse);
-  mBody.scale.set(1, 1, 0.75);
-  add(new THREE.CylinderGeometry(0.04, 0.05, 0.1, 6), matFigure, 0, 1.56, 0, muse);
-  add(new THREE.SphereGeometry(0.095, 9, 7), matFigure, 0, 1.69, 0, muse);
-  // Brațul ridicat, ținând cununa de lauri spre poet
-  const raised = add(new THREE.CapsuleGeometry(0.04, 0.34, 3, 6), matFigure, 0.17, 1.42, -0.02, muse);
-  raised.rotation.z = -1.0;
-  const wreath = add(new THREE.TorusGeometry(0.17, 0.035, 5, 14), matFigure, 0.36, 1.58, -0.03, muse);
-  wreath.rotation.y = 0.5;
-  // Celălalt braț pe lângă corp
-  const lower = add(new THREE.CapsuleGeometry(0.035, 0.45, 3, 6), matFigure, -0.13, 1.05, 0, muse);
-  lower.rotation.z = 0.08;
+  const M = (r, y) => new THREE.Vector2(r, y);
+  // Draperia de la șolduri în jos, lăsând bustul liber
+  add(draped([M(0, 0), M(0.24, 0), M(0.22, 0.12), M(0.17, 0.45), M(0.15, 0.75), M(0.16, 0.86), M(0.13, 0.9), M(0, 0.91)], 14, 6, 0.18, 0.78), matFigure, 0, 0, 0, muse);
+  // Bustul
+  const torso = add(new THREE.LatheGeometry([M(0, 0), M(0.13, 0), M(0.12, 0.15), M(0.13, 0.3), M(0.12, 0.42), M(0.07, 0.5), M(0, 0.52)], 12), matFigure, 0, 0.86, 0, muse);
+  torso.scale.set(1, 1, 0.72);
+  add(new THREE.CylinderGeometry(0.035, 0.045, 0.08, 6), matFigure, 0, 1.4, 0, muse);
+  const mHead = add(new THREE.SphereGeometry(0.085, 12, 9), matFigure, 0, 1.52, 0, muse);
+  mHead.scale.set(0.9, 1.08, 1);
+  add(new THREE.SphereGeometry(0.06, 8, 6), matFigure, 0, 1.56, 0.06, muse);            // cocul
+  // Brațul drept ridicat (braț + antebraț), ținând cununa deasupra, spre poet
+  const up1 = add(new THREE.CapsuleGeometry(0.034, 0.2, 3, 8), matFigure, 0.16, 1.4, -0.01, muse);
+  up1.rotation.z = -0.95;
+  const up2 = add(new THREE.CapsuleGeometry(0.03, 0.2, 3, 8), matFigure, 0.29, 1.56, -0.02, muse);
+  up2.rotation.z = -0.35;
+  const wreath = add(new THREE.TorusGeometry(0.15, 0.03, 6, 16), matFigure, 0.36, 1.72, -0.02, muse);
+  wreath.rotation.set(0.15, 0.35, 0.1);
+  // Brațul stâng coborât, cu mâna pe draperie
+  const low1 = add(new THREE.CapsuleGeometry(0.03, 0.3, 3, 8), matFigure, -0.125, 1.03, 0.0, muse);
+  low1.rotation.z = 0.18;
 
   root.traverse((o) => {
     if (o.isMesh) {
@@ -152,13 +190,14 @@ export const STATUIA_EMINESCU_SPEC = {
   years: '1911 – azi',
   width_m: STEP.w,
   depth_m: STEP.d,
-  height_m: 4.65,
+  height_m: 4.6,
   sources: [
     '../assets/images/local/statuia-lui-mihai-eminescu-de-frederic-storck-c684580e.jpg',
-    '../assets/images/local/statuia-lui-mihai-eminescu-de-frederic-storck-14d63182.jpg',
     '../assets/images/local/statuia-lui-mihai-eminescu-de-frederic-storck-7f1b4aa0.jpg',
+    '../assets/images/local/statuia-lui-mihai-eminescu-de-frederic-storck-2cb688f4.jpg',
     '../assets/images/local/statuia-lui-mihai-eminescu-de-frederic-storck-4c051aa8.jpg',
+    '../assets/images/local/statuia-lui-mihai-eminescu-de-frederic-storck-d79916cb.jpg',
     'OpenStreetMap, nodul 349916174 (material=marble)'
   ],
-  notes: 'Documentat în cărțile poștale din 1915, 1921 și 1925: grupul alb, cu poetul în picioare înfășurat într-o mantie lungă și muza mai mică alături, cu brațul ridicat ținând cununa; soclul cu treaptă, cub cu inscripția „EMINESCU” și stâncă brută sub figuri. Cardul și OSM consemnează marmura (soclu de Carrara, mâna de marmură a muzei), de aceea materialul implicit este marmura albă, nu bronzul. Estimat: toate dimensiunile (cca. 3 × 2,4 m la bază, cca. 4,6 m înălțime), poziția exactă a muzei și a brațelor. Figurile sunt stilizate intenționat, fără trăsături de portret.'
+  notes: 'Documentat în cărțile poștale din 1915 (c684580e), 1925, 1926 și 1940: grupul alb de marmură, cu poetul în picioare, înfășurat într-o mantie amplă care se revarsă până pe blocul de piatră, cu capul ușor aplecat și părul bogat; muza (geniul), mult mai mică, stă la stânga lui (în dreapta privitorului) și ridică cununa de lauri spre el, cu capul cam la jumătatea înălțimii poetului; blocul brut, cioplit „neterminat”, de sub figuri; soclul cu cub lat și scund, cu inscripția „EMINESCU”, placă superioară mai îngustă, cornișă și trepte (două trepte în 7f1b4aa0). Cardul și OSM consemnează marmura de Carrara, de aceea materialul implicit este marmura albă. Estimat: toate dimensiunile (cca. 3 × 2,4 m la bază, cca. 4,6 m înălțime), poziția exactă a brațelor și a cununii, faldurile. Figurile sunt stilizate intenționat (low-poly, fără trăsături de portret): ajută la recunoașterea siluetei, nu reproduc sculptura lui Storck.'
 };
