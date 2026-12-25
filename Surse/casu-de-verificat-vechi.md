@@ -281,3 +281,17 @@ Patch: casu/old/patch_C2.json (26 de fișe, doar corecții). Lint RO și EN: 26/
 - loc-408: Anul construcției: 1864 vs 1868. https://www.facebook.com/ion.casu.5/posts/pfbid036njHyvvFMTZKcF3FY5PVGynLfXYbbsTACMZuyAYJSZtTgAp2nvmERudDRgtBjVCLl, https://www.facebook.com/ion.casu.5/posts/pfbid02Q4dCjfPwV8LqTDKUc6qhBr3r4YAeL2WghFQcYNLXBjjnc9hx5LNkfWbHvaY1qZV7l
 - loc-409: Numărul 71 vs 73. Pinul nu a fost mutat. https://www.facebook.com/ion.casu.5/posts/pfbid02pgmLEiRdwCnL2apFofG4CccWcmJYPCief2Jkk2Q1hz2s3idcRhQZBYVGCcbh3GcSl
 
+
+## Rezolvate din surse online (25 decembrie 2026)
+
+Surse: Lista Monumentelor Istorice 2015 (județul Galați), revista „Danubius” (Mitrof 2012, 2016, 2018; Pisică 2002; Tuluș 2016), InfoGhid BVAU, Viața Liberă, Monitorul de Galați, Google Street View. Detalii și linkuri: notele de lucru verif_LMI.md și verif_web.md.
+
+- loc-412 (Domnească 103): demolată între octombrie 2021 și iunie 2024 (Street View), nu în 2025; vânzarea către Goldenberg Munteanu e din 30 decembrie 1930; casa avea etaj încă din 1914 (Mitrof), contrar variantei lui Casu.
+- loc-423 (Casa Emil Codreanu): distrusă în incendiul din 27 iunie 2019 (Viața Liberă).
+- loc-432 și loc-433 (Maior Foti 12 și 10): pinii stăteau pe str. Gamulea; mutați pe str. Maior Iancu Fotea, la vest de Domnească, lângă Muzeul de Istorie. Clădirile exacte rămân de identificat pe teren.
+- loc-37 (Casa Plesnilă): autorizație din 13 mai 1893; „Viața Liberă” a cumpărat-o în martie 2004.
+- loc-77 (Pescăriile Statului): inginerul G. Vidrașcu (confirmat); inaugurare 16 iunie 1915 (Pisică) față de 21 iulie 1915 (Casu), ambele în fișă.
+- loc-350 (Templul Coral): inaugurat la 25 august 1885; prăbușit la cutremurul din 9/10 noiembrie 1940.
+- loc-160 (Casa Costache Negri): casa era pe locul Seminarului (nr. 48); placa de la nr. 46 e probabil greșit pusă (Mitrof 2018).
+- loc-175: LMI are „Casa Damian Drăgănescu” la Domnească 60. loc-71: LMI pune Statistica la Bălcescu 80, deci casa Auschnitt e probabil nr. 82.
+- LMI nu tranșează: Holban 1/3 (loc-55), Domnească 90 (loc-50), Cuza 40/48 (loc-380), Eminescu 32/34, Bălcescu 15/17, Universității 2/6, Logofăt Tăutu 21/23 (loc-430 / loc-20). Pentru Holban, articolul lui Marius Mitrof despre strada Holban (CEEOL, cu plată) e cea mai probabilă sursă.

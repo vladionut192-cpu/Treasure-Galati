@@ -864,17 +864,17 @@
   {
     "id": "loc-37",
     "title": "Casa Plesnilă",
-    "location": "Casa Plesnilă",
+    "location": "str. Domnească nr. 68",
     "lat": 45.44233688495374,
     "lon": 28.05628320069673,
     "geocoded_as": "Coordonate verificate manual de utilizator",
     "category": "Case istorice",
-    "excerpt": "Casa de pe strada Domnească nr. 68 a fost ridicată la sfârșitul secolului al XIX-lea de Costache G. Plesnilă, avocat liberal și primar al Galațiului în două rânduri. Spre deosebire de alți mari antreprenori ai orașului, veniți din familii grecești, italiene sau evreiești, Plesnilă cobora din răzeși moldoveni. Clădirea adăpostește acum redacția ziarului „Viața Liberă”.",
+    "excerpt": "Casa de pe strada Domnească nr. 68 a fost autorizată în 1893 pentru Costache G. Plesnilă, avocat liberal și primar al Galațiului în două rânduri. Spre deosebire de alți mari antreprenori ai orașului, veniți din familii grecești, italiene sau evreiești, Plesnilă cobora din răzeși moldoveni. Din 2004 clădirea este a societății „Viața Liberă” și adăpostește redacția ziarului.",
     "image": "../assets/images/Casa-Costake-Plesnila-Galati-sq-1-e9e692964a05.jpg",
     "article": "../assets/articles/casa-plesnila/index.html",
     "source": "",
     "number": 37,
-    "year_built": null,
+    "year_built": 1893,
     "status": "active",
     "year_demolished": null,
     "period": null,
@@ -883,7 +883,7 @@
     "style": null,
     "title_en": "Plesnilă House",
     "location_en": "Domnească St. no. 68",
-    "excerpt_en": "The house on Domnească St. no. 68 was put up at the end of the nineteenth century by Costache G. Plesnilă, Liberal lawyer and twice mayor of Galați. Unlike other great entrepreneurs of the city, who came from Greek, Italian or Jewish families, Plesnilă descended from Moldavian răzeși, free peasant landholders. The building now shelters the newsroom of the newspaper “Viața Liberă”."
+    "excerpt_en": "The house on Domnească St. no. 68 was permitted in 1893 for Costache G. Plesnilă, Liberal lawyer and twice mayor of Galați. Unlike other great entrepreneurs of the city, who came from Greek, Italian or Jewish families, Plesnilă descended from Moldavian răzeși, free peasant landholders. Since 2004 the building has belonged to the company Viața Liberă and houses the newspaper’s newsroom."
   },
   {
     "id": "loc-38",
@@ -4258,16 +4258,16 @@
     "lat": 45.44135,
     "lon": 28.05657,
     "category": "Case istorice",
-    "location": "str. Domnească nr. 62 (fost 92)",
+    "location": "str. Domnească nr. 60 în LMI (nr. 62, fost 92, după Ion Casu)",
     "year_built": 1900,
     "year_demolished": null,
     "status": "active",
     "excerpt": "Casa Dumitru Drăgănescu, din centrul Galațiului, a aparținut unei familii de negustori veniți de la Brețcu, în Covasna, la începutul secolului XX. În trei generații, Drăgăneștii au trecut de la negoț la moșierat și la politică, iar în oraș au avut mai multe case, dintre care două sunt astăzi monumente istorice pe strada Domnească.",
     "article": "../assets/articles/casa-draganescu/index.html",
     "title_en": "Dumitru Drăgănescu House",
-    "location_en": "Domnească St. no. 62 (formerly 92)",
+    "location_en": "Domnească St. no. 60 in the LMI (no. 62, formerly 92, per Ion Casu)",
     "excerpt_en": "The Dumitru Drăgănescu House, in the centre of Galați, belonged to a family of merchants come from Brețcu, in Covasna, at the beginning of the 20th century. In three generations, the Drăgănescu family passed from trade to landowning and to politics, and in the city they had several houses, two of which are today historic monuments on Domnească St.",
-    "geocoded_as": "Domnească nr. 62 (vechi 92), latura estică, imediat la nord de Casa Bozini (loc-17, nr. 58), vecinătate dată de actul citat de Ion Casu; interpolat între nr. 58 și 66"
+    "geocoded_as": "Domnească nr. 62 (vechi 92), latura estică, imediat la nord de Casa Bozini (loc-17, nr. 58), vecinătate dată de actul citat de Ion Casu; interpolat între nr. 58 și 66; în Lista Monumentelor Istorice 2015 aceeași clădire, vecina de la nord a nr. 58, are nr. 60"
   },
   {
     "id": "loc-176",
@@ -6975,8 +6975,8 @@
     "year_demolished": 1943,
     "title_en": "The Choral Temple (lost)",
     "location_en": "Alexandru Ioan Cuza St. no. 42 (formerly Cuza Vodă no. 30, then no. 32)",
-    "excerpt": "Templul Coral al Comunității Israelite, autorizat în 1880 și ridicat după planurile arhitectului Oscar Schwab, stătea pe strada Cuza Vodă, pe parcela care azi poartă numărul 42 pe strada Alexandru Ioan Cuza. Clădirea de cărămidă și beton, înaltă de 16 metri, a fost avariată iremediabil la cutremurul din 10 noiembrie 1940 și demolată în 1942-1943. Pe locul ei a rămas un teren gol și alunecos, pe care nu l-a mai construit nimeni.",
-    "excerpt_en": "The Choral Temple of the Jewish Community, permitted in 1880 and built to plans by the architect Oscar Schwab, stood on Cuza Vodă St., on the plot that today bears number 42 on Alexandru Ioan Cuza St. The brick and concrete building, 16 metres high, was damaged beyond repair in the earthquake of 10 November 1940 and demolished in 1942-1943. Its site has remained an empty, sliding plot that no one has built on since.",
+    "excerpt": "Templul Coral al Comunității Israelite, autorizat în 1880, ridicat după planurile arhitectului Oscar Schwab și inaugurat în 1885, stătea pe strada Cuza Vodă, pe parcela care azi poartă numărul 42 pe strada Alexandru Ioan Cuza. Clădirea de cărămidă și beton, înaltă de 16 metri, a fost avariată iremediabil la cutremurul din noaptea de 9 spre 10 noiembrie 1940 și demolată în 1942-1943. Pe locul ei a rămas un teren gol și alunecos, pe care nu l-a mai construit nimeni.",
+    "excerpt_en": "The Choral Temple of the Jewish Community, permitted in 1880, built to plans by the architect Oscar Schwab and inaugurated in 1885, stood on Cuza Vodă St., on the plot that today bears number 42 on Alexandru Ioan Cuza St. The brick and concrete building, 16 metres high, was damaged beyond repair in the earthquake of the night of 9 to 10 November 1940 and demolished in 1942-1943. Its site has remained an empty, sliding plot that no one has built on since.",
     "image": "../assets/images/local/templul-coral-disparut-casu-701fd8e202.jpg",
     "local_credits": [
       {
@@ -7896,11 +7896,11 @@
     "category": "Case istorice",
     "status": "demolished",
     "year_built": null,
-    "year_demolished": 2025,
+    "year_demolished": null,
     "title_en": "The house at Domnească St. no. 103 (Paval, Rubinstein, Feldman)",
     "location_en": "Domnească St. no. 103, corner with Basarabiei St. (formerly Zimbrului), south west corner",
-    "excerpt": "Casa de pe colțul străzilor Domnească și Basarabiei a fost ridicată de Alecu Paval cu bani împrumutați în 1893 de la bancherul Jaques Rubinstein, care a luat-o prin adjudecare în 1899. Familia Feldman, care a cumpărat-o în 1914, a ținut jos o prăvălie și sus locuința. Trecută la stat în 1952, retrocedată și vândută de mai multe ori, a dispărut în 2025, după Ion Casu.",
-    "excerpt_en": "The house on the corner of Domnească and Basarabiei streets was built by Alecu Paval with money borrowed in 1893 from the banker Jaques Rubinstein, who took it through a court sale in 1899. The Feldman family, who bought it in 1914, kept a shop downstairs and their home upstairs. Taken by the state in 1952, returned and sold several times, it disappeared in 2025, according to Ion Casu."
+    "excerpt": "Casa de pe colțul străzilor Domnească și Basarabiei a fost ridicată de Alecu Paval cu bani împrumutați în 1893 de la bancherul Jaques Rubinstein, care a luat-o prin adjudecare în 1899. Familia Feldman, care a cumpărat-o în 1914, a ținut jos o prăvălie și sus locuința. Trecută la stat în 1952, retrocedată și vândută de mai multe ori, a fost demolată între octombrie 2021 și iunie 2024 (imagini Google Street View).",
+    "excerpt_en": "The house on the corner of Domnească and Basarabiei streets was built by Alecu Paval with money borrowed in 1893 from the banker Jaques Rubinstein, who took it through a court sale in 1899. The Feldman family, who bought it in 1914, kept a shop downstairs and their home upstairs. Taken by the state in 1952, returned and sold several times, it was demolished between October 2021 and June 2024 (Google Street View images)."
   },
   {
     "id": "loc-413",
@@ -8072,11 +8072,11 @@
     "category": "Case istorice",
     "status": "demolished",
     "year_built": 1924,
-    "year_demolished": null,
+    "year_demolished": 2019,
     "title_en": "House of Mayor Emil Codreanu",
     "location_en": "Nicolae Gamulea St. no. 4",
-    "excerpt": "Pe str. Nicolae Gamulea nr. 4 s-a aflat casa familiei lui Emil Codreanu, avocat și primar al Galațiului în perioada interbelică. Autorizația de construire a fost eliberată pe 23 octombrie 1924, iar lucrarea a fost executată de antrepriza inginerului Bruno Canner. În aprilie 2024 Ion Casu scria că anul acela casa „ar fi împlinit 100 de ani” și că „în istorie nu mai are loc”.",
-    "excerpt_en": "At no. 4 Nicolae Gamulea St. stood the house of the family of Emil Codreanu, lawyer and mayor of Galați between the wars. The building permit was issued on 23 October 1924, and the work was carried out by the firm of the engineer Bruno Canner. In April 2024 Ion Casu wrote that that year the house “would have turned 100” and that “it no longer has a place in history”."
+    "excerpt": "Pe str. Nicolae Gamulea nr. 4 s-a aflat casa familiei lui Emil Codreanu, avocat și primar al Galațiului în perioada interbelică. Autorizația de construire a fost eliberată pe 23 octombrie 1924, iar lucrarea a fost executată de antrepriza inginerului Bruno Canner. Casa a fost distrusă în iunie 2019 de incendiul pornit pe strada Logofăt Tăutu, după ziarul „Viața Liberă”.",
+    "excerpt_en": "At no. 4 Nicolae Gamulea St. stood the house of the family of Emil Codreanu, lawyer and mayor of Galați between the wars. The building permit was issued on 23 October 1924, and the work was carried out by the firm of the engineer Bruno Canner. The house was destroyed in June 2019 by the fire that started on Logofăt Tăutu St., according to the newspaper “Viața Liberă”."
   },
   {
     "id": "loc-424",
@@ -8210,9 +8210,9 @@
     "id": "loc-432",
     "title": "Sala Orpheus, fosta casă a Masoneriei",
     "location": "str. Maior Iancu Fotea nr. 12 (fostă Foti nr. 11)",
-    "lat": 45.43722,
-    "lon": 28.05683,
-    "geocoded_as": "APROXIMATIV: punct de adresă ArcGIS pentru str. Maior Iancu Fotea nr. 12 (45.43718, 28.05683), latura de nord a tronsonului dintre Domnească și Logofăt Tăutu, mutat 4 m spre interiorul lotului. În OSM acest tronson se numește str. Nicolae Gamulea și nu are clădiri desenate; ArcGIS pune aici nr. 6-12, cu nr. 10 la est de nr. 12, ca în actul din 1931. Vecinătățile din actele vechi (Dinerman, Catargi) pot indica însă tronsonul de la vest de Domnească; de verificat pe teren",
+    "lat": 45.43757,
+    "lon": 28.05505,
+    "geocoded_as": "APROXIMATIV: latura de nord (pară) a str. Maior Iancu Fotea, la vest de Domnească, între blocul nr. 4 și Muzeul de Istorie, la vest de nr. 10 (loc-433), cum cer actele din 1926 și 1931 (nr. 10 era vecinul de la est). Tronsonul de la est de Domnească, unde era pinul înainte (puncte ArcGIS Fotea 6-12), se numește str. Nicolae Gamulea și în OSM, și în Google (Google are acolo Gamulea nr. 2 și 6). OSM pune str. Maior Iancu Fotea la vest de Domnească: nr. 2 Muzeul de Istorie (45.43755, 28.05533), nr. 4 bloc (45.43752, 28.05494), nr. 1 biserica, nr. 3 Bloc L; Google are nr. 30 în jur de 28.05463. Vecinii din actele lui Casu (Dinerman, Grunspan, Valienatos) indică același tronson. Clădirea exactă nu e identificată; azi poate sta acolo un bloc",
     "category": "Case istorice",
     "status": "active",
     "year_built": null,
@@ -8226,17 +8226,17 @@
     "id": "loc-433",
     "title": "Casa cubistă Florica Grunspan",
     "location": "str. Maior Iancu Fotea nr. 10 (stradă numită o vreme și Pavel Tcacenco)",
-    "lat": 45.43716,
-    "lon": 28.05702,
-    "geocoded_as": "APROXIMATIV: punct de adresă ArcGIS pentru str. Maior Iancu Fotea nr. 10 (45.43712, 28.05702), latura de nord a tronsonului dintre Domnească și Logofăt Tăutu, mutat 4 m spre interiorul lotului; în OSM tronsonul se numește str. Nicolae Gamulea și nu are clădiri desenate. Vezi nota de la loc-432 despre tronson; de verificat pe teren",
+    "lat": 45.43756,
+    "lon": 28.05515,
+    "geocoded_as": "APROXIMATIV: latura de nord (pară) a str. Maior Iancu Fotea, la vest de Domnească, între blocul nr. 4 și Muzeul de Istorie, la est de nr. 12 (loc-432), cum spune actul din 1931. Tronsonul de la est de Domnească, unde era pinul înainte (puncte ArcGIS Fotea 6-12), se numește str. Nicolae Gamulea și în OSM, și în Google (Google are acolo Gamulea nr. 2 și 6). OSM pune str. Maior Iancu Fotea la vest de Domnească: nr. 2 Muzeul de Istorie (45.43755, 28.05533), nr. 4 bloc (45.43752, 28.05494), nr. 1 biserica, nr. 3 Bloc L; Google are nr. 30 în jur de 28.05463. Vecinii din actele lui Casu (Dinerman, Grunspan, Valienatos) indică același tronson. Clădirea exactă nu e identificată; azi poate sta acolo un bloc",
     "category": "Case istorice",
     "status": "active",
     "year_built": 1934,
     "year_demolished": null,
     "title_en": "Florica Grunspan Cubist House",
     "location_en": "Maior Iancu Fotea St. no. 10 (for a time also named Pavel Tcacenco St.)",
-    "excerpt": "Casa cubistă de pe strada Maior Foti nr. 10 a fost construită în 1934, când proprietara ei era Florica Grunspan. Stă lângă fosta Sală Orpheus (nr. 12), pe locul care în 1931 figura ca imobilul defunctei Catinca N. Catargi. Vândută după 1934, a fost naționalizată prin Decretul 92/1950.",
-    "excerpt_en": "The cubist house at Maior Foti St. no. 10 was built in 1934, when its owner was Florica Grunspan. It stands next to the former Orpheus Hall (no. 12), on the plot that in 1931 was listed as the property of the late Catinca N. Catargi. Sold after 1934, it was nationalised under Decree 92/1950."
+    "excerpt": "Casa cubistă de pe strada Maior Foti nr. 10 a fost construită în 1934, când proprietara ei era Florica Grunspan. Era vecină cu fosta Sală Orpheus (nr. 12), pe locul care în 1931 figura ca imobilul defunctei Catinca N. Catargi. Vândută după 1934, a fost naționalizată prin Decretul 92/1950.",
+    "excerpt_en": "The cubist house at Maior Foti St. no. 10 was built in 1934, when its owner was Florica Grunspan. It was the neighbour of the former Orpheus Hall (no. 12), on the plot that in 1931 was listed as the property of the late Catinca N. Catargi. Sold after 1934, it was nationalised under Decree 92/1950."
   },
   {
     "id": "loc-434",
@@ -8763,8 +8763,8 @@
     "year_demolished": 2017,
     "title_en": "The Fire Brigade Barracks on Costache Negri Square (1871-2017)",
     "location_en": "the block between Traian St., Tecuci St. and Costache Negri Square (Central Market)",
-    "excerpt": "Cazarma de pompieri a orașului Galați a fost înființată în 1871 și a stat de la început pe proprietatea primăriei dintre strada Traian, strada Tecuci și Piața Nouă Costache Negri, azi Piața Centrală. Cutremurul din 1940 i-a avariat grav clădirile, iar ultimele dintre ele au fost demolate în iulie 2017.",
-    "excerpt_en": "The fire brigade barracks of Galați was founded in 1871 and stood from the start on the city hall's property between Traian St., Tecuci St. and New Costache Negri Square, today the Central Market. The 1940 earthquake badly damaged its buildings, and the last of them were demolished in July 2017."
+    "excerpt": "Cazarma de pompieri a orașului Galați a fost înființată în 1871 și a stat de la început pe proprietatea primăriei dintre strada Traian, strada Tecuci și Piața Nouă Costache Negri, azi Piața Centrală. Cutremurul din noaptea de 9 spre 10 noiembrie 1940 i-a avariat grav clădirile, iar ultimele dintre ele au fost demolate în iulie 2017.",
+    "excerpt_en": "The fire brigade barracks of Galați was founded in 1871 and stood from the start on the city hall's property between Traian St., Tecuci St. and New Costache Negri Square, today the Central Market. The earthquake of the night of 9 to 10 November 1940 badly damaged its buildings, and the last of them were demolished in July 2017."
   },
   {
     "id": "loc-467",
