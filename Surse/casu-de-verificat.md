@@ -139,3 +139,11 @@ Metodă: puncte de adresă ArcGIS World Geocoder (doar tip *PointAddress*; calib
 - **loc-176** („Consulatul Rusiei”, fără sursă de pin) stă practic pe aceeași clădire ca loc-48 (Eroilor 7). De verificat.
 
 Fișe de comparat cu ce s-a scris în patch-uri: loc-243 (Casa Mantu) are în textul vechi „colț cu str. Mântuielii”; nu există altă sursă pentru acest colț, iar Casu o pune la nr. 46, între ruina de la nr. 44 și nr. 48 (care e chiar la colțul cu str. Moruzzi). loc-353: punctele ArcGIS pun nr. 26-28 la ~110 m vest de Domnească, nu la ~80 m.
+## Din imaginile postărilor (25 decembrie 2026)
+
+- Postarea pfbid022pjZGLM3dvPBE… e citată doar la loc-382 (Sinagoga Oiel), dar imaginile ei de arhivă (planul din 1894, casa paracliserului din str. Etna) sunt ale Bisericii Izvorul Tămăduirii (loc-320). De verificat citarea.
+- Fotografiile vechi ale clădirii Odeon sunt puse la loc-150; rezumatul loc-28 descrie aceeași clădire. De decis dacă trebuie și la loc-28.
+- „Casa Italiană” (pavilionul Institutului de Cultură Italiană) apare în postările citate la loc-56, dar postarea o plasează pe Domnească 89, nu la consulatul din str. Gării 38. N-am pus imaginea.
+- Imaginile de la loc-58 arată geamia, nu consulatul turc; n-au fost puse.
+- Portretele fără nume sigur (familia Stoicovici, Costandache Constantinescu, amiralul Sebastian, arhitectul Iotzu, Max Auschnitt tânăr) n-au fost puse. Dacă le confirmi, se pot adăuga.
+- Excluse din cauza filigranului altor surse: Mary Evans, Framepool, „Galații de odinioară”, „Vechiul Galați în imagini”, Narodowe Archiwum Cyfrowe. Cele cu filigran bvau.ro au fost păstrate, cu bvau.ro în legendă.
