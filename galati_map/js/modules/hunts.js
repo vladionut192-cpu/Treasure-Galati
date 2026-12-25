@@ -29,6 +29,15 @@ export function initHunts(ctx) {
     const huntExitBtn = document.getElementById('hunt-exit');
     const huntResetBtn = document.getElementById('hunt-reset');
 
+    // Engleza: textele vin din câmpurile `<câmp>_en` din treasure_hunts.json,
+    // cu cădere pe română. Răspunsurile codate și imaginile-indiciu rămân în
+    // română (sunt nume de locuri), deci jocul merge identic în ambele limbi.
+    const T = (k, p) => (typeof window.t === 'function' ? window.t(k, p) : k);
+    const isEn = () => typeof window.getLang === 'function' && window.getLang() === 'en';
+    const F = (o, f) => (o ? ((isEn() && o[f + '_en']) ? o[f + '_en'] : o[f]) : undefined);
+    const riddleOptions = (r) => (isEn() && Array.isArray(r.options_en) && r.options_en.length === r.options.length)
+      ? r.options_en : r.options;
+
     let huntLayer = null;          // markers
     let huntRouteLayer = null;     // polyline between solved/current
 
@@ -59,7 +68,7 @@ export function initHunts(ctx) {
       if (huntRouteLayer) { map.removeLayer(huntRouteLayer); huntRouteLayer = null; }
       ctx.activeHunt = null;
       if (!hunts.length) {
-        huntCardsEl.innerHTML = '<p class="tab-intro" style="text-align:center;color:var(--muted);font-style:italic;">Nicio aventură încă.</p>';
+        huntCardsEl.innerHTML = `<p class="tab-intro" style="text-align:center;color:var(--muted);font-style:italic;">${escapeHtml(T('hunts.empty'))}</p>`;
         return;
       }
       hunts.forEach(h => {
@@ -69,9 +78,11 @@ export function initHunts(ctx) {
         const card = document.createElement('button');
         card.className = 'hunt-card';
         card.type = 'button';
-        const initial = (h.title || '?').charAt(0).toUpperCase();
+        const hTitle = F(h, 'title') || '';
+        const hDesc = F(h, 'description') || '';
+        const initial = (hTitle || '?').charAt(0).toUpperCase();
         const progressBadge = done > 0
-          ? `<span class="badge-progress${done === total ? ' complete' : ''}">${done === total ? '✓ Complet' : `${done}/${total} obiective`}</span>`
+          ? `<span class="badge-progress${done === total ? ' complete' : ''}">${done === total ? T('hunts.badge.complete') : T('hunts.badge.progress', {done, total})}</span>`
           : '';
         // Cover image cu fallback la inițiala stilizată dacă lipsește fișierul
         // Coperta: miniatura de 480px → original → inițiala stilizată.
@@ -81,14 +92,14 @@ export function initHunts(ctx) {
         // titlu care începe cu apostrof rupea handler-ul.
         const coverThumb = ctx.thumbUrl ? ctx.thumbUrl(h.cover) : null;
         const coverHtml = h.cover
-          ? `<img class="cover" src="${escapeHtml(coverThumb || h.cover)}" data-full="${escapeHtml(h.cover)}" data-initial="${escapeHtml(initial)}" alt="${escapeHtml(h.title)}" loading="lazy" decoding="async">`
+          ? `<img class="cover" src="${escapeHtml(coverThumb || h.cover)}" data-full="${escapeHtml(h.cover)}" data-initial="${escapeHtml(initial)}" alt="${escapeHtml(hTitle)}" loading="lazy" decoding="async">`
           : `<div class="cover-fallback">${escapeHtml(initial)}</div>`;
         card.innerHTML = `
           ${coverHtml}
           <span class="body">
-            <em>${escapeHtml(h.subtitle || '')}</em>
-            <strong>${escapeHtml(h.title)}</strong>
-            <span>${escapeHtml(h.description || '').slice(0, 160)}${(h.description || '').length > 160 ? '…' : ''}</span>
+            <em>${escapeHtml(F(h, 'subtitle') || '')}</em>
+            <strong>${escapeHtml(hTitle)}</strong>
+            <span>${escapeHtml(hDesc).slice(0, 160)}${hDesc.length > 160 ? '…' : ''}</span>
             ${progressBadge}
           </span>
         `;
@@ -101,12 +112,7 @@ export function initHunts(ctx) {
       ctx.activeHunt = hunt;
       huntBrowseEl.hidden = true;
       huntActiveEl.hidden = false;
-      huntMetaEl.textContent = hunt.subtitle || '';
-      huntTitleEl.textContent = hunt.title || '';
-      huntSubtitleEl.textContent = hunt.description || '';
-      huntSubtitleEl.hidden = !hunt.description;
-      huntStoryEl.textContent = hunt.story || '';
-      huntStoryWrap.hidden = !hunt.story;
+      renderHuntHeader(hunt);
       // Render the markers + initial state
       renderHuntMarkers();
       renderHuntCheckpoint();
@@ -120,6 +126,15 @@ export function initHunts(ctx) {
       if (typeof window.__updateDeepLink === 'function') {
         window.__updateDeepLink({ hunt: hunt.id });
       }
+    }
+
+    function renderHuntHeader(hunt) {
+      huntMetaEl.textContent = F(hunt, 'subtitle') || '';
+      huntTitleEl.textContent = F(hunt, 'title') || '';
+      huntSubtitleEl.textContent = F(hunt, 'description') || '';
+      huntSubtitleEl.hidden = !hunt.description;
+      huntStoryEl.textContent = F(hunt, 'story') || '';
+      huntStoryWrap.hidden = !hunt.story;
     }
 
     function exitHunt() {
@@ -151,18 +166,18 @@ export function initHunts(ctx) {
         const cls = isSolved ? 'solved' : 'current';
         const icon = L.divIcon({
           className: 'custom-marker',
-          html: `<div class="marker-bubble hunt-cp ${cls}" data-num="${idx + 1}" title="${escapeHtml(cp.title)}"></div>`,
+          html: `<div class="marker-bubble hunt-cp ${cls}" data-num="${idx + 1}" title="${escapeHtml(F(cp, 'title'))}"></div>`,
           iconSize: [32, 32],
           iconAnchor: [16, 16],
         });
         const m = L.marker([cp.lat, cp.lon], {
           icon,
-          title: cp.title,
-          alt: cp.title,
+          title: F(cp, 'title'),
+          alt: F(cp, 'title'),
         }).addTo(huntLayer);
         m.on('add', function () {
           const el = this.getElement();
-          if (el) el.setAttribute('aria-label', cp.title);
+          if (el) el.setAttribute('aria-label', F(cp, 'title'));
         });
         m.on('click', () => {
           map.setView([cp.lat, cp.lon], Math.max(map.getZoom(), 17), { animate: true });
@@ -201,10 +216,8 @@ export function initHunts(ctx) {
         // Anti-spoiler: titlul se vede doar dacă e rezolvat sau curent+verificat
         const showTitle = isSolved || isVerifiedCurrent;
         const displayName = showTitle
-          ? escapeHtml(cp.title)
-          : (isCurrent
-              ? '<em style="color:var(--muted);font-style:italic">— de descoperit —</em>'
-              : '<em style="color:var(--muted);font-style:italic">— încuiat —</em>');
+          ? escapeHtml(F(cp, 'title'))
+          : `<em style="color:var(--muted);font-style:italic">${escapeHtml(T(isCurrent ? 'hunts.stop.toDiscover' : 'hunts.stop.locked'))}</em>`;
         const li = document.createElement('li');
         li.className = cls;
         li.innerHTML = `
@@ -229,7 +242,7 @@ export function initHunts(ctx) {
       const total = ctx.activeHunt.checkpoints.length;
       const done = progress.solved.length;
       huntProgressFill.style.width = `${(done / total) * 100}%`;
-      huntProgressText.textContent = `${done} / ${total} obiective · ${progress.score} puncte`;
+      huntProgressText.textContent = T('hunts.progress', {done, total, score: progress.score});
     }
 
     function renderHuntCheckpoint() {
@@ -243,10 +256,10 @@ export function initHunts(ctx) {
         const minutes = Math.round((Date.now() - (progress.startedAt || Date.now())) / 60000);
         huntCheckpointEl.innerHTML = `
           <div class="hunt-completed">
-            <h3>${escapeHtml(ctx.activeHunt.treasure?.title || 'Comoara descoperită!')}</h3>
-            <p>${escapeHtml(ctx.activeHunt.treasure?.narrative || 'Felicitări!')}</p>
-            <div class="score">${progress.score} puncte</div>
-            <p style="font-size:12px;color:#5d3f1a;margin:0;">finalizat în ~${minutes} minute</p>
+            <h3>${escapeHtml(F(ctx.activeHunt.treasure, 'title') || T('hunts.treasure.fallback'))}</h3>
+            <p>${escapeHtml(F(ctx.activeHunt.treasure, 'narrative') || T('hunts.congrats'))}</p>
+            <div class="score">${escapeHtml(T('hunts.points', {n: progress.score}))}</div>
+            <p style="font-size:12px;color:#5d3f1a;margin:0;">${escapeHtml(T('hunts.finishedIn', {n: minutes}))}</p>
           </div>
         `;
         return;
@@ -265,14 +278,14 @@ export function initHunts(ctx) {
       if (displayClue) {
         if (displayClue.image) {
           cipherHtml = `
-            <img class="cp-clue-img" src="${escapeHtml(displayClue.image)}" alt="Indiciu ${escapeHtml(cp.title)}" loading="lazy" data-hunt-clue="1">
-            <p class="cp-clue-img-caption">Tap pentru a deschide indiciul</p>
-            ${displayClue.hint ? `<p class="cp-cipher-hint">${escapeHtml(displayClue.hint)}</p>` : ''}
+            <img class="cp-clue-img" src="${escapeHtml(displayClue.image)}" alt="${escapeHtml(T('hunts.clue.alt'))}" loading="lazy" data-hunt-clue="1">
+            <p class="cp-clue-img-caption">${escapeHtml(T('hunts.clue.tap'))}</p>
+            ${displayClue.hint ? `<p class="cp-cipher-hint">${escapeHtml(F(displayClue, 'hint'))}</p>` : ''}
           `;
         } else if (displayClue.label || displayClue.hint) {
           cipherHtml = `
-            <div class="cp-cipher ${displayClue.kind === 'binary' ? 'binary' : displayClue.kind === 'morse' ? 'morse' : ''}">${escapeHtml(displayClue.label || displayClue.hint || '')}</div>
-            ${displayClue.hint && displayClue.label ? `<p class="cp-cipher-hint">${escapeHtml(displayClue.hint)}</p>` : ''}
+            <div class="cp-cipher ${displayClue.kind === 'binary' ? 'binary' : displayClue.kind === 'morse' ? 'morse' : ''}">${escapeHtml(F(displayClue, 'label') || F(displayClue, 'hint') || '')}</div>
+            ${displayClue.hint && displayClue.label ? `<p class="cp-cipher-hint">${escapeHtml(F(displayClue, 'hint'))}</p>` : ''}
           `;
         }
       }
@@ -281,18 +294,18 @@ export function initHunts(ctx) {
       const isVerified = progress.currentVerified === true;
       const lockedSection = `
         <div class="cp-verify-cta">
-          <p class="cp-verify-cta-title">📍 Ești la fața locului?</p>
-          <p class="cp-verify-cta-text">Pentru a deschide ghicitoarea, marchează pe harta de mai jos unde se află obiectivul. Plasezi pinul, verificăm distanța și, dacă e aproape, intri în ghicitoare.</p>
-          <button type="button" id="cp-verify-btn">Am ajuns la punct</button>
+          <p class="cp-verify-cta-title">${escapeHtml(T('hunts.verify.ctaTitle'))}</p>
+          <p class="cp-verify-cta-text">${escapeHtml(T('hunts.verify.ctaText'))}</p>
+          <button type="button" id="cp-verify-btn">${escapeHtml(T('hunts.verify.ctaBtn'))}</button>
         </div>
       `;
       const unlockedSection = `
-        ${cp.find_hint ? `<p class="cp-find-hint">${escapeHtml(cp.find_hint)}</p>` : ''}
+        ${cp.find_hint ? `<p class="cp-find-hint">${escapeHtml(F(cp, 'find_hint'))}</p>` : ''}
         <div class="cp-riddle">
-          <span class="label">Ghicitoarea</span>
-          <p class="question">${escapeHtml(cp.riddle.question)}</p>
+          <span class="label">${escapeHtml(T('hunts.riddle'))}</span>
+          <p class="question">${escapeHtml(F(cp.riddle, 'question'))}</p>
           <ul class="cp-options" id="cp-options-${cp.id}">
-            ${cp.riddle.options.map((opt, i) => `
+            ${riddleOptions(cp.riddle).map((opt, i) => `
               <li><button type="button" class="cp-option" data-idx="${i}">${escapeHtml(opt)}</button></li>
             `).join('')}
           </ul>
@@ -304,14 +317,14 @@ export function initHunts(ctx) {
       // momentul „post-sosire" și pot leak-ui locația). Userul are doar
       // imaginea-cifru și CTA-ul de verificare.
       const headingHtml = isVerified
-        ? `<h3>${escapeHtml(cp.title)}</h3>`
-        : `<h3 style="color:var(--muted);font-weight:700;font-style:italic">— Următorul obiectiv —</h3>`;
+        ? `<h3>${escapeHtml(F(cp, 'title'))}</h3>`
+        : `<h3 style="color:var(--muted);font-weight:700;font-style:italic">${escapeHtml(T('hunts.nextSite'))}</h3>`;
       const introHtml = (isVerified && cp.intro)
-        ? `<p class="cp-intro">${escapeHtml(cp.intro)}</p>`
+        ? `<p class="cp-intro">${escapeHtml(F(cp, 'intro'))}</p>`
         : '';
       huntCheckpointEl.innerHTML = `
         <div class="cp-current">
-          <div class="cp-num-row">Punct ${progress.currentIdx + 1} din ${total}</div>
+          <div class="cp-num-row">${escapeHtml(T('hunts.stopOf', {n: progress.currentIdx + 1, total}))}</div>
           ${headingHtml}
           ${introHtml}
           ${cipherHtml}
@@ -346,7 +359,7 @@ export function initHunts(ctx) {
           selectedIdx = parseInt(btn.dataset.idx, 10);
           // Show submit button if not already
           if (!actions.querySelector('button.submit')) {
-            actions.innerHTML = '<button type="button" class="submit">Verifică răspunsul</button>';
+            actions.innerHTML = `<button type="button" class="submit">${escapeHtml(T('hunts.checkAnswer'))}</button>`;
             actions.querySelector('button.submit').addEventListener('click', () => {
               submitRiddleAnswer(cp, selectedIdx, optionsContainer, feedback, actions);
             });
@@ -386,14 +399,14 @@ export function initHunts(ctx) {
         feedback.className = 'cp-feedback success';
         let nextClueHtml = '';
         if (cp.next_clue) {
-          const hintTxt = cp.next_clue.hint ? `<br><strong>Indiciu pentru următorul obiectiv:</strong> ${escapeHtml(cp.next_clue.hint)}` : '';
+          const hintTxt = cp.next_clue.hint ? `<br><strong>${escapeHtml(T('hunts.nextClue.label'))}</strong> ${escapeHtml(F(cp.next_clue, 'hint'))}` : '';
           const img = cp.next_clue.image
-            ? `<img class="cp-clue-img" src="${escapeHtml(cp.next_clue.image)}" alt="Indiciu către următorul punct" loading="lazy" data-hunt-clue="1" style="margin-top:10px;">
-               <p class="cp-clue-img-caption">Tap pentru a deschide indiciul</p>`
+            ? `<img class="cp-clue-img" src="${escapeHtml(cp.next_clue.image)}" alt="${escapeHtml(T('hunts.nextClue.alt'))}" loading="lazy" data-hunt-clue="1" style="margin-top:10px;">
+               <p class="cp-clue-img-caption">${escapeHtml(T('hunts.clue.tap'))}</p>`
             : '';
           nextClueHtml = `<br>${hintTxt}${img}`;
         }
-        feedback.innerHTML = `Răspuns corect! Ai câștigat ${cp.riddle.points} puncte.${nextClueHtml}`;
+        feedback.innerHTML = `${escapeHtml(T('hunts.correct', {n: cp.riddle.points}))}${nextClueHtml}`;
         // Save progress
         const progress = loadHuntProgress(ctx.activeHunt) || newHuntProgress();
         if (!progress.solved.includes(cp.id)) progress.solved.push(cp.id);
@@ -406,8 +419,8 @@ export function initHunts(ctx) {
         const nextBtn = document.createElement('button');
         nextBtn.type = 'button';
         nextBtn.textContent = progress.solved.length >= ctx.activeHunt.checkpoints.length
-          ? 'Vezi comoara'
-          : 'Continuă spre următorul punct';
+          ? T('hunts.seeTreasure')
+          : T('hunts.continue');
         nextBtn.addEventListener('click', () => {
           renderHuntCheckpoint();
           renderHuntMarkers();
@@ -421,7 +434,7 @@ export function initHunts(ctx) {
         progress.score -= WRONG_ANSWER_PENALTY;
         saveHuntProgress(ctx.activeHunt, progress);
         feedback.className = 'cp-feedback error';
-        feedback.innerHTML = `Răspuns greșit. <strong>−${WRONG_ANSWER_PENALTY} puncte.</strong> Mai încearcă.`;
+        feedback.innerHTML = T('hunts.wrong', {n: WRONG_ANSWER_PENALTY});
         // Update bara de progres (scor afișat se schimbă)
         renderHuntStopList();
         // Curățăm action-urile — userul poate da click direct pe altă opțiune
@@ -448,7 +461,7 @@ export function initHunts(ctx) {
       e.preventDefault();
       lightboxImg.src = img.src;
       lightboxImg.alt = img.alt || '';
-      lightboxCaption.innerHTML = '<small style="opacity:.7;letter-spacing:.05em;text-transform:uppercase;font-size:11px">Indiciu hunt · pinch pentru zoom · tap în afară pentru închidere</small>';
+      lightboxCaption.innerHTML = `<small style="opacity:.7;letter-spacing:.05em;text-transform:uppercase;font-size:11px">${escapeHtml(T('hunts.lightbox'))}</small>`;
       lightboxCaption.hidden = false;
       lightbox.dataset.open = '1';
       if (typeof ctx.focusLightbox === 'function') ctx.focusLightbox();
@@ -482,8 +495,8 @@ export function initHunts(ctx) {
     function openVerifyModal(cp) {
       verifyTargetCp = cp;
       // Anti-spoiler: nu menționăm numele obiectivului în titlu
-      verifyTitle.textContent = 'Marchează pe hartă unde crezi că se află obiectivul';
-      verifyFeedback.textContent = 'Click/tap pe hartă pentru a plasa pinul, apoi apasă Verifică.';
+      verifyTitle.textContent = T('hunts.verify.title');
+      verifyFeedback.textContent = T('hunts.verify.help');
       verifyFeedback.className = '';
       verifyCheck.disabled = true;
       verifyModal.dataset.open = '1';
@@ -511,7 +524,7 @@ export function initHunts(ctx) {
             }).addTo(verifyMap);
             verifyCheck.disabled = false;
             verifyFeedback.className = '';
-            verifyFeedback.textContent = 'Pin plasat. Apasă Verifică pentru a confirma.';
+            verifyFeedback.textContent = T('hunts.verify.pinPlaced');
           });
         }
         // Reset view + șterge orice pin precedent
@@ -548,7 +561,7 @@ export function initHunts(ctx) {
       const dist = verifyMarker.getLatLng().distanceTo(target);
       if (dist <= VERIFY_RADIUS_M) {
         verifyFeedback.className = 'success';
-        verifyFeedback.textContent = '✓ Excelent! Te afli la obiectiv. Se deschide ghicitoarea...';
+        verifyFeedback.textContent = T('hunts.verify.ok');
         const progress = loadHuntProgress(ctx.activeHunt) || newHuntProgress();
         progress.currentVerified = true;
         saveHuntProgress(ctx.activeHunt, progress);
@@ -560,13 +573,13 @@ export function initHunts(ctx) {
         }, 1200);
       } else {
         verifyFeedback.className = 'error';
-        verifyFeedback.textContent = '✗ Nu chiar. Mai încearcă să găsești obiectivul pe hartă.';
+        verifyFeedback.textContent = T('hunts.verify.fail');
       }
     });
 
     huntResetBtn.addEventListener('click', () => {
       if (!ctx.activeHunt) return;
-      if (!confirm(`Sigur resetezi progresul pentru „${ctx.activeHunt.title}"? Vei pierde toate punctele și checkpoint-urile rezolvate.`)) return;
+      if (!confirm(T('hunts.resetConfirm', {title: F(ctx.activeHunt, 'title')}))) return;
       clearHuntProgress(ctx.activeHunt);
       // Re-render
       renderHuntCheckpoint();
@@ -574,6 +587,18 @@ export function initHunts(ctx) {
       renderHuntStopList();
     });
 
+
+    // Schimbarea limbii redesenează tot ce ține de aventuri, fără să mute harta.
+    window.addEventListener('langchange', () => {
+      if (ctx.activeHunt) {
+        renderHuntHeader(ctx.activeHunt);
+        renderHuntCheckpoint();
+        renderHuntMarkers();
+        renderHuntStopList();
+      } else if (huntCardsEl.childElementCount) {
+        renderHuntBrowse();
+      }
+    });
 
     ctx.hunts = hunts;
     ctx.enterHunt = enterHunt;

@@ -44,7 +44,7 @@ Tot ce nu servește direct unul din cele patru puncte vine după lansare.
 - [ ] Ani pentru 38 de locații fără `year_built`
 - [ ] Fișele prea scurte: loc-171, loc-157, loc-22, loc-27
 - [ ] Sinagogile (22 în oraș, 2 pe hartă)
-- [ ] Engleză pentru `legende.json` și `treasure_hunts.json`
+- [x] Engleză pentru `legende.json` și `treasure_hunts.json` (răspunsurile codate și imaginile-indiciu rămân în română, sunt nume de locuri)
 - [ ] Articole de eveniment: CED 1856, portul franc 1837, sfârșitul Pieței Regale 1944, 1989, Smaranda Brăescu
 
 ## Faza 4 — Lansare

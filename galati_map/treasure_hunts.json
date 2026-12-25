@@ -11,12 +11,16 @@
       "start": {
         "name": "Zidul Mare",
         "lat": 45.42884728494573,
-        "lon": 28.05524079571449
+        "lon": 28.05524079571449,
+        "name_en": "Great Wall"
       },
       "treasure": {
         "title": "Coroana domnitorului Cuza",
         "location": "La baza statuii lui Mihai Eminescu, în Parcul Eminescu",
-        "narrative": "În parc, la baza statuii lui Eminescu, era îngropată coroana domnitorului. Bravii aventurieri înapoiaseră prețiosul obiect și primiră în schimb aprecierea eternă și ordinul de cavaleri ai orașului Galați."
+        "narrative": "În parc, la baza statuii lui Eminescu, era îngropată coroana domnitorului. Bravii aventurieri înapoiaseră prețiosul obiect și primiră în schimb aprecierea eternă și ordinul de cavaleri ai orașului Galați.",
+        "title_en": "Prince Cuza's crown",
+        "location_en": "At the base of the Mihai Eminescu statue, in Eminescu Park",
+        "narrative_en": "In the park, at the base of the Eminescu statue, the prince's crown lay buried. The brave adventurers returned the precious object and received in exchange eternal gratitude and the order of knights of the city of Galați."
       },
       "checkpoints": [
         {
@@ -32,7 +36,8 @@
             "label": "C E R P V F G N",
             "hint": "Mesajul este criptat. Fiecare literă a fost rotită cu 13 poziții în alfabet, un truc pe care Cuza l-a învățat de la căpitanii italieni din portul Galați.",
             "decoded": "PRECISTA",
-            "image": "../assets/images/hunts/pe-urmele-domnesti/cp1-in.jpg"
+            "image": "../assets/images/hunts/pe-urmele-domnesti/cp1-in.jpg",
+            "hint_en": "The message is encrypted. Each letter has been rotated 13 places in the alphabet, a trick Cuza learned from the Italian captains in the port of Galați."
           },
           "monument": "La construcția bisericii s-au folosit piatră de la Bărboși, lemn din pădurile Covurluiului, cărămidă și var. Are plan triconc cu patru încăperi, pridvor, naos, pronaos și altar, și a fost construită într-o concepție originală, cu turnul clopotniță inclus în corpul bisericii și cu pod întărit, care i-a creat o a doua funcție: refugiu și apărare. La interior, turnul are o cameră pentru ascunderea valorilor, două metereze și o ușă de acces. Biserica Precista a suportat toate vitregiile vremurilor, fiind arsă în 1711 de către otomani, distrusă în războaiele ruso-otomano-austriece din 1735-1739 și 1769-1774.",
           "find_hint": "Primul indiciu i-a adus pe investigatori la Biserica Precista. Aici urma ca domnitorul Cuza să primească binecuvântare înainte de drumul lung spre Iași. În curtea bisericii, lângă o piatră, investigatorii găsiseră un plic cu semnul lui Grozea.",
@@ -45,14 +50,26 @@
               "112"
             ],
             "correct": 0,
-            "points": 100
+            "points": 100,
+            "question_en": "On the east side of the church there is an electrical box on a pole. What number is written on the electrical box?",
+            "options_en": [
+              "334",
+              "245",
+              "984",
+              "112"
+            ]
           },
           "next_clue": {
             "kind": "symbols",
             "hint": "Plicul găsit conținea un alfabet străvechi, cu un indiciu între litera C și U, inițialele domnitorului. Decodează simbolurile pentru a afla unde mergi.",
             "decoded": "PALATUL NAVIGATIEI",
-            "image": "../assets/images/hunts/pe-urmele-domnesti/cp1-out.jpg"
-          }
+            "image": "../assets/images/hunts/pe-urmele-domnesti/cp1-out.jpg",
+            "hint_en": "The envelope contained an ancient alphabet, with a clue between the letters C and U, the prince's initials. Decode the symbols to find out where to go."
+          },
+          "title_en": "Precista Fortified Church",
+          "intro_en": "The thief left a coded message at the scene of the robbery. Decipher it to find out where to look for the first clue.",
+          "find_hint_en": "The first clue led the investigators to the Precista Church. Here Prince Cuza was to receive a blessing before the long road to Iași. In the churchyard, next to a stone, the investigators found an envelope bearing Grozea's sign.",
+          "monument_en": "The church was built with stone from Bărboși, timber from the Covurlui forests, brick and lime. It has a triconch plan with four rooms, porch, naos, pronaos and altar, and was built to an original design, with the bell tower included in the body of the church and with a fortified loft, which gave it a second function: refuge and defence. Inside, the tower has a room for hiding valuables, two loopholes and an access door. The Precista Church endured all the hardships of the times, being burned in 1711 by the Ottomans and destroyed in the Russo-Ottoman-Austrian wars of 1735-1739 and 1769-1774."
         },
         {
           "id": "cp2",
@@ -74,14 +91,26 @@
               "20"
             ],
             "correct": 0,
-            "points": 100
+            "points": 100,
+            "question_en": "How many wooden support pillars hold up the roof over the palace entrance facing the promenade?",
+            "options_en": [
+              "12",
+              "8",
+              "5",
+              "20"
+            ]
           },
           "next_clue": {
             "kind": "photo",
             "hint": "În plic era o poză veche cu o clădire școlară din portul Galațiului. Recunoști școala domnească?",
             "decoded": "PRIMA SCOALA PUBLICA",
-            "image": "../assets/images/hunts/pe-urmele-domnesti/cp2-out.jpg"
-          }
+            "image": "../assets/images/hunts/pe-urmele-domnesti/cp2-out.jpg",
+            "hint_en": "In the envelope was an old picture of a school building in the port of Galați. Do you recognise the princely school?"
+          },
+          "title_en": "Navigation Palace",
+          "intro_en": "The symbols led you to the port of Galați, where Cuza landed in 1859.",
+          "find_hint_en": "At the Navigation Palace, the group of investigators found an envelope with a picture of the first public school in Galați, where the thief Grozea had been a pupil as a child.",
+          "monument_en": "At the beginning of the 20th century, the Town Hall and the local community of Galați raised an imposing building to house the Romanian River Navigation (Navigația Fluvială Română). It was built between 1909 and 1912 to the plans of Petre Antonescu (a disciple of Ion Mincu). Today it is on the list of historic monuments (code GL-II-m-B-03064), under the name Galați River Station, Portului St. no. 34."
         },
         {
           "id": "cp3",
@@ -103,13 +132,25 @@
               "4 mai 2007"
             ],
             "correct": 1,
-            "points": 100
+            "points": 100,
+            "question_en": "On what date was the memorial plaque at the school entrance put up?",
+            "options_en": [
+              "3 January 1890",
+              "8 November 1997",
+              "24 October 1992",
+              "4 May 2007"
+            ]
           },
           "next_clue": {
             "kind": "translation",
             "hint": "Stânca Neagră, în greacă: „Mavromol”. Caută o biserică ce poartă acest nume.",
-            "decoded": "BISERICA MAVROMOL"
-          }
+            "decoded": "BISERICA MAVROMOL",
+            "hint_en": "Black Rock, in Greek: “Mavromol”. Look for a church that bears this name."
+          },
+          "title_en": "First Public School",
+          "intro_en": "The picture brought you to the first public school in Galați, founded in 1832 under Mihail Sturdza.",
+          "find_hint_en": "Arriving at the Public School, the treasure hunters found a chest hidden next to the thief's symbol. In the chest was a cross inscribed with “Black Rock” in Greek.",
+          "monument_en": "Middle School No. 24 “Sf. Arhangheli Mihail și Gavriil” (Holy Archangels Michael and Gabriel) was founded in 1832, in two cells of the monastery of the same name, under the name “Metoc”. The first national school organised according to the needs of the time was established in 1832 by order of the Iași School Board (Epitropia Școalelor) of 22 September 1832. It opened its classes on 8 November 1832 with 20 pupils; the first teachers were Toma Giușcă and Ion Vizzu. The main building, still standing today, was inaugurated on 16 April 1853."
         },
         {
           "id": "cp4",
@@ -131,14 +172,26 @@
               "2 pești"
             ],
             "correct": 0,
-            "points": 100
+            "points": 100,
+            "question_en": "Which animals are on the coat of arms over the church entrance?",
+            "options_en": [
+              "2 lions and a bison",
+              "A bald vulture",
+              "2 horses and a cross",
+              "2 fish"
+            ]
           },
           "next_clue": {
             "kind": "translation",
             "hint": "Steaua lui David și textul ebraic „ללכת לבית הכנסת” (a merge la sinagogă) te conduc clar la următorul obiectiv.",
             "decoded": "SINAGOGA GALATI",
-            "image": "../assets/images/hunts/pe-urmele-domnesti/cp4-out.jpg"
-          }
+            "image": "../assets/images/hunts/pe-urmele-domnesti/cp4-out.jpg",
+            "hint_en": "The Star of David and the Hebrew text “ללכת לבית הכנסת” (to go to the synagogue) clearly lead you to the next stop."
+          },
+          "title_en": "Mavromol Church",
+          "intro_en": "“Mavromol” means “Black Rock” in Greek, an allusion to the old foundations of the monastery.",
+          "find_hint_en": "In front of the Mavromol Monastery, at the gate bearing the coat of arms of Moldavia, the adventurers found an envelope with the next clue: a six-pointed star and a text in Hebrew.",
+          "monument_en": "The Mavromol Church in Galați is dedicated to the “Dormition of the Mother of God”. Construction was begun by Prince Gheorghe Duca (1678-1683) and completed in 1702 by his son, the voivode Constantin Duca. It has an undivided basilica plan, with two towers. Outside, the entrance is on the south side, through a door marked by a portal with the icon of the patron feast and heraldic symbols, the aurochs head and two lions. The present building dates from 1858-1861."
         },
         {
           "id": "cp5",
@@ -160,14 +213,26 @@
               "INRI"
             ],
             "correct": 0,
-            "points": 100
+            "points": 100,
+            "question_en": "What is written on the Synagogue (the main pediment)?",
+            "options_en": [
+              "Templul Soc. Meseriașilor",
+              "Sinagoga Galați",
+              "Templul Evreilor",
+              "INRI"
+            ]
           },
           "next_clue": {
             "kind": "photo",
             "hint": "Vederea ensângerată arată Strada Traian și o farmacie istorică, caută Casa Ținc.",
             "decoded": "CASA TINC",
-            "image": "../assets/images/hunts/pe-urmele-domnesti/cp5-out.jpg"
-          }
+            "image": "../assets/images/hunts/pe-urmele-domnesti/cp5-out.jpg",
+            "hint_en": "The bloodstained postcard shows Traian St. and a historic pharmacy: look for Ținc House."
+          },
+          "title_en": "Galați Synagogue (Temple of the Craftsmen)",
+          "intro_en": "The Jewish community of Galați was one of the largest in the region: in 1900 it numbered about 19,000 of the city's 95,000 inhabitants.",
+          "find_hint_en": "At the gate of the Temple, the group spotted a bloodstained postcard on the ground, an old picture of Traian St.",
+          "monument_en": "The building dates, according to some sources, from 1875, and according to others from 1896, and was built by the “Craftsmen's Society” (Societatea Meseriașilor). It withstood several earthquakes, and political upheavals too: during the Second World War it was a camp for Jewish prisoners. The temple's load-bearing structure had begun to show signs of deterioration, and in 2009 the Federation of Jewish Communities in Romania (FCER) decided to begin consolidation, work that was completed in 2014."
         },
         {
           "id": "cp6",
@@ -189,14 +254,26 @@
               "Carpe diem"
             ],
             "correct": 0,
-            "points": 100
+            "points": 100,
+            "question_en": "What is written on the façade of Ținc House?",
+            "options_en": [
+              "Farmacie",
+              "Mens sana in corpore sano",
+              "Drogherie",
+              "Carpe diem"
+            ]
           },
           "next_clue": {
             "kind": "binary",
             "hint": "Codul binar conține coordonate GPS în ASCII. Decodează-le și ai locația următoare.",
             "decoded": "CONSILIUL JUDETEAN GALATI",
-            "image": "../assets/images/hunts/pe-urmele-domnesti/cp6-out.jpg"
-          }
+            "image": "../assets/images/hunts/pe-urmele-domnesti/cp6-out.jpg",
+            "hint_en": "The binary code contains GPS coordinates in ASCII. Decode them and you have the next location."
+          },
+          "title_en": "Ținc House (former Ținc Pharmacy)",
+          "intro_en": "Constantin Ținc (b. 1857) was a Galați pharmacist and mayor of the city for 3 short terms: 1898, 1904 and 1914-1917.",
+          "find_hint_en": "In the attic of Ținc House, the searchers found another envelope, this time with a message written in binary code.",
+          "monument_en": "Constantin Ținc was born in Giurgiu in 1857. On 5 May 1899 he received permission to build the building on Traian-Codreanu-Spitalului St., to serve as a pharmacy. The architecture of the building shows Viennese influence, with rich floral decoration in stucco. Today it appears on the 2004 list of historic monuments of Galați County, at Eroilor St. no. 64. Restored between 1994 and 2006, the building was turned into the “Museum of Collections” (Muzeul Colecțiilor)."
         },
         {
           "id": "cp7",
@@ -217,13 +294,25 @@
               "Fluture"
             ],
             "correct": 0,
-            "points": 100
+            "points": 100,
+            "question_en": "What shape is the pond in the little park next to the County Council building?",
+            "options_en": [
+              "Fish",
+              "Circle",
+              "Rhombus",
+              "Butterfly"
+            ]
           },
           "next_clue": {
             "kind": "text",
             "hint": "Scândura era inscripționată cu numele unui imobil construit în anii '30, pe colț cu Vadul Carabuș.",
-            "decoded": "CASA STRATIA"
-          }
+            "decoded": "CASA STRATIA",
+            "hint_en": "The plank was inscribed with the name of a building put up in the 1930s, on the corner with Vadul Carabuș."
+          },
+          "title_en": "Galați County Council",
+          "intro_en": "The coordinates led you to the former House of Art, today the Galați County Council.",
+          "find_hint_en": "In the little park, under a bench, the searchers found the words written on a plank.",
+          "monument_en": "Eroilor St. no. 5, formerly Primăverii, Vasanski and Codreanu. In 1910, at no. 7 on Codreanu (later no. 5), Leon Herpen raised an imposing building. In 1936 it was sold to the Czechoslovak state to house its consulate, and after the occupation of the country by Nazi Germany the place became the German Consulate. In the communist period it was used as a guest house of the Romanian Communist Party (also called “Ceaușescu's House”). Since 2000 it has been the seat of the Galați County Council."
         },
         {
           "id": "cp8",
@@ -245,14 +334,26 @@
               "1902"
             ],
             "correct": 0,
-            "points": 100
+            "points": 100,
+            "question_en": "On A. Stratia House there is a coat of arms with the letters “SA”. What year appears beneath them?",
+            "options_en": [
+              "1935",
+              "1899",
+              "2001",
+              "1902"
+            ]
           },
           "next_clue": {
             "kind": "morse",
             "hint": "Codul Morse: --. .-. .- -. -.. / .... --- - . .-..",
             "decoded": "GRAND HOTEL",
-            "image": "../assets/images/hunts/pe-urmele-domnesti/cp8-out.jpg"
-          }
+            "image": "../assets/images/hunts/pe-urmele-domnesti/cp8-out.jpg",
+            "hint_en": "The Morse code: --. .-. .- -. -.. / .... --- - . .-.."
+          },
+          "title_en": "A. Stratia House",
+          "intro_en": "Alexandru Stratia built a house here in 1935, on the corner with Vadul Carabuș; it was nationalised in 1950.",
+          "find_hint_en": "At A. Stratia House, the searchers found, behind a brick in the wall, a note with a message in Morse code.",
+          "monument_en": "Here, at the former nos. 46 and 48, the brothers Marcu and Moritz Wecsler each owned a building in 1911. In 1934 Moritz sold his property to Alexandru Stratia, who in 1935 built a house here on the corner with Vadul Carabuș. Both buildings, Marcu's as well as Stratia's, passed into state ownership under Decree 92/1950."
         },
         {
           "id": "cp9",
@@ -274,13 +375,25 @@
               "Augustus"
             ],
             "correct": 2,
-            "points": 100
+            "points": 100,
+            "question_en": "Who is portrayed by the statue in the little park at the Grand Hotel?",
+            "options_en": [
+              "Julius Caesar",
+              "Marcus Aurelius",
+              "Trajan",
+              "Augustus"
+            ]
           },
           "next_clue": {
             "kind": "poem",
             "hint": "Strofa din «Luceafărul» de Mihai Eminescu te conduce la parcul cu numele lui.",
-            "decoded": "PARCUL EMINESCU"
-          }
+            "decoded": "PARCUL EMINESCU",
+            "hint_en": "The stanza from “Luceafărul” (The Evening Star) by Mihai Eminescu leads you to the park that bears his name."
+          },
+          "title_en": "Grand Hotel",
+          "intro_en": "The decoded Morse: GRAND HOTEL, once the heart of cosmopolitan life in Galați.",
+          "find_hint_en": "At the Grand Hotel, behind the statue in the little park, the following stanza was inscribed: “Cobori în jos, luceafăr blând, / Alunecând pe-o rază, / Pătrunde-n casă și în gând / Și viața-mi luminează!” (Come down, gentle evening star, / gliding on a ray, / enter my house and my mind / and light up my life!)",
+          "monument_en": "The building on Domnească St. (no. 38) dates from the beginning of the 20th century (1911-1912), raised on the initiative of the great landowner Elie (Ilie) Climi (Climis). The Grand Hotel is a building in composite style, with neoclassical and baroque decorative elements, and two bay windows placed symmetrically on either side of the main entrance. After the Second World War it housed the administration of the Communist Party, and after 1990 it became the seat of the Galați City Hall. Today it is on the list of historic monuments (code GL-II-m-B-03012)."
         },
         {
           "id": "cp10",
@@ -302,12 +415,27 @@
               "Un sandvici"
             ],
             "correct": 1,
-            "points": 100
+            "points": 100,
+            "question_en": "What is Veronica Micle holding in her hand?",
+            "options_en": [
+              "The crown",
+              "The torch",
+              "An apple",
+              "A sandwich"
+            ]
           },
-          "next_clue": null
+          "next_clue": null,
+          "title_en": "Eminescu Park, the Finale",
+          "intro_en": "The last stop. Here, in front of the poet's statue, the treasure is hidden.",
+          "find_hint_en": "In the park, at the base of the Eminescu statue, the prince's crown lay buried. Next to the Eminescu statue stands the statue of Veronica Micle.",
+          "monument_en": "Eminescu Park was laid out in 1880-1881, and in 1913 a series of planning and embellishment works were carried out, after which it was compared to English parks. It was made to resemble Ioanid Park in Bucharest. The works used Ulmeni stone, a lake, a rustic bridge over the lake, and a grotto with a waterfall. Today it is home to the first statue of Mihai Eminescu in Romania, sculpted by Frederic Storck."
         }
       ],
-      "cover": "../assets/images/hunts/pe-urmele-domnesti/cover.jpg"
+      "cover": "../assets/images/hunts/pe-urmele-domnesti/cover.jpg",
+      "title_en": "In the Prince's Footsteps",
+      "subtitle_en": "10 stops · ~2h · solo",
+      "description_en": "The adventure takes us back to the time of Alexandru Ioan Cuza. Galați was a modern, cosmopolitan, well-kept city, full of life. The calm of the Danube city is suddenly broken by a robbery. The crown of the future ruling prince has been stolen by a famous outlaw.",
+      "story_en": "On 1 January 1859, Alexandru Ioan Cuza, the future prince of Moldavia, enters Moldavia by landing in the port of Galați. On his way to be crowned prince of Moldavia in Iași, he brought with him hundreds of soldiers, the princess's dowry, chests of gold and the whole princely court. On one of the few nights spent in Galați, the prince's crown was stolen. At the scene, the thief had left a clue bearing a strange sign that seemed to be the signature of the famous outlaw Valeriu Grozea. The problem was that Cuza had hanged Grozea 10 years earlier. The prince promised one of his treasures to whoever brought the crown back."
     },
     {
       "id": "fantasmele-dunarii",
@@ -320,12 +448,16 @@
       "start": {
         "name": "Parcul Eminescu",
         "lat": 45.43614277229779,
-        "lon": 28.054557945408416
+        "lon": 28.054557945408416,
+        "name_en": "Eminescu Park"
       },
       "treasure": {
         "title": "Ametistul Vivianei",
         "location": "La baza unui dud din Grădina Publică",
-        "narrative": "În Grădina Publică găsești la baza unui copac o scorbură. Înăuntrul ei pulsează o lumină verde, slabă. Riști și bagi mâna în scorbură. Atingi un metal rece. Scoți pumnul încet și descoperi că ții în palmă ametistul Vivianei. Instinctele îți spun să sapi... Nu sapi foarte mult și dai de un craniu. Anunți autoritățile și câteva zile mai târziu afli că rămășițele nu erau ale Vivianei, dar printre săpături legiștii au găsit o scrisoare lăsată de aceasta. Pui toate indiciile cap la cap și afli că Viviana își înscenase moartea și fugise din țară sub identitatea Luciferianei, cu un copil din flori, iar rămășițele găsite aparțineau chiar vrăjitoarei, a cărei prezență te-a însoțit în toată această aventură."
+        "narrative": "În Grădina Publică găsești la baza unui copac o scorbură. Înăuntrul ei pulsează o lumină verde, slabă. Riști și bagi mâna în scorbură. Atingi un metal rece. Scoți pumnul încet și descoperi că ții în palmă ametistul Vivianei. Instinctele îți spun să sapi... Nu sapi foarte mult și dai de un craniu. Anunți autoritățile și câteva zile mai târziu afli că rămășițele nu erau ale Vivianei, dar printre săpături legiștii au găsit o scrisoare lăsată de aceasta. Pui toate indiciile cap la cap și afli că Viviana își înscenase moartea și fugise din țară sub identitatea Luciferianei, cu un copil din flori, iar rămășițele găsite aparțineau chiar vrăjitoarei, a cărei prezență te-a însoțit în toată această aventură.",
+        "title_en": "Viviana's amethyst",
+        "location_en": "At the base of a mulberry tree in the Public Garden",
+        "narrative_en": "In the Public Garden you find a hollow at the base of a tree. Inside it a faint green light pulses. You take the risk and put your hand into the hollow. You touch cold metal. You slowly draw out your fist and discover that you are holding Viviana's amethyst in your palm. Your instincts tell you to dig... You do not dig very far before you hit a skull. You alert the authorities and a few days later you learn that the remains were not Viviana's, but among the excavations the forensic experts found a letter she had left. You put all the clues together and learn that Viviana had staged her own death and fled the country under Luciferiana's identity, with a child born out of wedlock, and that the remains found belonged to the witch herself, whose presence had accompanied you throughout this adventure."
       },
       "checkpoints": [
         {
@@ -347,14 +479,26 @@
               "11"
             ],
             "correct": 1,
-            "points": 100
+            "points": 100,
+            "question_en": "How many steps are there at the entrance to the National Bank of Romania?",
+            "options_en": [
+              "12",
+              "6",
+              "8",
+              "11"
+            ]
           },
           "next_clue": {
             "kind": "mirrored-text",
             "hint": "Plicul găsit conține un text scris în oglindă: «poarta han turcesc».",
             "decoded": "POARTA HAN TURCESC",
-            "image": "../assets/images/hunts/fantasmele-dunarii/cp1-out.jpg"
-          }
+            "image": "../assets/images/hunts/fantasmele-dunarii/cp1-out.jpg",
+            "hint_en": "The envelope you found contains a text written in mirror writing: “poarta han turcesc” (Turkish inn gate)."
+          },
+          "title_en": "National Bank of Romania",
+          "intro_en": "After a few hours of intense searching, stuck to the window of an old building near the park you find a strange postcard showing Viviana and her husband standing in front of the National Bank, and beside them a strange figure.",
+          "find_hint_en": "Once at the National Bank, you start searching the bank's archives for clues about Viviana's affairs. You discover that the amethyst appears in an old register as being kept in a safe deposit box. The great-grandson arrives with the necessary papers and you open the box: the amethyst is no longer there, but you find the next clue.",
+          "monument_en": "A building erected between 1885 and 1886 to the plans of the French architect Louis Albert Galleron (the same who designed the head office of the National Bank in Bucharest, and the Athenaeum too). Eclectic style, fashionable in French architecture at the time. The branch had opened on 18 March 1881, but had operated in the Galeriu houses (Hotel Dacia)."
         },
         {
           "id": "cp2",
@@ -375,14 +519,26 @@
               "6"
             ],
             "correct": 1,
-            "points": 100
+            "points": 100,
+            "question_en": "How many turrets does the Inn Gate have?",
+            "options_en": [
+              "4",
+              "5",
+              "3",
+              "6"
+            ]
           },
           "next_clue": {
             "kind": "map",
             "hint": "Harta marchează cu un X clădirea de la nr. 38, pe traseul Daily-Parc Eminescu.",
             "decoded": "DISCIPOLII LUI PITAGORA",
-            "image": "../assets/images/hunts/fantasmele-dunarii/cp2-out.jpg"
-          }
+            "image": "../assets/images/hunts/fantasmele-dunarii/cp2-out.jpg",
+            "hint_en": "The map marks with an X the building at no. 38, on the Daily-Eminescu Park route."
+          },
+          "title_en": "Turkish Inn Gate",
+          "intro_en": "As you reach the Gate of the Turkish Inn, you sense a sulphurous smell in the air, and a dark mood comes over you, with a migraine starting at the back of your head. You feel watched, but you pay no attention and put it down to tiredness.",
+          "find_hint_en": "Among the ruins, in a hole in the wall, you notice a crumpled, weather-beaten sheet of paper. You pick it up, unfold it and find a map to the next clue: the route starts at the Turkish Inn, passes by Daily and Eminescu Park and reaches no. 38, Pythagoras' Disciples.",
+          "monument_en": "At Egalității St. no. 16, between two blocks of flats, stands what is left of the inn demolished in 1984 by the communist authorities. It is a monumental brick gate from the beginning of the 19th century. The inn was a complex of buildings, with the lodgings arranged along the two sides of the courtyard. The gate has an arched entrance with an archivolt, Ionic pilasters and floral ornaments. Building the new blocks in 1982-1984 required the demolition of the inn, leaving the gate isolated and decaying."
         },
         {
           "id": "cp3",
@@ -403,14 +559,26 @@
               "Paralelipiped"
             ],
             "correct": 1,
-            "points": 100
+            "points": 100,
+            "question_en": "What geometric shape is on the window of the building?",
+            "options_en": [
+              "Pentagon",
+              "Equilateral triangle",
+              "Circle",
+              "Cuboid"
+            ]
           },
           "next_clue": {
             "kind": "substitution",
             "hint": "Aplicând cheia de substituție, mesajul «Fxlxyjl Nvqlhlqt Vqrstchxls» devine «Palatul Școlilor Comerciale».",
             "decoded": "PALATUL SCOLILOR COMERCIALE",
-            "image": "../assets/images/hunts/fantasmele-dunarii/cp3-out.jpg"
-          }
+            "image": "../assets/images/hunts/fantasmele-dunarii/cp3-out.jpg",
+            "hint_en": "Applying the substitution key, the message “Fxlxyjl Nvqlhlqt Vqrstchxls” becomes “Palatul Școlilor Comerciale” (Palace of Commercial Schools)."
+          },
+          "title_en": "“Pythagoras' Disciples” Headquarters",
+          "intro_en": "The former club of the Galați Freemasons, the “Pythagoras' Disciples” headquarters from the second half of the 19th century.",
+          "find_hint_en": "In the Masonic headquarters you find in the archives a list of members of the Galați lodge. Among Aristide Serfioti and Titu Maiorescu you also find Viviana's name. Below her name the page is torn, but between the next two pages you find a folded clue: a substitution cipher “Fxlxyjl Nvqlhlqt Vqrstchxls” and a code key (the alphabet ABCDEFGH...XYZ → XCVISPBDHAWLROQFKTNYJZEUMG).",
+          "monument_en": "Among the members of the society we find Aristide Serfioti, owner of parts of the Barboși and Calica estates (Covurlui). “Pythagoras' Disciples” is the only lodge whose statute, signed by Prince Cuza himself, is still kept in its original form at the County Library in Galați. In this statute, the Prince makes a point of personally thanking Dr Aristide Serfioti for the initiative of setting up a Philanthropic Committee, on the basis of which the “Pythagoras' Disciples” Lodge was later founded."
         },
         {
           "id": "cp4",
@@ -431,14 +599,26 @@
               "19"
             ],
             "correct": 0,
-            "points": 100
+            "points": 100,
+            "question_en": "How many windows does the north side of the Palace have?",
+            "options_en": [
+              "88",
+              "93",
+              "101",
+              "19"
+            ]
           },
           "next_clue": {
             "kind": "photo",
             "hint": "Poza identifică pe G. Bâzgan, caută casa lui pe str. Domnească 107.",
             "decoded": "CASA G BAZGAN",
-            "image": "../assets/images/hunts/fantasmele-dunarii/cp4-out.jpg"
-          }
+            "image": "../assets/images/hunts/fantasmele-dunarii/cp4-out.jpg",
+            "hint_en": "The picture identifies G. Bâzgan: look for his house at Domnească St. no. 107."
+          },
+          "title_en": "Palace of Commercial Schools",
+          "intro_en": "A building raised for the first commercial school in the country (1864), at Gării St. nos. 63-65.",
+          "find_hint_en": "Searching the basement of the Faculty, you learn that Viviana studied here, at the Girls' Commercial High School. You also find a picture of her classmates; highlighted are Viviana and her classmate Grigore Bâzgan. Beside them, a strange shadow appears once again.",
+          "monument_en": "The building went up in stages: 1922-1927 (the boys' wing, the north wing, Gării St./Lascăr Catargiu St.) and 1927-1933 (the girls' wing, the west wing, Dr. Carnabel St./Spitalului St.). Architects: Guido P. Marion and A. Romano. 90 rooms in all, the two wings linked by a grand 300-seat amphitheatre. The Commercial High School operated here until 1953, followed by the Faculty of Food Chemistry. Today the building belongs to the Dunărea de Jos University and is in an advanced state of decay."
         },
         {
           "id": "cp5",
@@ -459,14 +639,26 @@
               "Floare"
             ],
             "correct": 1,
-            "points": 100
+            "points": 100,
+            "question_en": "What is coiled around the staff of Asclepius?",
+            "options_en": [
+              "A rope",
+              "A snake",
+              "A branch",
+              "A flower"
+            ]
           },
           "next_clue": {
             "kind": "portrait",
             "hint": "Portretul cu semnătura «V.A. Urechia» te conduce la Palatul Comisiei Europene a Dunării, astăzi Biblioteca V.A. Urechia.",
             "decoded": "PALATUL CED URECHIA",
-            "image": "../assets/images/hunts/fantasmele-dunarii/cp5-out.jpg"
-          }
+            "image": "../assets/images/hunts/fantasmele-dunarii/cp5-out.jpg",
+            "hint_en": "The portrait with the signature “V.A. Urechia” leads you to the Palace of the European Commission of the Danube, today the V.A. Urechia Library."
+          },
+          "title_en": "G. Bâzgan House",
+          "intro_en": "Domnească St. no. 107, the house of the physician Grigore Bâzgan, the first house in the city with central heating.",
+          "find_hint_en": "When you reach Bâzgan's house, in one of the windows you seem to glimpse a ghostly face out of the corner of your eye. You look more closely and see, stuck in the window frame, a small card with the portrait of V.A. Urechia.",
+          "monument_en": "On 3 April 1933, Dr Grigore Bâzgan had the deed of sale for the plot on Domnească St. authenticated at the Covurlui Court. On this plot the physician built, in 1933-1934, a house in which he lived until 1943. The architect I. Giurgea and the Italian builder G. Cometto chose a modern style (Art Deco). The house is distinguished by a medallion bas-relief of Asclepius (Aesculapius) and his staff. It was the first house in the city with central heating. Nationalised under Decree 92/1950, it was claimed back, returned to its owners and is now up for sale."
         },
         {
           "id": "cp6",
@@ -487,14 +679,26 @@
               "1992"
             ],
             "correct": 2,
-            "points": 100
+            "points": 100,
+            "question_en": "In the library courtyard, on the right-hand side, there is a wall with drawings. What number is on the middle drawing?",
+            "options_en": [
+              "3567",
+              "24",
+              "130",
+              "1992"
+            ]
           },
           "next_clue": {
             "kind": "drawing",
             "hint": "Desenul cu castel și semnătura «Viviana» te trimite la Casa Robescu, singurul „palat” din oraș construit ca o vilă-castel de Ion Mincu.",
             "decoded": "CASA ROBESCU",
-            "image": "../assets/images/hunts/fantasmele-dunarii/cp6-out.jpg"
-          }
+            "image": "../assets/images/hunts/fantasmele-dunarii/cp6-out.jpg",
+            "hint_en": "The drawing with a castle and the signature “Viviana” sends you to Robescu House, the only “palace” in the city built as a castle-villa by Ion Mincu."
+          },
+          "title_en": "Palace of the European Commission of the Danube (V.A. Urechia)",
+          "intro_en": "The old headquarters of the European Commission of the Danube, the first European supranational organisation (1856), today the V.A. Urechia Library.",
+          "find_hint_en": "Inside the library you look for details about Viviana. A few seconds before giving up, you remember the great-grandson told you that Viviana liked to visit a gentleman named Robescu often. You search the archives under the letter R and discover a drawing, scribbled as if by a child: a castle.",
+          "monument_en": "The European Commission of the Danube was set up in Galați on 4 November 1856 to regulate navigation on the Danube. Members: Chevalier Becke (Austria), Edouard Enghelhard (France), John Stokes (England), Bitter (Prussia), Baron de Offenberg (the Tsarist Empire), the Marquis d'Aste (Sardinia), Omer Pasha (the Ottoman Empire). The Commission's work continued until 1948. Its own headquarters were acquired in 1893, with final acceptance in 1896, built by the Romanian Society for Construction and Public Works. During the First World War, in 1917, the palace was bombed. Rebuilt in 1922-1923. Today it houses the V.A. Urechia Library."
         },
         {
           "id": "cp7",
@@ -515,14 +719,26 @@
               "A"
             ],
             "correct": 0,
-            "points": 100
+            "points": 100,
+            "question_en": "What letter is on the fence around the building?",
+            "options_en": [
+              "X",
+              "P",
+              "C",
+              "A"
+            ]
           },
           "next_clue": {
             "kind": "anagram",
             "hint": "Anagrama «INERG» rearanjată dă «NEGRI», Casa Negri din strada Mihai Bravu 46.",
             "decoded": "CASA NEGRI",
-            "image": "../assets/images/hunts/fantasmele-dunarii/cp7-out.jpg"
-          }
+            "image": "../assets/images/hunts/fantasmele-dunarii/cp7-out.jpg",
+            "hint_en": "The anagram “INERG” rearranged gives “NEGRI”: Negri House at Mihai Bravu St. no. 46."
+          },
+          "title_en": "Robescu House",
+          "intro_en": "Mihai Bravu St. no. 28. An imposing villa-palace, designed by the architect Ion Mincu in 1896-1897.",
+          "find_hint_en": "At the Children's Palace you decide to climb up to the attic, where old furniture is stored. The light barely filters through the dusty windows. You switch on your torch; the light flickers for a few seconds, then goes out. To your right, out of the corner of your eye, you see a shadow and hear a loud roar. On an old cupboard the light was falling squarely on a drawer. You open the drawer and from under it drops a postcard with an anagram: “Casa INERG”.",
+          "monument_en": "G.C. Robescu, doctor of law from the faculty in Brussels, was chief prosecutor at the Galați court and mayor (February 1891-August 1892). Robescu House, historic monument (code GL-II-m-A-03058), Mihai Bravu St. no. 28. Built in 1896-1897, closely related to “Casa Lahovary” and “Bufetul” in Bucharest. Ornamentation in polychrome glazed ceramics with motifs from old Romanian art. 460 m² built area, 41 rooms, two verandas with carved wooden posts. Since 1989, the “Children's Palace”."
         },
         {
           "id": "cp8",
@@ -543,14 +759,26 @@
               "150 ani de la domnia lui Cuza"
             ],
             "correct": 0,
-            "points": 100
+            "points": 100,
+            "question_en": "On the house there is a plaque placed there to mark:",
+            "options_en": [
+              "120 years since the 1848 revolution",
+              "100 years since the union of the principalities",
+              "30 years since the revolution",
+              "150 years since Cuza's reign"
+            ]
           },
           "next_clue": {
             "kind": "ghost-message",
             "hint": "Mesajul fantomatic pe geamul aburit: «Notre Dame de Sion».",
             "decoded": "INSTITUTUL NOTRE DAME DE SION",
-            "image": "../assets/images/hunts/fantasmele-dunarii/cp8-out.jpg"
-          }
+            "image": "../assets/images/hunts/fantasmele-dunarii/cp8-out.jpg",
+            "hint_en": "The ghostly message on the misted window: “Notre Dame de Sion”."
+          },
+          "title_en": "Negri House",
+          "intro_en": "Costache Negri's house at Mihai Bravu St. no. 46, today the Chamber of Commerce and Industry.",
+          "find_hint_en": "You have reached Negri House. A storm with lightning and thunder has broken out. In the courtyard you find an old shed with a shabby window through which you can see a dim light and movement. You approach; the door is jammed, and through the window you see only shadows. You decide to force the frame, and the window opens. The light inside goes out, a draught knocks you off your feet, the rain stops, the window stays misted over, and on it is written “Notre Dame de Sion”.",
+          "monument_en": "Costache Negri (1812-1876), participant in the 1848 revolution, pârcălab (district governor) of Covurlui county (1851-1853), trustee of the Sf. Spiridon hospital in Galați. Member of the ad hoc Divan in Iași (1857) together with Alexandru Ioan Cuza. Negri was a candidate for the throne of Moldavia, but Cuza was preferred. On 24 January 1859, Costache Negri was part of the delegation that informed the sultan of Cuza's election. The house appears on the list of historic monuments (code GL-II-m-B-03062), built at the end of the 19th century. On the site of the old house the “Sfântul Apostol Andrei” (Saint Andrew the Apostle) Seminary was inaugurated in 1924."
         },
         {
           "id": "cp9",
@@ -571,14 +799,26 @@
               "I.C. Brătianu"
             ],
             "correct": 0,
-            "points": 100
+            "points": 100,
+            "question_en": "Whose bust stands at the entrance to the Faculty of Law?",
+            "options_en": [
+              "Mihail Kogălniceanu",
+              "Alexandru Ioan Cuza",
+              "Costache Negri",
+              "I.C. Brătianu"
+            ]
           },
           "next_clue": {
             "kind": "map",
             "hint": "Harta arată drumul către Grădina Publică, lângă Palatul Episcopal.",
             "decoded": "GRADINA PUBLICA",
-            "image": "../assets/images/hunts/fantasmele-dunarii/cp9-out.jpg"
-          }
+            "image": "../assets/images/hunts/fantasmele-dunarii/cp9-out.jpg",
+            "hint_en": "The map shows the way to the Public Garden, next to the Episcopal Palace."
+          },
+          "title_en": "Notre Dame de Sion Institute",
+          "intro_en": "Domnească St. no. 111, a former Catholic institute for girls (1867), today the Faculty of Mechanical Engineering.",
+          "find_hint_en": "In the corridors of the building a loud, continuous roar can be heard, and the lights pointed in one direction. At the end of a dead-end corridor you see a painting vibrating on the wall. You lift the painting and underneath it you find a new map, a plan with an X marked: “Mă găsești aici!” (You'll find me here!) and below it “Palatul Episcopal” (Episcopal Palace). The route starts from the Notre Dame area and ends at the Public Garden.",
+          "monument_en": "The “Notre Dame de Sion” Institute was founded on 24 October 1867 by the congregation of Catholic nuns Nôtre-Dame-de-Sion. It had four divisions: boarding school, half-boarding, day school and the work school. In 1869 a free denominational school and a resident orphanage were added. At the beginning of 1870 the institute had 40 pupils, seven years later 200 pupils, and in 1889/90, 481 pupils. Today it is the Faculty of Mechanical Engineering (code GL-II-m-B-03034), Domnească St. no. 111."
         },
         {
           "id": "cp10",
@@ -599,12 +839,27 @@
               "Plop"
             ],
             "correct": 0,
-            "points": 100
+            "points": 100,
+            "question_en": "Which species of tree held the amethyst?",
+            "options_en": [
+              "Mulberry",
+              "Oak",
+              "Birch",
+              "Poplar"
+            ]
           },
-          "next_clue": null
+          "next_clue": null,
+          "title_en": "Public Garden, the Finale",
+          "intro_en": "The last stop. In the Public Garden lies hidden the amethyst, and the answer to Viviana's disappearance.",
+          "find_hint_en": "In the Public Garden you find a hollow at the base of a tree. Inside it a faint green light pulses. You take the risk and put your hand into the hollow. You touch cold metal. You slowly draw out your fist and discover that you are holding Viviana's amethyst in your palm. Your instincts tell you to dig...",
+          "monument_en": "It bears the name Public Garden because it dates from the times when that was what parks in the country's large cities were called, in 1846. It was reshaped as an English park, developed over time through the care of the great men who stood at the helm of the town. The present fountain was built during the communist regime in place of a basin similar to the one in Cișmigiu Park in Bucharest."
         }
       ],
-      "cover": "../assets/images/hunts/fantasmele-dunarii/cover.jpg"
+      "cover": "../assets/images/hunts/fantasmele-dunarii/cover.jpg",
+      "title_en": "Phantoms of the Danube",
+      "subtitle_en": "10 stops · ~2h · solo",
+      "description_en": "An old Galați legend says that once a year, all over the Danube city, you can see the lost souls of those who died and never found peace. You are a private detective, hired by Viviana's great-grandson to find the famous amethyst and to unravel what happened to his ancestor.",
+      "story_en": "The source of the paranormal energy is the Amethyst of the witch Luciferiana. The amethyst had been a gift from the witch Luciferiana to the lady Viviana, wife of a rich Galați banker. Wagging tongues say Luciferiana was jealous of Viviana's beauty. Viviana was last seen alive in Eminescu Park, alongside Luciferiana, the witch who is said to have left the country that very evening. The police have not found Viviana's remains to this day, and people whisper on street corners that in truth something unholy was afoot."
     },
     {
       "id": "spioni-si-sfinti",
@@ -617,12 +872,16 @@
       "start": {
         "name": "Foișor Faleză",
         "lat": 45.4267,
-        "lon": 28.042
+        "lon": 28.042,
+        "name_en": "Promenade Pavilion"
       },
       "treasure": {
         "title": "Schitele și planurile armamentului",
         "location": "Pe o bancă lângă Foișor",
-        "narrative": "Pe o bancă lângă foișor observi un bărbat îmbrăcat exact ca mesagerul pe care îl căutai. Nu pare grăbit deloc, fumează relaxat și hrănește câțiva porumbei. Când ajungi în dreptul lui, ridică privirea din pământ și zâmbește deloc surprins. Îți spune că tot traseul a fost un test pentru a descoperi dacă echipa lui de informatori poate avea încredere în tine. În urma lui lasă un plic sigilat, schițele și planurile armamentului. Trimiti către superiorul tău și primești apoi o înștiințare că eforturile tale au salvat milioane de vieți. Felicitări pentru o misiune îndeplinită! Maria Vera Rosenberg, numele dat la naștere Verei Atkins..."
+        "narrative": "Pe o bancă lângă foișor observi un bărbat îmbrăcat exact ca mesagerul pe care îl căutai. Nu pare grăbit deloc, fumează relaxat și hrănește câțiva porumbei. Când ajungi în dreptul lui, ridică privirea din pământ și zâmbește deloc surprins. Îți spune că tot traseul a fost un test pentru a descoperi dacă echipa lui de informatori poate avea încredere în tine. În urma lui lasă un plic sigilat, schițele și planurile armamentului. Trimiti către superiorul tău și primești apoi o înștiințare că eforturile tale au salvat milioane de vieți. Felicitări pentru o misiune îndeplinită! Maria Vera Rosenberg, numele dat la naștere Verei Atkins...",
+        "title_en": "The sketches and plans of the weapon",
+        "location_en": "On a bench next to the Pavilion",
+        "narrative_en": "On a bench next to the pavilion you notice a man dressed exactly like the messenger you were looking for. He does not seem in a hurry at all; he is smoking calmly and feeding a few pigeons. When you reach him, he looks up from the ground and smiles, not at all surprised. He tells you the whole route was a test to find out whether his team of informers could trust you. He leaves behind a sealed envelope: the sketches and plans of the weapon. You send it to your superior and then receive word that your efforts have saved millions of lives. Congratulations on a mission accomplished! Maria Vera Rosenberg, the name Vera Atkins was given at birth..."
       },
       "checkpoints": [
         {
@@ -644,19 +903,31 @@
               "Lupu Gheorghe"
             ],
             "correct": 1,
-            "points": 100
+            "points": 100,
+            "question_en": "What is the name of the 12th hero on the monument?",
+            "options_en": [
+              "Micu Apostol",
+              "Mucuțu Mihail",
+              "Căpățână Apostol",
+              "Lupu Gheorghe"
+            ]
           },
           "next_clue": {
             "kind": "polybius",
             "hint": "Decodează 23 43 33 54 23 51 33 44 / 24 51 22 42 23 51 33 44 / 11 / 34 42 24 51 44 cu cheia 5×5.",
-            "decoded": "MONUMENT PROGRESUL VIP 2000"
+            "decoded": "MONUMENT PROGRESUL VIP 2000",
+            "hint_en": "Decode 23 43 33 54 23 51 33 44 / 24 51 22 42 23 51 33 44 / 11 / 34 42 24 51 44 with the 5×5 key."
           },
           "clue": {
             "kind": "image",
             "hint": "",
             "decoded": "",
             "image": "../assets/images/hunts/spioni-si-sfinti/cp1-in.jpg"
-          }
+          },
+          "title_en": "“11 Siret Regiment” Monument",
+          "intro_en": "On the promenade, glancing over your shoulder and suspecting every passer-by armed with popcorn, as you reach the pavilion area a child comes up to you as if they had always known you. They drop a note on your shoe: “I know why you came to Galați. It's too dangerous to talk here. Follow the clue on the back. I'm dressed in black and wearing a brown hat”.",
+          "find_hint_en": "On the back you find a code with a 5×5 key (1=A,3=C/K,4=D / 22=G,24=I / 31=L,33=N,35=P / 42=S,43=T / 51=V, 55=Z) and a string: 23 43 33 54 23 51 33 44 / 24 51 22 42 23 51 33 44 / 11 / 34 42 24 51 44.",
+          "monument_en": "A monument raised by public subscription around 1915 to mark the Romanian-Bulgarian war of 1913, probably the strangest military conflict our country has ever been involved in, given that we crossed half of Bulgaria's territory and came within a step of occupying Sofia without firing a shot. During the hostilities, about 2,000 soldiers nevertheless died, none of them killed by the enemy, but by cholera."
         },
         {
           "id": "cp2",
@@ -677,14 +948,26 @@
               "O coasă"
             ],
             "correct": 1,
-            "points": 100
+            "points": 100,
+            "question_en": "On one side of the monument there are 2 comrades. One has his arm over the other's shoulder. What is the other holding?",
+            "options_en": [
+              "The hammer and sickle",
+              "Ears of wheat",
+              "A book",
+              "A scythe"
+            ]
           },
           "next_clue": {
             "kind": "icon-poem",
             "hint": "Iconița sfinților 3 Ierarhi + poemul «E palat sau ce e oare? Că o vezi din depărtare, te cheamă la închinare glas de clopot până-n zare» indică Biserica Sf. Trei Ierarhi (Mazepa).",
             "decoded": "BISERICA SF TREI IERARHI",
-            "image": "../assets/images/hunts/spioni-si-sfinti/cp2-out.jpg"
-          }
+            "image": "../assets/images/hunts/spioni-si-sfinti/cp2-out.jpg",
+            "hint_en": "The icon of the Three Holy Hierarchs + the poem “Is it a palace, or what can it be? For you see it from afar, and a bell's voice calls you to prayer as far as the horizon” point to the Holy Three Hierarchs Church (Mazepa)."
+          },
+          "title_en": "The Progress Monument (Disco VIP 2000)",
+          "intro_en": "Pressed for time and constantly on alert, you reach the monument indicated. There is a foreboding silence. You are standing in front of the former Țiglina cinema (now Disco VIP 2000).",
+          "find_hint_en": "On one of the cinema steps you notice a sheet of paper gleaming in the sunlight. It seems to have been printed recently; the ink still stains your finger. You bring the sheet closer to your eyes and realise it is stained with blood. Underneath, a small icon of the Three Holy Hierarchs and an envelope with a poem.",
+          "monument_en": "“Progresul” (Progress) is a monument placed in front of the former “Țiglina” cinema (now Disco VIP 2000). It was raised in 1966 by the sculptor Peter Balogh (b. 1920), conceived as a huge column rising vertically, its sides clad in travertine. The monument symbolically expresses the development that the city and county of Galați experienced in every area of economic and socio-cultural life after the Second World War."
         },
         {
           "id": "cp3",
@@ -705,14 +988,26 @@
               "2"
             ],
             "correct": 1,
-            "points": 100
+            "points": 100,
+            "question_en": "How many crosses are there on the roofs in the churchyard?",
+            "options_en": [
+              "3",
+              "4",
+              "1",
+              "2"
+            ]
           },
           "next_clue": {
             "kind": "wordsearch",
             "hint": "În grilajul de litere găsești cuvântul „BISERICA” și apoi „GREACA”.",
             "decoded": "BISERICA GREACA",
-            "image": "../assets/images/hunts/spioni-si-sfinti/cp3-out.jpg"
-          }
+            "image": "../assets/images/hunts/spioni-si-sfinti/cp3-out.jpg",
+            "hint_en": "In the letter grid you find the word “BISERICA” and then “GREACA” (Greek church)."
+          },
+          "title_en": "Holy Three Hierarchs Church (Mazepa II)",
+          "intro_en": "The church in Mazepa II, the site of a legend: Hetman Mazepa was buried here after the battle of Poltava (1709). Today it is the Holy Three Hierarchs Church.",
+          "find_hint_en": "You are interrupted by some children running past and jumping over the manholes. You glance quickly left and right, roll up your sleeves and jump over the fence too. Just as you put your hand on the metal slat, you feel a crumpled piece of paper stuffed there. You discover a torn piece of newspaper with a grid of letters hiding words: BISERICA, GREACA, ROSU etc. (church, Greek, red).",
+          "monument_en": "The church in Mazepa II was built between 1867 and 1871, in this former fishermen's quarter, on an older site. The church's foundation inscription bears witness that it was first consecrated on 28 September 1886, by Bishop Iosif Gheorghian of the Lower Danube. Completion dragged on for many years: in 1905 the iconostasis and the first oil painting were made. In 1911 the bell tower was raised."
         },
         {
           "id": "cp4",
@@ -733,14 +1028,26 @@
               "Eroilor Revoluției din 1989"
             ],
             "correct": 1,
-            "points": 100
+            "points": 100,
+            "question_en": "In whose memory is the marble plaque on the church dedicated?",
+            "options_en": [
+              "The heroes who fell in the First World War",
+              "The 15 heroes of the Greek revolution",
+              "The 12 apostles",
+              "The heroes of the 1989 Revolution"
+            ]
           },
           "next_clue": {
             "kind": "pigpen",
             "hint": "Cifrul pigpen decodat dă «BISERICA ARMENEASCA».",
             "decoded": "BISERICA ARMENEASCA",
-            "image": "../assets/images/hunts/spioni-si-sfinti/cp4-out.jpg"
-          }
+            "image": "../assets/images/hunts/spioni-si-sfinti/cp4-out.jpg",
+            "hint_en": "The decoded pigpen cipher gives “BISERICA ARMENEASCA” (Armenian church)."
+          },
+          "title_en": "Greek Church",
+          "intro_en": "The Greek Church dedicated to the “Transfiguration”, consecrated in 1872, partly destroyed in the 1940 earthquake.",
+          "find_hint_en": "An agitated priest is trying to keep himself busy in the courtyard. He presses a small cross into your hand and a crumpled sheet with a pigpen cipher (or “freemason cipher”).",
+          "monument_en": "On 6 August 1866 the foundation stone of the church dedicated to the “Transfiguration” was laid, and the consecration was performed on 17 September 1872 by Bishop Melchisedec, together with Archimandrite Eughenie Xiropotamo. The church has the form of an inscribed cross with a tower and on its west side two bell towers (the two towers here fell in the earthquake of November 1940). The painting was done by the painter Papadopoulos of Adrianople. On the iconostasis are large icons depicting the Holy Virgin Mary with the Child, the Resurrection of the Lord, St Gerasimos, St Sophia, St Gregory and St Basil the Great."
         },
         {
           "id": "cp5",
@@ -761,14 +1068,26 @@
               "Un ochi într-un triunghi"
             ],
             "correct": 1,
-            "points": 100
+            "points": 100,
+            "question_en": "On the east side of the church there is a sculpture with 2 angels standing next to ...?",
+            "options_en": [
+              "A cross",
+              "A chalice holding Jesus",
+              "A table",
+              "An eye in a triangle"
+            ]
           },
           "next_clue": {
             "kind": "satellite-coords",
             "hint": "Coordonatele 45.43120, 28.05718 marchează casa lui Ovid S. Crohmălniceanu pe strada Portului 3.",
             "decoded": "CASA O CROHMALNICEANU",
-            "image": "../assets/images/hunts/spioni-si-sfinti/cp5-out.jpg"
-          }
+            "image": "../assets/images/hunts/spioni-si-sfinti/cp5-out.jpg",
+            "hint_en": "The coordinates 45.43120, 28.05718 mark the house of Ovid S. Crohmălniceanu at Portului St. no. 3."
+          },
+          "title_en": "Armenian Church",
+          "intro_en": "The Armenian church of Galați, saved from demolition under communism only by the brave intervention of His Eminence Dirayr Mardichian.",
+          "find_hint_en": "Frustrated, you think of giving up. You hear a whistle from across the street. You see the figure in a hat. Before disappearing, the figure throws down an envelope with a satellite photo and the coordinates 45.43120, 28.05718.",
+          "monument_en": "Construction of the church began on 15 May 1858, the foundation stone being laid with full ceremony by Archbishop Sarchis of Adrianople, assisted by the parish priest Der Minas. The church was built by the German architect Hermann Masche and cost 1,175 gold coins. The painting depicting the apostles Peter and Paul, the Mother of God and John the Baptist is by Paul Aburel. In the communist period demolition was proposed for the construction of the Mazepa district. Restored in 2007-2008 exclusively with funds from the Armenian community of Galați (~80 members)."
         },
         {
           "id": "cp6",
@@ -789,14 +1108,26 @@
               "crem"
             ],
             "correct": 1,
-            "points": 100
+            "points": 100,
+            "question_en": "What colour is the plaque on the house where Ovid S. Crohmălniceanu is commemorated?",
+            "options_en": [
+              "brown",
+              "white",
+              "silver",
+              "cream"
+            ]
           },
           "next_clue": {
             "kind": "anagram-words",
             "hint": "«cim ludiz» rearanjat dă «zid mic», iar 2 căluți de mare și sticla pe un zid evocă Zidul Mic de pe falezeă.",
             "decoded": "ZIDUL MIC",
-            "image": "../assets/images/hunts/spioni-si-sfinti/cp6-out.jpg"
-          }
+            "image": "../assets/images/hunts/spioni-si-sfinti/cp6-out.jpg",
+            "hint_en": "“cim ludiz” rearranged gives “zid mic” (small wall), and the 2 sea horses and the bottle on a wall evoke the Small Wall on the promenade."
+          },
+          "title_en": "O. Crohmălniceanu House",
+          "intro_en": "The house where Ovid S. Crohmălniceanu, an important literary critic and historian, lived. Portului St. no. 3 (formerly Colonel Boyle St.).",
+          "find_hint_en": "You look at the letterbox and see the name Colin Gubbins written on it. You breathe a sigh of relief and knock at the door; nobody answers. Skilfully, you manage to pick the lock without anyone seeing you. Inside it still smells of cigarette smoke, a sign that someone has been there recently. On the floor you find a sheet of paper with a children's book drawn on it: 2 sea horses, a water bottle on a wall and the words “cim ludiz”.",
+          "monument_en": "A rather chic little house belonging to the family of Mrs Viorica Ranghilov... Similar to other old houses of the interwar period: simple, with one storey and a wrought-iron balcony. It is the house where Ovid S. Crohmălniceanu, an important literary critic and historian, lived. “Crohmălniceanu” is in fact the pen name suggested to Moise Cohn of Galați by a friend, the translator Iosif Mătăsaru, and seems to come from the Moldavian “crohmal” or “crohmală”, meaning starch, but “Krochmal” was also “the name of an important line of Jewish scholars”."
         },
         {
           "id": "cp7",
@@ -817,14 +1148,26 @@
               "50"
             ],
             "correct": 1,
-            "points": 100
+            "points": 100,
+            "question_en": "How many steps do you climb to the #cuapelecurate wall?",
+            "options_en": [
+              "45",
+              "64",
+              "90",
+              "50"
+            ]
           },
           "next_clue": {
             "kind": "symbol",
             "hint": "Soarele cu raze sugerează mitul lui Icar, caută Monumentul Icar pe falezeă.",
             "decoded": "MONUMENTUL ICAR",
-            "image": "../assets/images/hunts/spioni-si-sfinti/cp7-out.jpg"
-          }
+            "image": "../assets/images/hunts/spioni-si-sfinti/cp7-out.jpg",
+            "hint_en": "The sun with rays suggests the myth of Icarus: look for the Icarus Monument on the promenade."
+          },
+          "title_en": "Small Wall (Lower Promenade)",
+          "intro_en": "The Galați promenade evolved under the influence of natural factors, its steep slopes eroded by water.",
+          "find_hint_en": "From the small wall you notice some metal sculptures that still seem to be under construction. Just as you are about to cross, a ball of paper dropped from above hits you on the head. You unfold it and see the next symbol: a sun with 8 rays (Icarus).",
+          "monument_en": "Over the last few centuries the promenade evolved under the influence of natural factors, its steep slopes eroded by rainwater or groundwater. Material brought from the Steelworks (loess) was used to build the embankment that covered the steep bank, the new slope approaching 60%. The promenade was consolidated on two levels: on the upper promenade a traffic artery was built (Bulevardul Marii Uniri), and in the places where the ravines had been, the Botanical Garden, Viva Park and the Pescărul Restaurant were laid out."
         },
         {
           "id": "cp8",
@@ -845,14 +1188,26 @@
               "Gravat în piatră"
             ],
             "correct": 1,
-            "points": 100
+            "points": 100,
+            "question_en": "How is the message “ICAR Olteanu.Stanca.Aurel 1977” written on the Icarus Monument?",
+            "options_en": [
+              "On a white plaque",
+              "In welding",
+              "On a marble plaque",
+              "Engraved in stone"
+            ]
           },
           "next_clue": {
             "kind": "riddle-pair",
             "hint": "Cele două ghicitori, fruct și soare, te trimit la „Fructul Soarelui”.",
             "decoded": "FRUCTUL SOARELUI",
-            "image": "../assets/images/hunts/spioni-si-sfinti/cp8-out.jpg"
-          }
+            "image": "../assets/images/hunts/spioni-si-sfinti/cp8-out.jpg",
+            "hint_en": "The two riddles, fruit and sun, send you to the “Fruit of the Sun”."
+          },
+          "title_en": "Icarus Monument",
+          "intro_en": "A metal sculpture on the promenade, Icarus, the symbol of man wanting to go beyond his limits.",
+          "find_hint_en": "At Icarus you find a crowd of people admiring the sculpture. A woman breaks away from the crowd and heads towards you. With a worried look, she tells you “not much further now” and hands you a sheet with two riddles: “let me tell you a riddle about something to eat: raw or cooked, it is eaten as dessert, everyone wants it because it is full of vitamins” and “running uphill and running downhill, a chariot of embers with a flower's eye”.",
+          "monument_en": "“Icar” (Icarus) is one of the sculptures created at the metal sculpture camp in 1977 by the artist Olteanu Stîncă Aurel. Icarus is known as the son of Daedalus, with whom he created the labyrinth of Crete. The sculpture was made to fulfil one of mankind's greatest wishes: to fly. Icarus is the symbol of man wanting to go beyond his own limits, but haste and excessive zeal make him fail on the way to fulfilling his dreams."
         },
         {
           "id": "cp9",
@@ -873,14 +1228,26 @@
               "9"
             ],
             "correct": 1,
-            "points": 100
+            "points": 100,
+            "question_en": "How many blades does the Fruit of the Sun have?",
+            "options_en": [
+              "7",
+              "8",
+              "6",
+              "9"
+            ]
           },
           "next_clue": {
             "kind": "number-cipher",
             "hint": "Decodează șirurile cu cheia: F=23, I=34, etc. → FINAL FOISOR FALEZA.",
             "decoded": "FOISOR FALEZA",
-            "image": "../assets/images/hunts/spioni-si-sfinti/cp9-out.jpg"
-          }
+            "image": "../assets/images/hunts/spioni-si-sfinti/cp9-out.jpg",
+            "hint_en": "Decode the strings with the key: F=23, I=34, etc. → FINAL FOISOR FALEZA."
+          },
+          "title_en": "Fruit of the Sun",
+          "intro_en": "A monumental sculpture on the promenade, the Fruit of the Sun by Gheorghe Apostu, considered the second Romanian sculptor after Brâncuși.",
+          "find_hint_en": "The Fruit of the Sun offers you the perfect panorama of the city on the Danube. A corner of paper seems to be hiding under the plaque on the monument. You bend down to check: a new cipher with the key (A=14159, D=358, H=359, K=92, M=846, OP=84, T=63, U=63, X=8) and the strings “233438 21981”, which decoded give “FINAL FOIȘOR FALEZĂ” (final: Promenade Pavilion).",
+          "monument_en": "“Fructul Soarelui” (Fruit of the Sun) was made in 1977 by Gheorghe Apostu, a sculptor from Bacău who distinguished himself through his wood sculptures but managed to change the sober face of iron through his creations, which is why he is considered the second Romanian sculptor after Constantin Brâncuși. The work consists of a vertical axis supporting the spokes of a wheel, and it dominates the landscape through its height and monumentality. The sculpture can also represent a circle with a point at its centre, the symbol of the Sun."
         },
         {
           "id": "cp10",
@@ -901,12 +1268,27 @@
               "72"
             ],
             "correct": 0,
-            "points": 100
+            "points": 100,
+            "question_en": "How many little stars are there in the pavilion?",
+            "options_en": [
+              "96",
+              "48",
+              "80",
+              "72"
+            ]
           },
-          "next_clue": null
+          "next_clue": null,
+          "title_en": "Promenade Pavilion, the Finale",
+          "intro_en": "The beginning and the end. On a bench next to the pavilion, the messenger is waiting for you.",
+          "find_hint_en": "On a bench next to the pavilion you notice a man dressed exactly like the messenger. He tells you the whole route was a test. He leaves behind a sealed envelope with the sketches and plans of the weapon. You send everything to your superior. Your efforts have saved millions of lives.",
+          "monument_en": "The pavilion was built together with the lower promenade to host small and medium-sized cultural events. The promenade is laid out for tourism: it is pedestrian, intended for walks, bicycles and roller skates. Along the promenade you can follow the permanent exhibition of metal sculptures, one of the largest in Eastern Europe (the National Sculpture Camps of 1976, 1977 and 1991, 24 sculptures)."
         }
       ],
-      "cover": "../assets/images/hunts/spioni-si-sfinti/cover.jpg"
+      "cover": "../assets/images/hunts/spioni-si-sfinti/cover.jpg",
+      "title_en": "Spies and Saints",
+      "subtitle_en": "10 stops · ~2.5h · solo",
+      "description_en": "Galați, scented with linden and bathed by the Danube, a picturesque city that hosts a festival every year, is the birthplace of the greatest spy of the last century: Vera Atkins. Her name is linked to large-scale operations, from the machine for breaking German codes to “D-Day”.",
+      "story_en": "On this route you will travel back in time to the 1960s, when the world was split between two poles, and you will follow in the footsteps of the home-grown spy who asks for your help on a mission. Vera Atkins is investigating a weapon at the design stage that will tip the balance between the two spheres of influence of those times. The failure of your mission could change life as we know it today... So if you care about KFC buckets, podcasts and paying by card, you had better come out on top. Tick-tock. Tick-tock."
     },
     {
       "id": "visteria-piratilor",
@@ -919,12 +1301,16 @@
       "start": {
         "name": "Palatul Navigației",
         "lat": 45.4315,
-        "lon": 28.0618
+        "lon": 28.0618,
+        "name_en": "Navigation Palace"
       },
       "treasure": {
         "title": "Visteria piraților recuperată",
         "location": "La velier-ul cu steag negru de pe malul Dunării",
-        "narrative": "Ajunși la zidul mare, priviți în zare spre Dunăre și vedeți tot felul de corăbii. La mal e acostat un velier învechit, cu steag negru rupt cu 2 iatagane încrucișate. Piratii se ceartă între ei, îi arestați. Întorși triumfători la curtea lui Ștefan cel Mare, domnitorul te numește vornic al Moldovei. Comoara recuperată întărește orașul Galați. Ești sărbătorit ca un erou."
+        "narrative": "Ajunși la zidul mare, priviți în zare spre Dunăre și vedeți tot felul de corăbii. La mal e acostat un velier învechit, cu steag negru rupt cu 2 iatagane încrucișate. Piratii se ceartă între ei, îi arestați. Întorși triumfători la curtea lui Ștefan cel Mare, domnitorul te numește vornic al Moldovei. Comoara recuperată întărește orașul Galați. Ești sărbătorit ca un erou.",
+        "title_en": "The pirates' treasury recovered",
+        "location_en": "At the black-flagged sailing ship on the bank of the Danube",
+        "narrative_en": "Once at the great wall, you gaze out over the Danube and see all kinds of ships. Moored at the bank is a weathered sailing ship, with a torn black flag bearing 2 crossed yataghans. The pirates are quarrelling among themselves; you arrest them. Back in triumph at the court of Stephen the Great, the prince names you vornic (high steward) of Moldavia. The recovered treasure strengthens the city of Galați. You are celebrated as a hero."
       },
       "checkpoints": [
         {
@@ -939,7 +1325,8 @@
             "kind": "image",
             "hint": "Imaginea sugerează numele popular al statuii.",
             "decoded": "NESPALATA",
-            "image": "../assets/images/hunts/visteria-piratilor/cp1-in.jpg"
+            "image": "../assets/images/hunts/visteria-piratilor/cp1-in.jpg",
+            "hint_en": "The image suggests the statue's popular name."
           },
           "find_hint": "În acest decor vibrant, tu și ceilalți răzeși începeți căutarea. Primul indiciu pe care îl aveți este desenul unei fântâni cu o figură feminină.",
           "riddle": {
@@ -951,14 +1338,25 @@
               "1922"
             ],
             "correct": 1,
-            "points": 100
+            "points": 100,
+            "question_en": "When was the statue “Girl on the Waves” installed?",
+            "options_en": [
+              "1940",
+              "1966",
+              "1976",
+              "1922"
+            ]
           },
           "next_clue": {
             "kind": "map",
             "hint": "O foaie mototolită cu un fragment de hartă și un cerc roșu marcând următoarea destinație.",
             "decoded": "STRADA FALEZEI",
-            "image": "../assets/images/hunts/visteria-piratilor/cp1-out.jpg"
-          }
+            "image": "../assets/images/hunts/visteria-piratilor/cp1-out.jpg",
+            "hint_en": "A crumpled sheet with a fragment of a map and a red circle marking the next destination."
+          },
+          "title_en": "Statue “Girl on the Waves” (The Unwashed)",
+          "intro_en": "Morning in the town of Galați: the sun's rays slip between the stone buildings. In the narrow streets, the echoes of activity in the port mingle with the hum of people waking up to a new working day. Seagoing ships arrive in port one after another, unloading their precious cargo.",
+          "find_hint_en": "In this lively setting, you and the other răzeși begin the search. The first clue you have is the drawing of a fountain with a female figure."
         },
         {
           "id": "cp2",
@@ -979,14 +1377,25 @@
               "5"
             ],
             "correct": 1,
-            "points": 100
+            "points": 100,
+            "question_en": "How many panes are there above the front door of the house?",
+            "options_en": [
+              "2",
+              "3",
+              "4",
+              "5"
+            ]
           },
           "next_clue": {
             "kind": "anagram-grid",
             "hint": "Anagramă: scrie literele „SUAAELCLDAAGIPNL” pe rânduri într-un grid 4×4, apoi citește pe coloane.",
             "decoded": "SEDIUL APA CANAL GL",
-            "image": "../assets/images/hunts/visteria-piratilor/cp2-out.jpg"
-          }
+            "image": "../assets/images/hunts/visteria-piratilor/cp2-out.jpg",
+            "hint_en": "Anagram: write the letters “SUAAELCLDAAGIPNL” in rows in a 4×4 grid, then read down the columns."
+          },
+          "title_en": "The old house on Falezei St.",
+          "intro_en": "The sun begins to sink in the sky, casting long shadows over the town's narrow lanes. The air was thick with the dust raised by merchants on their way to the port.",
+          "find_hint_en": "As you approach the statue of the girl on the waves, you feel that something is wrong. A crumpled sheet catches your eye; it seems to be a forgotten leftover from a cargo manifest."
         },
         {
           "id": "cp3",
@@ -1007,14 +1416,25 @@
               "Biserica Precista și Universitatea"
             ],
             "correct": 1,
-            "points": 100
+            "points": 100,
+            "question_en": "Which symbols of Galați are on the mural in front of the Apă-Canal headquarters?",
+            "options_en": [
+              "The Fruit of the Sun and the Precista Church",
+              "The TV tower and the Fruit of the Sun",
+              "The University and the TV tower",
+              "The Precista Church and the University"
+            ]
           },
           "next_clue": {
             "kind": "pigpen",
             "hint": "Cifrul pigpen-style cu marcaje E și U, descifrează mesajul pentru a afla următoarea destinație.",
             "decoded": "BISERICA SF SPIRIDON",
-            "image": "../assets/images/hunts/visteria-piratilor/cp3-out.jpg"
-          }
+            "image": "../assets/images/hunts/visteria-piratilor/cp3-out.jpg",
+            "hint_en": "A pigpen-style cipher with E and U markings: decipher the message to find the next destination."
+          },
+          "title_en": "Apă-Canal Galați Headquarters",
+          "intro_en": "You step into the local inn, a place with dark wooden walls and sturdy tables, full of colourful characters: old sailors, sharp-eyed merchants, weary travellers. The innkeeper, with a wise look and a silver beard, hands you a sheet without a word.",
+          "find_hint_en": "Anagram found on the innkeeper's sheet: “SUAAELCLDAAGIPNL”, write it in rows, read it in columns."
         },
         {
           "id": "cp4",
@@ -1035,14 +1455,25 @@
               "5"
             ],
             "correct": 1,
-            "points": 100
+            "points": 100,
+            "question_en": "How many benches are there in the churchyard?",
+            "options_en": [
+              "9",
+              "10",
+              "8",
+              "5"
+            ]
           },
           "next_clue": {
             "kind": "turkish-text",
             "hint": "Text scris în turcă otomană: „Precista adIndaki eski kiliseye dogru yola çıktım”, am pornit spre vechea biserică numită Precista.",
             "decoded": "BISERICA PRECISTA",
-            "image": "../assets/images/hunts/visteria-piratilor/cp4-out.jpg"
-          }
+            "image": "../assets/images/hunts/visteria-piratilor/cp4-out.jpg",
+            "hint_en": "A text written in Ottoman Turkish: “Precista adIndaki eski kiliseye dogru yola çıktım”, I set off towards the old church called Precista."
+          },
+          "title_en": "Saint Hierarch Spyridon Church",
+          "intro_en": "Morning had already risen over Galați, bringing a new wave of activity. The sun shone brightly, flooding the streets with warm light. As you head towards the Manor, you notice the town coming to life.",
+          "find_hint_en": "The Manor, an imposing building with thick stone walls and large windows, stood proudly. In this peaceful scene, the coachman slips you a crumpled sheet, whispering “Hurry up”."
         },
         {
           "id": "cp5",
@@ -1063,14 +1494,25 @@
               "Un ochi într-un triunghi"
             ],
             "correct": 1,
-            "points": 100
+            "points": 100,
+            "question_en": "What is leaning against the church's concrete fence?",
+            "options_en": [
+              "A tree",
+              "Gravestones",
+              "A cross",
+              "An eye in a triangle"
+            ]
           },
           "next_clue": {
             "kind": "drawn-map",
             "hint": "Hartă desenată de mână, marcând traseul piraților printr-o linie roșie întreruptă, de la Precista spre o casă din nord.",
             "decoded": "CASA STRADA INSTRUCTIEI",
-            "image": "../assets/images/hunts/visteria-piratilor/cp5-out.jpg"
-          }
+            "image": "../assets/images/hunts/visteria-piratilor/cp5-out.jpg",
+            "hint_en": "A hand-drawn map, marking the pirates' route with a dashed red line, from Precista towards a house to the north."
+          },
+          "title_en": "Precista Fortified Church",
+          "intro_en": "The streets were quieter now, with the lengthened shadows of the buildings resting on the old paving. You head towards the Saint Hierarch Spyridon Church, an old and imposing building with coloured stained-glass windows.",
+          "find_hint_en": "In front of the Precista Church, under the old arches, you see a nun sitting on the steps in silent prayer. She tells you about a band of outlaws who entered the church, stole the church's treasures and then fled east. She shows you a sheet she found near the altar."
         },
         {
           "id": "cp6",
@@ -1091,14 +1533,25 @@
               "5"
             ],
             "correct": 1,
-            "points": 100
+            "points": 100,
+            "question_en": "How many turrets does the white house have?",
+            "options_en": [
+              "4",
+              "2",
+              "3",
+              "5"
+            ]
           },
           "next_clue": {
             "kind": "jigsaw",
             "hint": "Un puzzle din piese cu literele „a”, „i”, „o”, „s” risipite, așază-le pentru a descoperi următoarea destinație.",
             "decoded": "POARTA HANULUI OTOMAN",
-            "image": "../assets/images/hunts/visteria-piratilor/cp6-out.jpg"
-          }
+            "image": "../assets/images/hunts/visteria-piratilor/cp6-out.jpg",
+            "hint_en": "A jigsaw puzzle with the letters “a”, “i”, “o”, “s” scattered: put the pieces together to discover the next destination."
+          },
+          "title_en": "The house on Instrucției St.",
+          "intro_en": "The sun was beginning to set, casting coppery hues over the sky of Galați. As you head towards the Precista Church, you feel an unusual stillness.",
+          "find_hint_en": "In the churchyard, an abbot in dusty clothes hurries towards you. He tells you how the pirates invaded the church. A boy of about 12 appears from behind the church fence with a drawn map; the abbot had sent him to follow the bandits."
         },
         {
           "id": "cp7",
@@ -1119,14 +1572,25 @@
               "XVII"
             ],
             "correct": 1,
-            "points": 100
+            "points": 100,
+            "question_en": "Which century does the Turkish inn gate date from?",
+            "options_en": [
+              "XVIII",
+              "XIX",
+              "XX",
+              "XVII"
+            ]
           },
           "next_clue": {
             "kind": "asl",
             "hint": "Limbajul semnelor americane (ASL), fiecare mână e o literă. Decodifică pentru a afla următoarea destinație.",
             "decoded": "BECIUL STRADA MARASESTI",
-            "image": "../assets/images/hunts/visteria-piratilor/cp7-out.jpg"
-          }
+            "image": "../assets/images/hunts/visteria-piratilor/cp7-out.jpg",
+            "hint_en": "American Sign Language (ASL): each hand is a letter. Decode it to find the next destination."
+          },
+          "title_en": "Ottoman Inn Gate",
+          "intro_en": "Night had fallen completely over Galați, with a full moon shining in the sky. The air was cool, with a faint wind. You reach the house shown on the map, an old building with white walls and small windows, partly hidden by wild vegetation.",
+          "find_hint_en": "The bandits were sleeping everywhere, dead drunk. You burst in and arrest them. The interrogation reveals that they are not the pirates you are looking for, just a gang of church robbers. One of them, under pressure, admits the link with the pirates and gives you a sheet with a puzzle."
         },
         {
           "id": "cp8",
@@ -1147,14 +1611,25 @@
               "Ciprian Porumbescu"
             ],
             "correct": 1,
-            "points": 100
+            "points": 100,
+            "question_en": "Which street does Mărășești St. intersect with?",
+            "options_en": [
+              "Regiment 11 Siret",
+              "Roșiori",
+              "Alexandru Cernat",
+              "Ciprian Porumbescu"
+            ]
           },
           "next_clue": {
             "kind": "music-notes",
             "hint": "Note muzicale cu marcaje B, K, V, o substituție bazată pe poziția notelor pe portativ.",
             "decoded": "ZIDU MARE",
-            "image": "../assets/images/hunts/visteria-piratilor/cp8-out.jpg"
-          }
+            "image": "../assets/images/hunts/visteria-piratilor/cp8-out.jpg",
+            "hint_en": "Musical notes with B, K, V markings: a substitution based on the position of the notes on the stave."
+          },
+          "title_en": "The cellar on Mărășești St.",
+          "intro_en": "Galați was beginning to be wrapped in a thin mist. As you head towards the Turkish inn gate, you feel a mix of emotions: eagerness, curiosity, but also a slight tension.",
+          "find_hint_en": "The Turkish inn was a well-known place. At the entrance you run into a brawl. You calmly ask about the pirates, but the man with a black eye tells you the pirates left a few hours ago. A girl of about 12 under the counter makes signs at you, in sign language."
         },
         {
           "id": "cp9",
@@ -1174,12 +1649,25 @@
               "Alexandru Ioan Cuza"
             ],
             "correct": 1,
-            "points": 100
+            "points": 100,
+            "question_en": "Which prince's portrait is NOT hanging on the wall?",
+            "options_en": [
+              "Stephen the Great",
+              "Mircea the Elder",
+              "Alexandru Ioan Cuza"
+            ]
           },
-          "next_clue": null
+          "next_clue": null,
+          "title_en": "Great Wall (Danube Promenade), the Finale",
+          "intro_en": "With your heart full of hope and courage, you head towards the house indicated in the clue, an old, shadowy building hidden among old trees. You hear faint noises from the cellar. You go down the creaking stairs. You find empty, open crates. Investigating, you find a sheet with musical notes.",
+          "find_hint_en": "Once at the great wall, you gaze out over the Danube and see all kinds of ships. Moored at the bank is a weathered sailing ship, flying a torn black flag that seems to bear 2 crossed yataghans."
         }
       ],
-      "cover": "../assets/images/hunts/visteria-piratilor/cover.jpg"
+      "cover": "../assets/images/hunts/visteria-piratilor/cover.jpg",
+      "title_en": "The Pirates' Treasury",
+      "subtitle_en": "9 stops · ~2.5h · solo",
+      "description_en": "The year is 1484, and the Turks conquer the fortresses of Chilia and Cetatea Albă. Galați remains Moldavia's only port on the Danube, and the small market town becomes essential for Moldavian trade. All kinds of goods are unloaded here and carried onward overland. This drew the attention of a band of outlaws with a taste for plunder: the Pirates.",
+      "story_en": "The port town could take large seagoing ships. Its inhabitants were growing ever more prosperous. In this adventure, you will be part of a group of răzeși (free yeomen) charged by Stephen the Great himself with guarding the port and catching the pirates who fled with an important haul. We have some clues to the place where the pirates keep their treasury full of loot."
     }
   ]
 }

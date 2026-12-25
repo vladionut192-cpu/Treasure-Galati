@@ -249,16 +249,16 @@
       </section>
       <section class="tab-panel" id="panel-hunts" hidden>
         <div id="hunt-browse">
-          <p class="tab-intro">Aventuri tematice cu ghicitori, indicii și o comoară de descoperit. Pornești solo, mergi pe teren cu telefonul în mână și rezolvi pas cu pas. Progresul se salvează automat.</p>
+          <p class="tab-intro" data-i18n="hunts.browseIntro">Aventuri tematice cu ghicitori, indicii și o comoară de descoperit. Pornești solo, mergi pe teren cu telefonul în mână și rezolvi pas cu pas. Progresul se salvează automat.</p>
           <div class="hunt-cards" id="hunt-cards"></div>
         </div>
         <article id="hunt-active" hidden>
-          <button class="exit-tour" id="hunt-exit" type="button">← Înapoi la lista de aventuri</button>
+          <button class="exit-tour" id="hunt-exit" type="button" data-i18n="hunts.back">← Înapoi la lista de aventuri</button>
           <p class="tour-meta" id="hunt-meta"></p>
           <h2 class="tour-title" id="hunt-title"></h2>
           <p class="tour-subtitle" id="hunt-subtitle"></p>
           <details class="hunt-story" id="hunt-story-wrap">
-            <summary>Citește povestea</summary>
+            <summary data-i18n="hunts.readStory">Citește povestea</summary>
             <p id="hunt-story"></p>
           </details>
           <div class="hunt-progress-bar" id="hunt-progress-bar" aria-label="Progres">
@@ -269,7 +269,7 @@
             <!-- populated by JS -->
           </div>
           <ol class="hunt-stops" id="hunt-stops"></ol>
-          <button class="hunt-reset" id="hunt-reset" type="button">Resetează progresul</button>
+          <button class="hunt-reset" id="hunt-reset" type="button" data-i18n="hunts.resetProgress">Resetează progresul</button>
         </article>
       </section>
       <div class="footer-note">
@@ -642,13 +642,13 @@
   <div class="verify-modal" id="verify-modal" role="dialog" aria-modal="true" aria-labelledby="verify-title">
     <div class="sheet">
       <header>
-        <h3 id="verify-title">Marchează obiectivul</h3>
-        <button class="close" id="verify-close" type="button" aria-label="Închide">×</button>
+        <h3 id="verify-title" data-i18n="hunts.verify.heading">Marchează obiectivul</h3>
+        <button class="close" id="verify-close" type="button" aria-label="Închide" data-i18n-aria-label="common.close">×</button>
       </header>
       <div class="map" id="verify-map"></div>
       <div class="footer">
-        <p id="verify-feedback">Click/tap pe hartă pentru a plasa pinul, apoi apasă Verifică.</p>
-        <button id="verify-check" type="button" disabled>Verifică</button>
+        <p id="verify-feedback" data-i18n="hunts.verify.help">Click/tap pe hartă pentru a plasa pinul, apoi apasă Verifică.</p>
+        <button id="verify-check" type="button" disabled data-i18n="hunts.verify.check">Verifică</button>
       </div>
     </div>
   </div>

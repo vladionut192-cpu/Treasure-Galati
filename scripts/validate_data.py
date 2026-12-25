@@ -457,6 +457,28 @@ def audit_i18n_coverage(valid: dict) -> None:
         if t_en < len(tours):
             warn(f"tours.json: {len(tours) - t_en} tururi fără i18n.en")
 
+    lp = "galati_map/legende.json"
+    if lp in valid and isinstance(valid[lp], list):
+        legs = valid[lp]
+        l_en = sum(1 for x in legs if x.get("title_en") and x.get("description_en"))
+        print(f"  legende title_en+description_en: {l_en}/{len(legs)}")
+        if l_en < len(legs):
+            warn(f"legende.json: {len(legs) - l_en} legende fără engleză")
+
+    hp = "galati_map/treasure_hunts.json"
+    if hp in valid:
+        hs = valid[hp].get("hunts", [])
+        h_en = sum(1 for h in hs if h.get("title_en") and all(
+            c.get("title_en") and (c.get("riddle") or {}).get("question_en") for c in h.get("checkpoints", [])))
+        print(f"  treasure_hunts EN (titlu + ghicitori): {h_en}/{len(hs)}")
+        if h_en < len(hs):
+            warn(f"treasure_hunts.json: {len(hs) - h_en} aventuri incomplet traduse")
+        for h in hs:
+            for c in h.get("checkpoints", []):
+                r = c.get("riddle") or {}
+                if "options_en" in r and len(r["options_en"]) != len(r.get("options", [])):
+                    err(f"treasure_hunts.json {h['id']}.{c['id']}: options_en are alt număr de opțiuni")
+
 
 def main() -> int:
     print("Validating Heritage Galați data files…\n")
